@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>until it became you — Custom 45s Word-Portrait Video (₹20)</title>
+  <title>until it became you — Custom Word-Portrait Video</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,418 +11,917 @@
   <style>
     :root {
       --bg-deep: #0b0705;
-      --bg-warm: #17100b;
       --champagne: #fff9ed;
       --sepia-light: #efe0c8;
       --sepia-mid: #8f6745;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at 50% 18%, #1d140d 0%, #110b07 48%, #0b0705 100%);
+      margin: 0; padding: 0; min-height: 100%;
+      background: radial-gradient(circle at 50% 16%, #1d140d 0%, #110b07 48%, #0b0705 100%);
       color: var(--champagne);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
-
     .font-serif-glow {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      text-shadow:
-        0 0 18px rgba(255, 249, 237, 0.52),
-        0 0 42px rgba(201, 162, 123, 0.28);
+      text-shadow: 0 0 18px rgba(255, 249, 237, 0.52), 0 0 42px rgba(201, 162, 123, 0.28);
     }
-
-    .font-preview-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-preview-sans { font-family: 'Inter', sans-serif; }
-    .font-preview-mono { font-family: 'JetBrains Mono', monospace; }
-    .font-preview-script { font-family: 'Caveat', cursive; }
-
     .portrait-frame-shadow {
-      box-shadow:
-        inset 0 0 54px 12px #0b0705,
-        0 24px 70px rgba(0, 0, 0, 0.85);
+      box-shadow: inset 0 0 54px 12px #0b0705, 0 24px 72px rgba(0, 0, 0, 0.88);
     }
-
-    .option-card {
-      transition: all 0.18s ease;
-      border: 1px solid rgba(143, 103, 69, 0.28);
-      background: rgba(23, 16, 11, 0.65);
+    .no-protect {
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     }
-    .option-card:hover {
-      border-color: rgba(201, 162, 123, 0.55);
-      background: rgba(34, 23, 15, 0.8);
+    .opt-btn {
+      border: 1px solid rgba(143, 103, 69, 0.32);
+      background: rgba(23, 16, 11, 0.72);
+      transition: all 0.16s ease;
     }
-    .option-card.selected {
+    .opt-btn.active {
       border-color: #fff9ed;
-      background: rgba(143, 103, 69, 0.28);
-      box-shadow: 0 0 16px rgba(201, 162, 123, 0.22);
+      background: rgba(143, 103, 69, 0.34);
+      box-shadow: 0 0 14px rgba(201, 162, 123, 0.22);
     }
-
-    .micro-bg {
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(239, 224, 200, 0.04) 0px,
-          rgba(239, 224, 200, 0.04) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+    input[type="range"].sepia-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 3px; border-radius: 999px;
+      background: rgba(143, 103, 69, 0.45); outline: none; cursor: pointer;
+    }
+    input[type="range"].sepia-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: #fff9ed; box-shadow: 0 0 8px rgba(255, 249, 237, 0.85); cursor: pointer;
     }
   </style>
 </head>
-<body class="flex flex-col items-center px-3 sm:px-4 py-6 sm:py-8">
+<body class="flex flex-col items-center px-3 sm:px-4 py-5 sm:py-7">
 
   <main class="w-full max-w-[500px] flex flex-col items-center">
 
     <!-- Header -->
-    <header class="text-center mb-4">
-      <p class="text-[10px] uppercase tracking-[0.28em] text-[#c9a27b] mb-1">Custom 45-Second Word-Portrait Video</p>
-      <h1 class="font-serif-glow italic font-normal text-[36px] sm:text-[42px] leading-[1.1] text-[#fff9ed]">
+    <header class="text-center mb-3 w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-[#c9a27b] mb-0.5">Custom 45s Word-Portrait Video</p>
+      <h1 id="header-title" class="font-serif-glow italic font-normal text-[34px] sm:text-[40px] leading-[1.1] text-[#fff9ed]">
         until it became you
       </h1>
-      <p class="text-[12px] text-[#efe0c8]/80 mt-2">
-        Your photo woven from &ldquo;I love you&rdquo; in 60 languages &bull; Sent to your WhatsApp
-      </p>
     </header>
 
-    <!-- Fixed Showcase Preview (Replace src with your real sample image or 10s looping MP4) -->
-    <section class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/30 portrait-frame-shadow mb-4 flex items-center justify-center micro-bg">
-      <!-- TIP: Replace the div below with <img src="sample.jpg" class="w-full h-full object-cover" alt="Sample Word Portrait" /> -->
-      <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#17100b]/60 via-[#0b0705]/40 to-[#0b0705]/90">
-        <div class="w-14 h-14 rounded-full border border-[#c9a27b]/45 flex items-center justify-center mb-3 bg-[#17100b]/80">
-          <svg class="w-6 h-6 text-[#fff9ed]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <!-- Main Pure Micro-Typography Canvas (Watermark burned inside canvas) -->
+    <section id="portrait-frame"
+      class="no-protect relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/30 portrait-frame-shadow cursor-crosshair transition-[aspect-ratio] duration-300">
+      <canvas id="portrait-canvas" class="no-protect block w-full h-full"></canvas>
+
+      <div id="admin-badge" class="hidden pointer-events-none absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-[#25D366]/20 border border-[#25D366]/60 text-[#b8ffd2]">
+        Admin Clean Mode
+      </div>
+
+      <div id="play-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-[#0b0705]/75 border border-[#8f6745]/45 text-[#fff9ed] opacity-0 transition-opacity">
+        Playing 0:00
+      </div>
+
+      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/75 backdrop-blur-[2px] z-20">
+        <div class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/45 text-[11px] text-[#fff9ed]">
+          Weaving 60 languages in pure micro-text&hellip;
         </div>
-        <p class="font-serif-glow italic text-2xl text-[#fff9ed]">Sample Preview</p>
-        <p class="text-[11px] text-[#c9a27b] mt-1 max-w-[260px]">
-          Drop your <code class="text-[#fff9ed]">sample.jpg</code> or looping <code class="text-[#fff9ed]">sample.mp4</code> here in <code class="text-[#fff9ed]">index.html</code>
-        </p>
-      </div>
-
-      <!-- Price Badge -->
-      <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0b0705]/80 border border-[#c9a27b]/50 backdrop-blur-md text-[12px] font-semibold text-[#fff9ed]">
-        ₹20 <span class="text-[10px] font-normal text-[#c9a27b]">/ 45s video</span>
-      </div>
-
-      <!-- Bottom Caption Preview -->
-      <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0b0705] via-[#0b0705]/70 to-transparent text-center">
-        <p id="preview-lyric" class="font-preview-serif italic text-[17px] text-[#fff9ed]">
-          &ldquo;he wrote I love you in 60 languages&rdquo;
-        </p>
       </div>
     </section>
 
-    <!-- Order Form -->
-    <form id="order-form" class="w-full rounded-2xl border border-[#8f6745]/30 bg-[#120c08]/92 backdrop-blur-md p-4 sm:p-5 flex flex-col gap-5 shadow-2xl">
+    <p class="text-[11px] text-[#c9a27b] text-center mt-2">
+      Tap the photo to add zoom points <strong class="text-[#fff9ed]">1 &rarr; 2 &rarr; 3 &rarr; 4</strong> (auto-zooms in the video)
+    </p>
 
-      <!-- Step 1: Upload Photo -->
-      <div class="flex flex-col gap-2">
-        <label class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
-          <span>1. Upload Photo</span>
-          <span id="photo-status" class="text-[10px] normal-case tracking-normal text-[#8f6745]">Required</span>
-        </label>
+    <!-- Unified Single-Page Controls -->
+    <section class="w-full mt-3 rounded-2xl border border-[#8f6745]/30 bg-[#120c08]/94 backdrop-blur-md p-3.5 sm:p-4 flex flex-col gap-3.5 shadow-2xl">
 
-        <label id="upload-box" class="relative flex items-center gap-3 p-3 rounded-xl border border-dashed border-[#8f6745]/50 bg-[#17100b]/60 hover:border-[#fff9ed]/70 cursor-pointer transition">
-          <img id="photo-thumb" src="" alt="Preview" class="hidden w-14 h-14 rounded-lg object-cover border border-[#c9a27b]/40 shrink-0" />
-          <div id="upload-placeholder" class="w-12 h-12 rounded-lg bg-[#241810] border border-[#8f6745]/30 flex items-center justify-center shrink-0 text-[#c9a27b]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p id="upload-title" class="text-[13px] font-medium text-[#fff9ed] truncate">Tap to choose a portrait photo</p>
-            <p class="text-[10px] text-[#8f6745]">JPG, PNG or WebP &bull; Clear face works best</p>
-          </div>
-          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" required />
-        </label>
+      <!-- 1. Photo, Playback & Waypoints -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-upload" type="button" class="px-3 py-2 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition">
+            Upload Photo
+          </button>
+          <button id="btn-play" type="button" class="px-3 py-2 rounded-lg border border-[#c9a27b]/55 bg-[#8f6745]/25 text-[#fff9ed] text-[11px] font-semibold hover:bg-[#8f6745]/40 transition">
+            &#9654; Play Preview
+          </button>
+          <button id="btn-clear-pts" type="button" class="px-2.5 py-2 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#efe0c8] text-[11px] hover:bg-white/10 transition">
+            Clear (<span id="pt-count">0</span>/4)
+          </button>
+        </div>
+        <button id="btn-record-clean" type="button" class="hidden px-3 py-2 rounded-lg bg-[#25D366] text-[#072110] text-[11px] font-bold hover:brightness-105 transition">
+          &#9679; Record Clean Video
+        </button>
       </div>
 
-      <!-- Step 2: Music Selection -->
-      <div class="flex flex-col gap-2">
-        <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
-          2. Choose Background Music
-        </label>
-        <div class="grid grid-cols-1 gap-2" id="music-options">
-          <button type="button" data-value="Romantic Lo-fi" class="option-card selected rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <div>
-              <p class="text-[13px] font-medium text-[#fff9ed]">Romantic Lo-fi</p>
-              <p class="text-[10px] text-[#8f6745]">Soft ambient beat with synced subtitles</p>
-            </div>
-            <span class="text-[10px] text-[#c9a27b]">♪</span>
-          </button>
-          <button type="button" data-value="Acoustic Piano" class="option-card rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <div>
-              <p class="text-[13px] font-medium text-[#fff9ed]">Acoustic Piano</p>
-              <p class="text-[10px] text-[#8f6745]">Warm emotional piano melody</p>
-            </div>
-            <span class="text-[10px] text-[#c9a27b]">♪</span>
-          </button>
-          <button type="button" data-value="Custom Song" class="option-card rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
-            <div>
-              <p class="text-[13px] font-medium text-[#fff9ed]">Custom Song (I&rsquo;ll type it below)</p>
-              <p class="text-[10px] text-[#8f6745]">Send us your favourite track name</p>
-            </div>
-            <span class="text-[10px] text-[#c9a27b]">✎</span>
-          </button>
-        </div>
-        <input id="custom-song-input" type="text" placeholder="Enter song name &amp; timestamp (e.g. Tum Hi Ho 0:45–1:30)"
-          class="hidden mt-1 w-full rounded-xl bg-[#0b0705] border border-[#8f6745]/40 px-3.5 py-2.5 text-[12px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
-      </div>
-
-      <!-- Step 3: Subtitle Font Style -->
-      <div class="flex flex-col gap-2">
-        <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
-          3. Subtitle Font Style
-        </label>
-        <div class="grid grid-cols-2 gap-2" id="font-options">
-          <button type="button" data-value="Italic Serif" data-class="font-preview-serif italic" class="option-card selected rounded-xl p-3 text-center">
-            <p class="font-preview-serif italic text-[17px] text-[#fff9ed]">I love you</p>
-            <p class="text-[10px] text-[#8f6745] mt-0.5">Italic Serif</p>
-          </button>
-          <button type="button" data-value="Clean Bold Sans" data-class="font-preview-sans font-semibold" class="option-card rounded-xl p-3 text-center">
-            <p class="font-preview-sans font-semibold text-[13px] text-[#fff9ed]">I love you</p>
-            <p class="text-[10px] text-[#8f6745] mt-1">Clean Bold Sans</p>
-          </button>
-          <button type="button" data-value="Minimal Typewriter" data-class="font-preview-mono text-[13px]" class="option-card rounded-xl p-3 text-center">
-            <p class="font-preview-mono text-[12px] text-[#fff9ed]">I love you</p>
-            <p class="text-[10px] text-[#8f6745] mt-1">Typewriter</p>
-          </button>
-          <button type="button" data-value="Handwritten Script" data-class="font-preview-script text-[20px]" class="option-card rounded-xl p-3 text-center">
-            <p class="font-preview-script text-[19px] text-[#fff9ed] leading-none">I love you</p>
-            <p class="text-[10px] text-[#8f6745] mt-0.5">Handwritten</p>
-          </button>
-        </div>
-      </div>
-
-      <!-- Step 4: Ratio & Resolution -->
-      <div class="grid grid-cols-2 gap-3">
-        <div class="flex flex-col gap-2">
-          <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">4. Ratio</label>
-          <div class="flex flex-col gap-1.5" id="ratio-options">
-            <button type="button" data-value="9:16" class="option-card selected rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">9:16 <span class="text-[#8f6745]">Reel / Status</span></button>
-            <button type="button" data-value="16:9" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">16:9 <span class="text-[#8f6745]">Landscape</span></button>
-            <button type="button" data-value="1:1" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">1:1 <span class="text-[#8f6745]">Square</span></button>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-2">
-          <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">5. Quality</label>
-          <div class="flex flex-col gap-1.5" id="quality-options">
-            <button type="button" data-value="1080p HD" class="option-card selected rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">1080p HD <span class="text-[#c9a27b]">₹20</span></button>
-            <button type="button" data-value="4K 60fps" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">4K 60fps <span class="text-[#8f6745]">HD+</span></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 6: Optional Custom Caption + WhatsApp Number -->
-      <div class="flex flex-col gap-3">
-        <div class="flex flex-col gap-1.5">
-          <label for="caption-input" class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
-            6. Header / Caption <span class="normal-case tracking-normal text-[#8f6745]">(optional)</span>
-          </label>
-          <input id="caption-input" type="text" maxlength="70" value="until it became you"
-            class="w-full rounded-xl bg-[#0b0705] border border-[#8f6745]/40 px-3.5 py-2.5 text-[12px] text-[#fff9ed] focus:outline-none focus:border-[#fff9ed]" />
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="whatsapp-input" class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
-            7. Your WhatsApp Number
-          </label>
-          <div class="flex items-center rounded-xl bg-[#0b0705] border border-[#8f6745]/40 overflow-hidden focus-within:border-[#fff9ed]">
-            <span class="px-3 py-2.5 text-[12px] text-[#c9a27b] border-r border-[#8f6745]/25">+91</span>
-            <input id="whatsapp-input" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp number" required
-              class="w-full bg-transparent px-3 py-2.5 text-[13px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none" />
-          </div>
-          <p class="text-[10px] text-[#8f6745]">We&rsquo;ll send your finished 45-second MP4 video here.</p>
-        </div>
-      </div>
-
-      <!-- Step 8: UPI Payment Reference -->
-      <div class="rounded-xl border border-[#c9a27b]/30 bg-[#17100b]/80 p-3.5 flex flex-col gap-2">
+      <!-- 2. Instagram Story-Style Synced Lyrics Search (LRCLIB) + MP3 Upload -->
+      <div class="flex flex-col gap-2 pt-1 border-t border-[#8f6745]/20">
         <div class="flex items-center justify-between">
-          <p class="text-[12px] font-semibold text-[#fff9ed]">Total Amount</p>
-          <p class="text-[16px] font-bold text-[#fff9ed]">₹20</p>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#c9a27b]">Song &amp; Synced Lyrics</span>
+          <button id="btn-upload-mp3" type="button" class="text-[10px] text-[#efe0c8] underline underline-offset-2 hover:text-[#fff9ed]">
+            + Upload own MP3
+          </button>
         </div>
-        <p class="text-[11px] text-[#efe0c8]/80 leading-relaxed">
-          Pay <strong class="text-[#fff9ed]">₹20</strong> via UPI (<span id="upi-id-display" class="text-[#c9a27b]">yourupi@okaxis</span>), then enter the last 4 digits of your UTR / Transaction ID below.
+
+        <!-- Instagram Story-style Music Search (iTunes 30s Audio + Auto LRCLIB Synced Lyrics) -->
+        <div class="flex gap-1.5">
+          <input id="lyrics-search" type="text" placeholder="Search any song or artist (e.g. Tum Hi Ho, Perfect)..."
+            class="flex-1 rounded-lg bg-[#0b0705] border border-[#8f6745]/40 px-2.5 py-2 text-[11px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
+          <button id="btn-search-lyrics" type="button" class="px-3 py-2 rounded-lg border border-[#c9a27b]/50 bg-[#8f6745]/25 text-[#fff9ed] text-[11px] font-medium hover:bg-[#8f6745]/40 transition">
+            Search
+          </button>
+        </div>
+
+        <!-- Mood Chips (loads 20 songs each) -->
+        <div id="mood-chips" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <button type="button" data-q="romantic bollywood love" class="opt-btn active shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Romantic</button>
+          <button type="button" data-q="arijit singh love" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Bollywood</button>
+          <button type="button" data-q="lofi romantic chill" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Lo-fi</button>
+          <button type="button" data-q="english love songs" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">English</button>
+          <button type="button" data-q="acoustic guitar love" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Acoustic</button>
+        </div>
+
+        <!-- Active song status -->
+        <div id="lyrics-status" class="text-[10px] text-[#efe0c8]/75 truncate">
+          Pick any song below (30s audio preview + auto-synced lyrics)
+        </div>
+
+        <!-- Scrollable Instagram-style Song List -->
+        <div id="lyrics-results" class="max-h-44 overflow-y-auto rounded-xl border border-[#8f6745]/35 bg-[#0b0705]/95 divide-y divide-[#8f6745]/20 text-[11px]"></div>
+
+        <!-- Start-Time Snippet Slider (Instagram Story style) -->
+        <label class="flex flex-col gap-1 mt-0.5">
+          <div class="flex justify-between text-[10px] text-[#c9a27b]">
+            <span>Snippet Start Time</span>
+            <span id="val-start-time" class="text-[#fff9ed] tabular-nums">0:00</span>
+          </div>
+          <input id="slider-start" type="range" min="0" max="120" step="1" value="0" class="sepia-slider" />
+        </label>
+      </div>
+
+      <!-- 3. Instagram Lyric Style + Font Picker -->
+      <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-[#8f6745]/20">
+        <div class="flex flex-col gap-1">
+          <span class="text-[10px] uppercase tracking-[0.18em] text-[#c9a27b]">Lyric Style</span>
+          <div id="style-group" class="grid grid-cols-3 gap-1">
+            <button type="button" data-style="fadeup" class="opt-btn active rounded-lg py-1.5 text-[10px] text-[#fff9ed]">Fade</button>
+            <button type="button" data-style="typewriter" class="opt-btn rounded-lg py-1.5 text-[10px] text-[#fff9ed]">Type</button>
+            <button type="button" data-style="wordpop" class="opt-btn rounded-lg py-1.5 text-[10px] text-[#fff9ed]">Pop</button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-[10px] uppercase tracking-[0.18em] text-[#c9a27b]">Subtitle Font</span>
+          <div id="font-group" class="grid grid-cols-4 gap-1">
+            <button type="button" data-font="serif" class="opt-btn active rounded-lg py-1 text-[12px] text-[#fff9ed]" style="font-family:'Cormorant Garamond',serif;font-style:italic;">A</button>
+            <button type="button" data-font="sans" class="opt-btn rounded-lg py-1 text-[11px] font-semibold text-[#fff9ed]" style="font-family:'Inter',sans-serif;">A</button>
+            <button type="button" data-font="mono" class="opt-btn rounded-lg py-1 text-[10px] text-[#fff9ed]" style="font-family:'JetBrains Mono',monospace;">A</button>
+            <button type="button" data-font="script" class="opt-btn rounded-lg py-1 text-[14px] text-[#fff9ed]" style="font-family:'Caveat',cursive;">A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Pay ₹20 & Ping on WhatsApp -->
+      <div class="rounded-xl border border-[#c9a27b]/30 bg-[#17100b]/85 p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-[12px]">
+          <span class="font-semibold text-[#fff9ed]">Remove Watermark &amp; Get 45s Video</span>
+          <span class="font-bold text-[#fff9ed]">₹20</span>
+        </div>
+        <p class="text-[10px] text-[#efe0c8]/80 leading-relaxed">
+          Pay ₹20 to UPI <strong class="text-[#c9a27b]" id="upi-label">yourupi@okaxis</strong>, then ping us on WhatsApp with your payment screenshot to get your clean HD video without watermark.
         </p>
-        <input id="utr-input" type="text" maxlength="12" placeholder="Last 4 digits of UPI Ref / UTR (optional)"
-          class="w-full rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-3 py-2 text-[12px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cust-wa" type="tel" maxlength="10" placeholder="Your WhatsApp (10 digits)" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/40 px-2.5 py-2 text-[11px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
+          <input id="cust-utr" type="text" maxlength="12" placeholder="Last 4 digits of UTR" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/40 px-2.5 py-2 text-[11px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
+        </div>
+        <button id="btn-wa-approve" type="button" class="w-full py-2.5 rounded-xl bg-[#25D366] text-[#072110] font-semibold text-[12px] hover:brightness-105 transition">
+          Ping on WhatsApp to Approve &amp; Get Video
+        </button>
       </div>
-
-      <!-- Submit Button -->
-      <button type="submit" id="submit-btn"
-        class="w-full py-3.5 rounded-xl bg-[#fff9ed] text-[#120c08] font-semibold text-[14px] hover:bg-[#efe0c8] active:scale-[0.99] transition shadow-lg">
-        Place Order &mdash; ₹20
-      </button>
-
-    </form>
-
-    <!-- Order Confirmation Card (Hidden until submit) -->
-    <section id="confirmation-card" class="hidden w-full mt-4 rounded-2xl border border-[#c9a27b]/45 bg-[#17100b]/95 p-5 text-center shadow-2xl">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-[#8f6745]/25 border border-[#fff9ed]/60 flex items-center justify-center text-[#fff9ed] text-xl">
-        ✓
-      </div>
-      <h2 class="font-serif-glow italic text-2xl text-[#fff9ed]">Order Received!</h2>
-      <p class="text-[12px] text-[#c9a27b] mt-1">Order ID: <strong id="confirm-order-id" class="text-[#fff9ed]">#WP-001</strong></p>
-      <p id="confirm-summary" class="text-[11px] text-[#efe0c8]/85 mt-3 leading-relaxed"></p>
-
-      <a id="wa-confirm-link" href="#" target="_blank" rel="noopener"
-        class="mt-4 inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#25D366] text-[#072110] font-semibold text-[13px] hover:brightness-105 transition">
-        Confirm Order on WhatsApp
-      </a>
-
-      <button type="button" id="new-order-btn" class="mt-3 text-[11px] text-[#c9a27b] underline underline-offset-4 hover:text-[#fff9ed]">
-        Place another order
-      </button>
     </section>
 
-    <footer class="mt-6 text-center text-[10px] text-[#8f6745]">
-      45-second custom MP4 delivered manually on WhatsApp &bull; Powered by <span class="text-[#c9a27b]">until it became you</span>
+    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+    <input id="mp3-input" type="file" accept="audio/*" class="hidden" />
+
+    <!-- Tap 5 times for hidden Admin Clean Mode -->
+    <footer id="secret-admin-trigger" class="mt-5 text-center text-[10px] text-[#8f6745] select-none cursor-default">
+      until it became you &bull; 100% pure micro-typography video
     </footer>
   </main>
+
+  <audio id="bg-audio" crossorigin="anonymous" preload="auto"></audio>
 
   <script>
     (function () {
       'use strict';
 
-      // --- BUSINESS CONFIG (Update these two values before going live) ---
-      const BUSINESS_WHATSAPP = '919239065501'; // country code + 10-digit number
-      const BUSINESS_UPI_ID = 'okkk@okaxis';
+      // --- CONFIG (Update before going live) ---
+      const BUSINESS_WHATSAPP = '919239065501';
+      const BUSINESS_UPI_ID = 'yourupi@okaxis';
+      const ADMIN_PIN = '2026';
 
-      document.getElementById('upi-id-display').textContent = BUSINESS_UPI_ID;
+      document.getElementById('upi-label').textContent = BUSINESS_UPI_ID;
 
-      const orderState = {
-        photoName: '',
-        music: 'Romantic Lo-fi',
-        customSong: '',
-        subtitleFont: 'Italic Serif',
-        aspectRatio: '9:16',
-        resolution: '1080p HD',
-        caption: 'until it became you',
-        whatsapp: '',
-        utr: '',
-        price: 20
-      };
+      // Built-in fallback presets (drop your Mixkit/Pixabay MP3s into songs/ folder)
+      const PRESET_TRACKS = [
+        {
+          name: 'Romantic Lo-fi',
+          audioUrl: 'songs/lofi.mp3',
+          subtitles: [
+            { start: 0.0, end: 4.5, text: 'he wrote "I love you" in 60 languages' },
+            { start: 4.5, end: 9.0, text: 'every single word found its place' },
+            { start: 9.0, end: 13.5, text: 'until every shadow and light' },
+            { start: 13.5, end: 18.0, text: 'slowly turned into you' }
+          ]
+        },
+        {
+          name: 'Acoustic Piano',
+          audioUrl: 'songs/piano.mp3',
+          subtitles: [
+            { start: 0.0, end: 4.5, text: 'some feelings cannot fit in one language' },
+            { start: 4.5, end: 9.0, text: 'so I wrote it in sixty different ways' },
+            { start: 9.0, end: 13.5, text: 'and traced every detail of your smile' },
+            { start: 13.5, end: 18.0, text: 'until it became you' }
+          ]
+        },
+        {
+          name: 'Soft Violin',
+          audioUrl: 'songs/violin.mp3',
+          subtitles: [
+            { start: 0.0, end: 4.5, text: 'look closer at the lines' },
+            { start: 4.5, end: 9.0, text: 'every letter whispers your name' },
+            { start: 9.0, end: 13.5, text: 'a portrait woven out of love' },
+            { start: 13.5, end: 18.0, text: 'forever yours' }
+          ]
+        }
+      ];
 
-      // Photo thumbnail preview
-      const photoInput = document.getElementById('photo-input');
-      const photoThumb = document.getElementById('photo-thumb');
-      const uploadPlaceholder = document.getElementById('upload-placeholder');
-      const uploadTitle = document.getElementById('upload-title');
-      const photoStatus = document.getElementById('photo-status');
+      const LOVE_LANGUAGES = [
+        { lang: 'English', phrase: 'I love you' }, { lang: 'Spanish', phrase: 'Te amo' },
+        { lang: 'French', phrase: "Je t'aime" }, { lang: 'Italian', phrase: 'Ti amo' },
+        { lang: 'Portuguese', phrase: 'Eu te amo' }, { lang: 'German', phrase: 'Ich liebe dich' },
+        { lang: 'Dutch', phrase: 'Ik hou van jou' }, { lang: 'Swedish', phrase: 'Jag älskar dig' },
+        { lang: 'Norwegian', phrase: 'Jeg elsker deg' }, { lang: 'Danish', phrase: 'Jeg elsker dig' },
+        { lang: 'Finnish', phrase: 'Rakastan sinua' }, { lang: 'Polish', phrase: 'Kocham cię' },
+        { lang: 'Czech', phrase: 'Miluji tě' }, { lang: 'Slovak', phrase: 'Ľúbim ťa' },
+        { lang: 'Hungarian', phrase: 'Szeretlek' }, { lang: 'Romanian', phrase: 'Te iubesc' },
+        { lang: 'Greek', phrase: 'Σ’ αγαπώ' }, { lang: 'Turkish', phrase: 'Seni seviyorum' },
+        { lang: 'Russian', phrase: 'Я тебя люблю' }, { lang: 'Ukrainian', phrase: 'Я тебе кохаю' },
+        { lang: 'Bulgarian', phrase: 'Обичам те' }, { lang: 'Serbian', phrase: 'Волим те' },
+        { lang: 'Croatian', phrase: 'Volim te' }, { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
+        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' }, { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
+        { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' }, { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
+        { lang: 'Arabic', phrase: 'أحبك' }, { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
+        { lang: 'Persian', phrase: 'دوستت دارم' }, { lang: 'Japanese', phrase: '愛してる' },
+        { lang: 'Korean', phrase: '사랑해' }, { lang: 'Mandarin', phrase: '我爱你' },
+        { lang: 'Cantonese', phrase: '我愛你' }, { lang: 'Vietnamese', phrase: 'Anh yêu em' },
+        { lang: 'Thai', phrase: 'ฉันรักคุณ' }, { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
+        { lang: 'Malay', phrase: 'Saya cinta padamu' }, { lang: 'Filipino', phrase: 'Mahal kita' },
+        { lang: 'Swahili', phrase: 'Nakupenda' }, { lang: 'Zulu', phrase: 'Ngiyakuthanda' },
+        { lang: 'Yoruba', phrase: 'Mo nifẹ rẹ' }, { lang: 'Hawaiian', phrase: 'Aloha au iā ʻoe' },
+        { lang: 'Maori', phrase: 'Aroha ahau ki a koe' }, { lang: 'Icelandic', phrase: 'Ég elska þig' },
+        { lang: 'Irish', phrase: 'Is breá liom thú' }, { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
+        { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' }, { lang: 'Latin', phrase: 'Te amo' },
+        { lang: 'Catalan', phrase: "T'estimo" }, { lang: 'Basque', phrase: 'Maite zaitut' },
+        { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' }, { lang: 'Georgian', phrase: 'მიყვარხარ' },
+        { lang: 'Latvian', phrase: 'Es tevi mīlu' }, { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
+        { lang: 'Estonian', phrase: 'Ma armastan sind' }, { lang: 'Slovenian', phrase: 'Ljubim te' },
+        { lang: 'Albanian', phrase: 'Të dua' }, { lang: 'Maltese', phrase: 'Inħobbok' }
+      ];
 
-      photoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        orderState.photoName = file.name;
-        uploadTitle.textContent = file.name;
-        photoStatus.textContent = 'Ready ✓';
-        photoStatus.classList.remove('text-[#8f6745]');
-        photoStatus.classList.add('text-[#c9a27b]');
-
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          photoThumb.src = ev.target.result;
-          photoThumb.classList.remove('hidden');
-          uploadPlaceholder.classList.add('hidden');
-        };
-        reader.readAsDataURL(file);
+      // --- Anti-Copy / Anti-Download Guards ---
+      const frame = document.getElementById('portrait-frame');
+      const canvas = document.getElementById('portrait-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      frame.addEventListener('contextmenu', e => e.preventDefault());
+      frame.addEventListener('dragstart', e => e.preventDefault());
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'u', 'U'].includes(e.key)) e.preventDefault();
+        if (e.key === 'F12') e.preventDefault();
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') promptAdminUnlock();
       });
 
-      // Helper for selectable option groups
-      function setupGroup(containerId, stateKey, onSelect) {
-        const container = document.getElementById(containerId);
-        const buttons = container.querySelectorAll('button');
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            buttons.forEach((b) => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            orderState[stateKey] = btn.dataset.value;
-            if (onSelect) onSelect(btn);
+      // --- State ---
+      const audio = document.getElementById('bg-audio');
+      const state = {
+        viewW: 480, viewH: 600, dpr: Math.min(window.devicePixelRatio || 1, 2),
+        sampleSourceCanvas: document.createElement('canvas'),
+        sepiaTextCanvas: document.createElement('canvas'),
+        colorTextCanvas: document.createElement('canvas'),
+        contrast: 1.15, fontSize: 4.2, waveIntensity: 0.5,
+        adminUnlocked: false,
+
+        waypoints: [],
+        activeSongName: PRESET_TRACKS[0].name,
+        subtitles: PRESET_TRACKS[0].subtitles,
+        snippetStart: 0,
+        lyricStyle: 'fadeup',
+        subtitleFont: 'serif',
+
+        playing: false,
+        playStart: 0,
+        camX: 0.5, camY: 0.5, camZoom: 1.0,
+        rgbSpotActive: false,
+        recording: false,
+        mediaRecorder: null,
+        recordedChunks: []
+      };
+
+      // --- Helpers ---
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      // Parse .lrc synced lyrics into [{ start, end, text }]
+      function parseLRC(lrcText) {
+        const lines = [];
+        const re = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/;
+        lrcText.split(/\r?\n/).forEach(raw => {
+          const m = raw.match(re);
+          if (!m) return;
+          const text = m[4].trim();
+          if (!text) return;
+          const min = parseInt(m[1], 10);
+          const sec = parseInt(m[2], 10);
+          const ms = m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0;
+          lines.push({ start: min * 60 + sec + ms, end: 0, text });
+        });
+        for (let i = 0; i < lines.length; i++) {
+          lines[i].end = i < lines.length - 1 ? lines[i + 1].start : lines[i].start + 4.5;
+        }
+        return lines;
+      }
+
+      // --- LRCLIB Live Synced Lyrics Search ---
+      const resultsBox = document.getElementById('lyrics-results');
+      const lyricsStatus = document.getElementById('lyrics-status');
+      const sliderStart = document.getElementById('slider-start');
+
+      async function loadMusicCatalog(query) {
+        resultsBox.innerHTML = '<div class="p-3 text-[#c9a27b] text-center">Loading songs…</div>';
+        try {
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=20`);
+          const data = await res.json();
+          const songs = (data.results || []).filter(s => s.previewUrl);
+          if (!songs.length) {
+            resultsBox.innerHTML = '<div class="p-3 text-[#8f6745] text-center">No songs found. Try another search.</div>';
+            return;
+          }
+          resultsBox.innerHTML = songs.map((s, idx) => `
+            <button type="button" data-idx="${idx}" class="w-full flex items-center gap-2.5 px-2.5 py-2 text-left hover:bg-[#8f6745]/25 transition">
+              <img src="${s.artworkUrl60 || ''}" alt="" class="w-9 h-9 rounded-md object-cover border border-[#8f6745]/30 shrink-0 bg-[#17100b]" />
+              <div class="flex-1 min-w-0">
+                <div class="text-[#fff9ed] font-medium truncate">${s.trackName}</div>
+                <div class="text-[10px] text-[#c9a27b] truncate">${s.artistName}</div>
+              </div>
+              <span class="text-[10px] text-[#efe0c8]/80 shrink-0">30s ♪</span>
+            </button>
+          `).join('');
+          resultsBox.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const s = songs[parseInt(btn.dataset.idx, 10)];
+              state.activeSongName = `${s.trackName} — ${s.artistName}`;
+              audio.src = s.previewUrl;
+              state.snippetStart = 0;
+              sliderStart.value = 0;
+              sliderStart.max = 20;
+              document.getElementById('val-start-time').textContent = '0:00';
+              lyricsStatus.innerHTML = `Selected: <span class="text-[#fff9ed]">${state.activeSongName}</span> &bull; fetching lyrics…`;
+              try { audio.currentTime = 0; audio.play().catch(() => {}); } catch (_) {}
+
+              // Auto-fetch synced lyrics from LRCLIB
+              try {
+                const lRes = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(s.trackName + ' ' + s.artistName)}`);
+                const lData = await lRes.json();
+                const hit = (lData || []).find(item => item.syncedLyrics);
+                if (hit) {
+                  const parsed = parseLRC(hit.syncedLyrics);
+                  if (parsed.length) {
+                    state.subtitles = parsed;
+                    lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (${parsed.length} synced lines)`;
+                    return;
+                  }
+                }
+                lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (audio ready, no synced lyrics found)`;
+              } catch (_) {
+                lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (audio ready)`;
+              }
+            });
           });
+        } catch (err) {
+          resultsBox.innerHTML = '<div class="p-3 text-red-300 text-center">Could not load music catalog. Check internet.</div>';
+        }
+      }
+
+      document.getElementById('btn-search-lyrics').addEventListener('click', () => {
+        const q = document.getElementById('lyrics-search').value.trim();
+        if (q) loadMusicCatalog(q);
+      });
+      document.getElementById('lyrics-search').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = e.target.value.trim();
+          if (q) loadMusicCatalog(q);
+        }
+      });
+      document.querySelectorAll('#mood-chips button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#mood-chips button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          loadMusicCatalog(b.dataset.q);
+        });
+      });
+
+      sliderStart.addEventListener('input', e => {
+        state.snippetStart = parseInt(e.target.value, 10);
+        document.getElementById('val-start-time').textContent = fmtTime(state.snippetStart);
+        if (audio.src && !state.playing) {
+          try { audio.currentTime = state.snippetStart; } catch (_) {}
+        }
+      });
+
+      // --- Pure Micro-Typography Engine (Zero Base Underlay) ---
+      const SEPIA_STOPS = [
+        { t: 0.00, r: 26,  g: 17,  b: 10  }, { t: 0.26, r: 77,  g: 51,  b: 33  },
+        { t: 0.52, r: 143, g: 103, b: 69  }, { t: 0.72, r: 201, g: 162, b: 123 },
+        { t: 0.88, r: 239, g: 224, b: 200 }, { t: 1.00, r: 255, g: 249, b: 237 }
+      ];
+      const mapSepia = lum => {
+        if (lum <= 0) return [26, 17, 10];
+        if (lum >= 1) return [255, 249, 237];
+        for (let i = 0; i < SEPIA_STOPS.length - 1; i++) {
+          const a = SEPIA_STOPS[i], b = SEPIA_STOPS[i + 1];
+          if (lum >= a.t && lum <= b.t) {
+            const f = (lum - a.t) / (b.t - a.t);
+            return [Math.round(a.r + (b.r - a.r) * f), Math.round(a.g + (b.g - a.g) * f), Math.round(a.b + (b.b - a.b) * f)];
+          }
+        }
+        return [255, 249, 237];
+      };
+      const toneCurve = x => {
+        const lifted = Math.pow(Math.max(0, Math.min(1, x)), 0.88);
+        const v = Math.max(0, Math.min(1, (lifted - 0.5) * state.contrast + 0.5));
+        return v * (0.45 + 0.55 * (v * (3 - 2 * v)));
+      };
+
+      function applyBloom(tc, intensity) {
+        const b = document.createElement('canvas');
+        b.width = Math.round(tc.width * 0.5); b.height = Math.round(tc.height * 0.5);
+        const bc = b.getContext('2d');
+        bc.filter = 'blur(3.2px)';
+        bc.drawImage(tc, 0, 0, b.width, b.height);
+        const t = tc.getContext('2d');
+        t.save(); t.globalCompositeOperation = 'lighter'; t.globalAlpha = intensity;
+        t.drawImage(b, 0, 0, tc.width, tc.height); t.restore();
+      }
+
+      function generateDemoPortrait() {
+        const w = 640, h = 800, c = state.sampleSourceCanvas;
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        const bg = g.createRadialGradient(w * 0.5, h * 0.4, 30, w * 0.5, h * 0.45, 500);
+        bg.addColorStop(0, '#443022'); bg.addColorStop(0.6, '#1f150e'); bg.addColorStop(1, '#0e0906');
+        g.fillStyle = bg; g.fillRect(0, 0, w, h);
+        const glow = (x, y, rx, ry, col) => {
+          g.save(); g.translate(x, y); g.scale(rx, ry);
+          const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+          rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill(); g.restore();
+        };
+        glow(w * 0.5, h * 0.40, 155, 200, '#f3d1b0');
+        glow(w * 0.42, h * 0.34, 65, 50, 'rgba(255,250,240,0.65)');
+        glow(w * 0.50, h * 0.41, 16, 48, 'rgba(255,252,245,0.8)');
+        glow(w * 0.40, h * 0.37, 24, 14, '#1b110b'); glow(w * 0.60, h * 0.37, 24, 14, '#1b110b');
+        glow(w * 0.39, h * 0.365, 5, 5, '#ffffff'); glow(w * 0.59, h * 0.365, 5, 5, '#ffffff');
+        glow(w * 0.50, h * 0.52, 42, 14, '#c8565a');
+        glow(w * 0.25, h * 0.51, 14, 14, '#fffaf0');
+      }
+
+      function buildPortrait() {
+        const src = state.sampleSourceCanvas;
+        if (!src.width) return;
+        const spinner = document.getElementById('render-spinner');
+        spinner.classList.remove('hidden'); spinner.classList.add('flex');
+        requestAnimationFrame(() => {
+          const aspect = src.width / src.height;
+          frame.style.aspectRatio = `${src.width} / ${src.height}`;
+          handleResize();
+
+          const maxSide = 1600;
+          const outW = aspect >= 1 ? maxSide : Math.max(480, Math.round(maxSide * aspect));
+          const outH = aspect >= 1 ? Math.max(480, Math.round(maxSide / aspect)) : maxSide;
+
+          const sw = 320, sh = Math.max(120, Math.round(sw / aspect));
+          const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+          sc.getContext('2d').drawImage(src, 0, 0, src.width, src.height, 0, 0, sw, sh);
+          const px = sc.getImageData(0, 0, sw, sh).data;
+
+          const total = sw * sh, raw = new Float32Array(total), hist = new Uint32Array(256);
+          for (let i = 0; i < total; i++) {
+            const p = i * 4, l = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) / 255;
+            raw[i] = l; hist[Math.min(255, Math.max(0, Math.round(l * 255)))]++;
+          }
+          let lo = 0, hi = 255, acc = 0;
+          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.02) { lo = i; break; } }
+          acc = 0;
+          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.98) { hi = i; break; } }
+          const loN = lo / 255, rng = Math.max(0.14, (hi - lo) / 255);
+          const norm = new Float32Array(total);
+          for (let i = 0; i < total; i++) norm[i] = toneCurve((raw[i] - loN) / rng);
+
+          const sepiaC = state.sepiaTextCanvas, colorC = state.colorTextCanvas;
+          sepiaC.width = colorC.width = outW; sepiaC.height = colorC.height = outH;
+          const sCtx = sepiaC.getContext('2d'), cCtx = colorC.getContext('2d');
+          sCtx.clearRect(0, 0, outW, outH); cCtx.clearRect(0, 0, outW, outH);
+
+          const fs = state.fontSize, lh = fs * 0.96, rows = Math.ceil(outH / lh);
+          sCtx.font = cCtx.font = `400 ${fs}px "Inter", sans-serif`;
+          sCtx.textBaseline = cCtx.textBaseline = 'top';
+          const wc = new Map();
+          const getW = ch => { if (!wc.has(ch)) wc.set(ch, Math.max(fs * 0.28, sCtx.measureText(ch).width * 0.92)); return wc.get(ch); };
+
+          let idx = 0, stream = LOVE_LANGUAGES[0].phrase + ' ', cur = 0;
+          for (let r = 0; r < rows; r++) {
+            const y = r * lh, py = Math.min(sh - 1, Math.floor(((y + lh * 0.5) / outH) * sh)), ro = py * sw;
+            let x = r % 2 === 0 ? 0 : -fs * 1.1;
+            while (x < outW) {
+              if (cur >= stream.length) { idx = (idx + 1) % LOVE_LANGUAGES.length; stream = LOVE_LANGUAGES[idx].phrase + ' '; cur = 0; }
+              const ch = stream[cur++], cw = getW(ch);
+              if (ch !== ' ') {
+                const pxi = Math.max(0, Math.min(sw - 1, Math.floor(((x + cw * 0.5) / outW) * sw)));
+                const lum = norm[ro + pxi], alpha = 0.18 + lum * 0.82;
+                const [sr, sg, sb] = mapSepia(lum);
+                sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`; sCtx.fillText(ch, x, y);
+                const p4 = (ro + pxi) * 4, boost = 1.18 + lum * 0.52;
+                cCtx.fillStyle = `rgba(${Math.min(255, px[p4] * boost | 0)},${Math.min(255, px[p4+1] * boost | 0)},${Math.min(255, px[p4+2] * boost | 0)},${alpha.toFixed(2)})`;
+                cCtx.fillText(ch, x, y);
+              }
+              x += cw;
+            }
+          }
+          applyBloom(sepiaC, 0.34); applyBloom(colorC, 0.22);
+          spinner.classList.add('hidden'); spinner.classList.remove('flex');
         });
       }
 
-      const customSongInput = document.getElementById('custom-song-input');
-      setupGroup('music-options', 'music', (btn) => {
-        const isCustom = btn.dataset.value === 'Custom Song';
-        customSongInput.classList.toggle('hidden', !isCustom);
-        if (isCustom) customSongInput.focus();
-      });
+      // --- Burned-in Diagonal Watermark ---
+      function drawWatermark(w, h) {
+        if (state.adminUnlocked) return;
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-Math.PI / 6);
+        ctx.font = '600 18px "Inter", sans-serif';
+        ctx.fillStyle = 'rgba(255, 249, 237, 0.32)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let y = -h; y <= h; y += 105) {
+          for (let x = -w; x <= w; x += 190) {
+            ctx.fillText('PREVIEW • ₹20', x, y);
+          }
+        }
+        ctx.restore();
+      }
 
-      const previewLyric = document.getElementById('preview-lyric');
-      setupGroup('font-options', 'subtitleFont', (btn) => {
-        previewLyric.className = `${btn.dataset.class} text-[17px] text-[#fff9ed]`;
-      });
+      // --- Instagram Story-Style Synced Lyrics Renderer ---
+      function drawInstagramLyrics(songTime, w, h) {
+        const subs = state.subtitles;
+        if (!subs || !subs.length) return;
+        let idx = subs.findIndex(s => songTime >= s.start && songTime <= s.end);
+        if (idx === -1) return;
 
-      setupGroup('ratio-options', 'aspectRatio');
-      setupGroup('quality-options', 'resolution');
+        const cur = subs[idx];
+        const prev = idx > 0 ? subs[idx - 1] : null;
+        const next = idx < subs.length - 1 ? subs[idx + 1] : null;
+        const progress = Math.max(0, Math.min(1, (songTime - cur.start) / Math.max(0.2, cur.end - cur.start)));
 
-      // Submit handler
-      const form = document.getElementById('order-form');
-      const confirmationCard = document.getElementById('confirmation-card');
-      const confirmOrderId = document.getElementById('confirm-order-id');
-      const confirmSummary = document.getElementById('confirm-summary');
-      const waConfirmLink = document.getElementById('wa-confirm-link');
+        const fonts = {
+          serif: 'italic 600 21px "Cormorant Garamond", Georgia, serif',
+          sans: '600 15px "Inter", sans-serif',
+          mono: '500 13px "JetBrains Mono", monospace',
+          script: '600 25px "Caveat", cursive'
+        };
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.95)';
+        ctx.shadowBlur = 10;
 
-        const wa = document.getElementById('whatsapp-input').value.trim();
-        if (!/^[0-9]{10}$/.test(wa)) {
-          alert('Please enter a valid 10-digit WhatsApp number.');
-          return;
+        const baseY = h - 46;
+        ctx.font = fonts[state.subtitleFont] || fonts.serif;
+
+        if (state.lyricStyle === 'fadeup') {
+          if (prev) {
+            ctx.globalAlpha = 0.35;
+            ctx.fillStyle = '#efe0c8';
+            ctx.fillText(prev.text, w / 2, baseY - 24, w - 36);
+          }
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#fff9ed';
+          ctx.fillText(cur.text, w / 2, baseY, w - 36);
+          if (next) {
+            ctx.globalAlpha = 0.35;
+            ctx.fillStyle = '#efe0c8';
+            ctx.fillText(next.text, w / 2, baseY + 24, w - 36);
+          }
+        } else if (state.lyricStyle === 'typewriter') {
+          const chars = Math.max(1, Math.floor(cur.text.length * Math.min(1, progress * 1.15)));
+          ctx.fillStyle = '#fff9ed';
+          ctx.fillText(cur.text.slice(0, chars) + (progress < 0.95 ? '|' : ''), w / 2, baseY, w - 36);
+        } else {
+          // Word-by-word pop/highlight
+          const words = cur.text.split(/\s+/);
+          const activeWord = Math.min(words.length - 1, Math.floor(progress * words.length));
+          const fullW = ctx.measureText(cur.text).width;
+          let drawX = w / 2 - Math.min(fullW, w - 40) / 2;
+          ctx.textAlign = 'left';
+          words.forEach((word, wi) => {
+            ctx.fillStyle = wi <= activeWord ? '#fff9ed' : 'rgba(239, 224, 200, 0.38)';
+            ctx.fillText(word + ' ', drawX, baseY);
+            drawX += ctx.measureText(word + ' ').width;
+          });
+        }
+        ctx.restore();
+      }
+
+      // --- Waypoint Pins (hidden during playback/recording) ---
+      function drawWaypointPins(w, h) {
+        if (state.playing) return;
+        state.waypoints.forEach((pt, i) => {
+          const px = pt.x * w, py = pt.y * h;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 249, 237, 0.92)'; ctx.fill();
+          ctx.strokeStyle = '#120c08'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.font = '700 11px "Inter", sans-serif';
+          ctx.fillStyle = '#120c08'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(i + 1), px, py + 0.5);
+          ctx.restore();
+        });
+      }
+
+      // --- Main Animation Loop ---
+      const spotMask = document.createElement('canvas');
+      function render(now) {
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+        const w = state.viewW, h = state.viewH;
+        ctx.fillStyle = '#0b0705'; ctx.fillRect(0, 0, w, h);
+
+        const timeSec = now * 0.001;
+        let elapsed = 0;
+
+        if (state.playing) {
+          elapsed = (now - state.playStart) / 1000;
+          const pts = state.waypoints.length ? state.waypoints : [{ x: 0.42, y: 0.37 }, { x: 0.58, y: 0.37 }, { x: 0.50, y: 0.50 }];
+          const segDur = 3.6;
+          const totalZoomDur = pts.length * segDur;
+          const totalDur = totalZoomDur + 3.5;
+
+          let tx = 0.5, ty = 0.5, tz = 1.0;
+          state.rgbSpotActive = false;
+
+          if (elapsed < totalZoomDur) {
+            const pIdx = Math.min(pts.length - 1, Math.floor(elapsed / segDur));
+            tx = pts[pIdx].x; ty = pts[pIdx].y; tz = 3.4;
+            state.rgbSpotActive = true;
+          } else if (elapsed > totalDur) {
+            stopPlayback();
+          }
+
+          state.camX += (tx - state.camX) * 0.045;
+          state.camY += (ty - state.camY) * 0.045;
+          state.camZoom += (tz - state.camZoom) * 0.045;
+
+          document.getElementById('play-badge').textContent = `Playing ${fmtTime(elapsed)}`;
+          document.getElementById('play-badge').style.opacity = '1';
+        } else {
+          state.camX += (0.5 - state.camX) * 0.1;
+          state.camY += (0.5 - state.camY) * 0.1;
+          state.camZoom += (1.0 - state.camZoom) * 0.1;
+          state.rgbSpotActive = false;
+          document.getElementById('play-badge').style.opacity = '0';
         }
 
-        orderState.customSong = customSongInput.value.trim();
-        orderState.caption = document.getElementById('caption-input').value.trim() || 'until it became you';
-        orderState.whatsapp = wa;
-        orderState.utr = document.getElementById('utr-input').value.trim() || 'Pending';
+        if (state.sepiaTextCanvas.width) {
+          const floatY = Math.sin(timeSec * 0.85) * 4.5 * state.waveIntensity;
+          const floatScale = 1 + Math.sin(timeSec * 0.72) * 0.01 * state.waveIntensity;
+          const drawSliced = (c2, src) => {
+            const slices = 40, sH = src.height / slices, dH = h / slices, amp = state.waveIntensity * 4.2;
+            for (let i = 0; i < slices; i++) {
+              c2.drawImage(src, 0, i * sH, src.width, sH + 1, Math.sin((i / slices) * Math.PI * 2 + timeSec * 1.35) * amp, i * dH, w, dH + 1);
+            }
+          };
 
-        const orderId = 'WP-' + String(Date.now()).slice(-4);
-        const musicDisplay = orderState.music === 'Custom Song' && orderState.customSong
-          ? `Custom (${orderState.customSong})`
-          : orderState.music;
+          ctx.save();
+          ctx.translate(w / 2, h / 2 + floatY);
+          ctx.scale(state.camZoom * floatScale, state.camZoom * floatScale);
+          ctx.translate(-state.camX * w, -state.camY * h);
+          drawSliced(ctx, state.sepiaTextCanvas);
 
-        // Hook your Firebase Realtime DB push() here if you want automatic queue storage:
-        firebase.database().ref('orders/' + orderId).set({ ...orderState, createdAt: new Date().toISOString(), status: 'pending' });
+          if (state.rgbSpotActive) {
+            const mw = Math.round(w), mh = Math.round(h);
+            if (spotMask.width !== mw || spotMask.height !== mh) { spotMask.width = mw; spotMask.height = mh; }
+            const mc = spotMask.getContext('2d');
+            mc.clearRect(0, 0, mw, mh); drawSliced(mc, state.colorTextCanvas);
+            const sx = state.camX * w, sy = state.camY * h, rad = 110 / state.camZoom;
+            const mg = mc.createRadialGradient(sx, sy, rad * 0.1, sx, sy, rad);
+            mg.addColorStop(0, 'rgba(255,255,255,1)'); mg.addColorStop(1, 'rgba(255,255,255,0)');
+            mc.globalCompositeOperation = 'destination-in'; mc.fillStyle = mg; mc.fillRect(0, 0, mw, mh);
+            mc.globalCompositeOperation = 'source-over';
+            ctx.drawImage(spotMask, 0, 0, w, h);
+          }
+          ctx.restore();
+        }
 
-        confirmOrderId.textContent = '#' + orderId;
-        confirmSummary.innerHTML =
-          `Photo: <strong class="text-[#fff9ed]">${orderState.photoName || 'Uploaded'}</strong><br>` +
-          `Music: <strong class="text-[#fff9ed]">${musicDisplay}</strong><br>` +
-          `Subtitle Font: <strong class="text-[#fff9ed]">${orderState.subtitleFont}</strong><br>` +
-          `Format: <strong class="text-[#fff9ed]">${orderState.aspectRatio} • ${orderState.resolution}</strong><br>` +
-          `WhatsApp: <strong class="text-[#fff9ed]">+91 ${orderState.whatsapp}</strong>`;
+        if (state.playing) {
+          drawInstagramLyrics(state.snippetStart + elapsed, w, h);
+        }
+        drawWaypointPins(w, h);
+        drawWatermark(w, h);
 
-        const waText = [
-          `Hi! I placed an order for a 45s Word-Portrait Video (₹20).`,
-          `Order ID: #${orderId}`,
-          `Photo: ${orderState.photoName || 'Attached next'}`,
-          `Music: ${musicDisplay}`,
-          `Subtitle Font: ${orderState.subtitleFont}`,
-          `Ratio/Quality: ${orderState.aspectRatio}, ${orderState.resolution}`,
-          `Caption: ${orderState.caption}`,
-          `UPI Ref/UTR: ${orderState.utr}`
-        ].join('');
+        requestAnimationFrame(render);
+      }
 
-        waConfirmLink.href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+      // --- Resize ---
+      function handleResize() {
+        const r = frame.getBoundingClientRect();
+        state.viewW = Math.max(200, r.width); state.viewH = Math.max(200, r.height);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(state.viewW * state.dpr);
+        canvas.height = Math.round(state.viewH * state.dpr);
+      }
+      window.addEventListener('resize', handleResize);
 
-        form.classList.add('hidden');
-        confirmationCard.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      // --- Waypoints ---
+      frame.addEventListener('click', e => {
+        if (state.playing || state.waypoints.length >= 4) return;
+        const r = frame.getBoundingClientRect();
+        state.waypoints.push({
+          x: Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / r.width)),
+          y: Math.max(0.06, Math.min(0.94, (e.clientY - r.top) / r.height))
+        });
+        document.getElementById('pt-count').textContent = state.waypoints.length;
+      });
+      document.getElementById('btn-clear-pts').addEventListener('click', () => {
+        state.waypoints = [];
+        document.getElementById('pt-count').textContent = '0';
       });
 
-      document.getElementById('new-order-btn').addEventListener('click', () => {
-        confirmationCard.classList.add('hidden');
-        form.classList.remove('hidden');
+      // --- Playback ---
+      const playBtn = document.getElementById('btn-play');
+      function stopPlayback() {
+        state.playing = false;
+        playBtn.innerHTML = '&#9654; Play Preview';
+        audio.pause();
+        if (state.recording && state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          state.mediaRecorder.stop();
+        }
+      }
+      playBtn.addEventListener('click', () => {
+        if (state.playing) { stopPlayback(); return; }
+        state.playing = true;
+        state.playStart = performance.now();
+        playBtn.innerHTML = '&#9632; Stop';
+        if (audio.src) {
+          try { audio.currentTime = state.snippetStart; } catch (_) {}
+          audio.play().catch(() => {});
+        }
+      });
+
+      // --- Admin Clean Mode & Recorder ---
+      let tapCount = 0, tapTimer = null;
+      function promptAdminUnlock() {
+        if (state.adminUnlocked) return;
+        const pin = prompt('Enter Admin PIN to unlock clean video download:');
+        if (pin === ADMIN_PIN) {
+          state.adminUnlocked = true;
+          document.getElementById('admin-badge').classList.remove('hidden');
+          document.getElementById('btn-record-clean').classList.remove('hidden');
+          alert('Admin Clean Mode unlocked! Watermark is removed.');
+        } else if (pin !== null) {
+          alert('Incorrect PIN.');
+        }
+      }
+      document.getElementById('secret-admin-trigger').addEventListener('click', () => {
+        tapCount++; clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => tapCount = 0, 1400);
+        if (tapCount >= 5) { tapCount = 0; promptAdminUnlock(); }
+      });
+
+      document.getElementById('btn-record-clean').addEventListener('click', () => {
+        if (!state.adminUnlocked) return;
+        state.recordedChunks = [];
+        const stream = canvas.captureStream(30);
+        try {
+          if (audio.src && audio.captureStream) {
+            audio.captureStream().getAudioTracks().forEach(t => stream.addTrack(t));
+          }
+        } catch (_) {}
+        const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+        state.mediaRecorder = rec;
+        rec.ondataavailable = e => { if (e.data.size) state.recordedChunks.push(e.data); };
+        rec.onstop = () => {
+          state.recording = false;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(state.recordedChunks, { type: 'video/webm' }));
+          a.download = 'until-it-became-you-clean.webm';
+          a.click();
+        };
+        state.recording = true;
+        state.playing = true;
+        state.playStart = performance.now();
+        playBtn.innerHTML = '&#9632; Stop';
+        if (audio.src) {
+          try { audio.currentTime = state.snippetStart; } catch (_) {}
+          audio.play().catch(() => {});
+        }
+        rec.start();
+      });
+
+      // --- Uploads ---
+      document.getElementById('btn-upload').addEventListener('click', () => document.getElementById('file-input').click());
+      document.getElementById('file-input').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, 1200 / Math.max(img.width, img.height));
+            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * sc));
+            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * sc));
+            state.sampleSourceCanvas.getContext('2d').drawImage(img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height);
+            state.waypoints = []; document.getElementById('pt-count').textContent = '0';
+            buildPortrait();
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f); e.target.value = '';
+      });
+
+      document.getElementById('btn-upload-mp3').addEventListener('click', () => document.getElementById('mp3-input').click());
+      document.getElementById('mp3-input').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        audio.src = URL.createObjectURL(f);
+        audio.onloadedmetadata = () => {
+          sliderStart.max = Math.max(10, Math.floor(audio.duration - 10));
+        };
+      });
+
+      // --- Preset Tracks, Lyric Style & Font Groups ---
+      document.querySelectorAll('#preset-tracks button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#preset-tracks button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const t = PRESET_TRACKS[parseInt(b.dataset.preset, 10)];
+          state.activeSongName = t.name;
+          state.subtitles = t.subtitles;
+          state.snippetStart = 0;
+          sliderStart.value = 0;
+          document.getElementById('val-start-time').textContent = '0:00';
+          audio.src = t.audioUrl;
+          lyricsStatus.innerHTML = `Loaded: <span class="text-[#fff9ed]">${t.name}</span> (${t.subtitles.length} lines)`;
+        });
+      });
+
+      document.querySelectorAll('#style-group button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#style-group button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          state.lyricStyle = b.dataset.style;
+        });
+      });
+
+      document.querySelectorAll('#font-group button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#font-group button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          state.subtitleFont = b.dataset.font;
+        });
+      });
+
+      // --- WhatsApp Approval Ping ---
+      document.getElementById('btn-wa-approve').addEventListener('click', () => {
+        const wa = document.getElementById('cust-wa').value.trim();
+        const utr = document.getElementById('cust-utr').value.trim() || 'Screenshot attached';
+        const orderId = 'WP-' + String(Date.now()).slice(-4);
+        const ptsText = state.waypoints.map((p, i) => `${i + 1}:(${(p.x * 100).toFixed(0)}%,${(p.y * 100).toFixed(0)}%)`).join(' ');
+        const msg = [
+          `Hi! I paid ₹20 for a Word-Portrait Video. Please approve and send the clean video without watermark.`,
+          `Order ID: #${orderId}`,
+          `My WhatsApp: ${wa || 'This chat'}`,
+          `Song / Lyrics: ${state.activeSongName} (starts at ${fmtTime(state.snippetStart)})`,
+          `Lyric Style: ${state.lyricStyle} | Font: ${state.subtitleFont}`,
+          `Zoom Points: ${ptsText || 'Auto'}`,
+          `UTR/Proof: ${utr}`
+        ].join('\n');
+        window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+
+      // --- Init ---
+      window.addEventListener('load', () => {
+        handleResize();
+        generateDemoPortrait();
+        buildPortrait();
+        loadMusicCatalog('romantic bollywood love');
+        requestAnimationFrame(render);
       });
     })();
   </script>
