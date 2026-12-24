@@ -53,6 +53,8 @@
       width: 13px; height: 13px; border-radius: 50%;
       background: #fff9ed; box-shadow: 0 0 8px rgba(255, 249, 237, 0.85); cursor: pointer;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="flex flex-col items-center px-3 sm:px-4 py-5 sm:py-7">
@@ -112,7 +114,7 @@
         </button>
       </div>
 
-      <!-- 2. Instagram Story-Style Synced Lyrics Search (LRCLIB) + MP3 Upload -->
+      <!-- 2. Instagram Story-Style Music Search (iTunes 30s Audio + Auto LRCLIB Synced Lyrics) -->
       <div class="flex flex-col gap-2 pt-1 border-t border-[#8f6745]/20">
         <div class="flex items-center justify-between">
           <span class="text-[10px] uppercase tracking-[0.2em] text-[#c9a27b]">Song &amp; Synced Lyrics</span>
@@ -121,7 +123,6 @@
           </button>
         </div>
 
-        <!-- Instagram Story-style Music Search (iTunes 30s Audio + Auto LRCLIB Synced Lyrics) -->
         <div class="flex gap-1.5">
           <input id="lyrics-search" type="text" placeholder="Search any song or artist (e.g. Tum Hi Ho, Perfect)..."
             class="flex-1 rounded-lg bg-[#0b0705] border border-[#8f6745]/40 px-2.5 py-2 text-[11px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
@@ -147,7 +148,7 @@
         <!-- Scrollable Instagram-style Song List -->
         <div id="lyrics-results" class="max-h-44 overflow-y-auto rounded-xl border border-[#8f6745]/35 bg-[#0b0705]/95 divide-y divide-[#8f6745]/20 text-[11px]"></div>
 
-        <!-- Start-Time Snippet Slider (Instagram Story style) -->
+        <!-- Start-Time Snippet Slider -->
         <label class="flex flex-col gap-1 mt-0.5">
           <div class="flex justify-between text-[10px] text-[#c9a27b]">
             <span>Snippet Start Time</span>
@@ -197,7 +198,8 @@
       </div>
     </section>
 
-    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+    <!-- Fixed file input: accept="image/*" for mobile compatibility -->
+    <input id="file-input" type="file" accept="image/*" class="hidden" />
     <input id="mp3-input" type="file" accept="audio/*" class="hidden" />
 
     <!-- Tap 5 times for hidden Admin Clean Mode -->
@@ -219,38 +221,11 @@
 
       document.getElementById('upi-label').textContent = BUSINESS_UPI_ID;
 
-      // Built-in fallback presets (drop your Mixkit/Pixabay MP3s into songs/ folder)
-      const PRESET_TRACKS = [
-        {
-          name: 'Romantic Lo-fi',
-          audioUrl: 'songs/lofi.mp3',
-          subtitles: [
-            { start: 0.0, end: 4.5, text: 'he wrote "I love you" in 60 languages' },
-            { start: 4.5, end: 9.0, text: 'every single word found its place' },
-            { start: 9.0, end: 13.5, text: 'until every shadow and light' },
-            { start: 13.5, end: 18.0, text: 'slowly turned into you' }
-          ]
-        },
-        {
-          name: 'Acoustic Piano',
-          audioUrl: 'songs/piano.mp3',
-          subtitles: [
-            { start: 0.0, end: 4.5, text: 'some feelings cannot fit in one language' },
-            { start: 4.5, end: 9.0, text: 'so I wrote it in sixty different ways' },
-            { start: 9.0, end: 13.5, text: 'and traced every detail of your smile' },
-            { start: 13.5, end: 18.0, text: 'until it became you' }
-          ]
-        },
-        {
-          name: 'Soft Violin',
-          audioUrl: 'songs/violin.mp3',
-          subtitles: [
-            { start: 0.0, end: 4.5, text: 'look closer at the lines' },
-            { start: 4.5, end: 9.0, text: 'every letter whispers your name' },
-            { start: 9.0, end: 13.5, text: 'a portrait woven out of love' },
-            { start: 13.5, end: 18.0, text: 'forever yours' }
-          ]
-        }
+      const DEFAULT_SUBTITLES = [
+        { start: 0.0, end: 4.5, text: 'he wrote "I love you" in 60 languages' },
+        { start: 4.5, end: 9.0, text: 'every single word found its place' },
+        { start: 9.0, end: 13.5, text: 'until every shadow and light' },
+        { start: 13.5, end: 18.0, text: 'slowly turned into you' }
       ];
 
       const LOVE_LANGUAGES = [
@@ -309,8 +284,8 @@
         adminUnlocked: false,
 
         waypoints: [],
-        activeSongName: PRESET_TRACKS[0].name,
-        subtitles: PRESET_TRACKS[0].subtitles,
+        activeSongName: 'Romantic Lo-fi',
+        subtitles: DEFAULT_SUBTITLES,
         snippetStart: 0,
         lyricStyle: 'fadeup',
         subtitleFont: 'serif',
@@ -330,7 +305,6 @@
         return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
       }
 
-      // Parse .lrc synced lyrics into [{ start, end, text }]
       function parseLRC(lrcText) {
         const lines = [];
         const re = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/;
@@ -350,7 +324,7 @@
         return lines;
       }
 
-      // --- LRCLIB Live Synced Lyrics Search ---
+      // --- Instagram Story-Style Music Search (iTunes + LRCLIB) ---
       const resultsBox = document.getElementById('lyrics-results');
       const lyricsStatus = document.getElementById('lyrics-status');
       const sliderStart = document.getElementById('slider-start');
@@ -387,7 +361,6 @@
               lyricsStatus.innerHTML = `Selected: <span class="text-[#fff9ed]">${state.activeSongName}</span> &bull; fetching lyrics…`;
               try { audio.currentTime = 0; audio.play().catch(() => {}); } catch (_) {}
 
-              // Auto-fetch synced lyrics from LRCLIB
               try {
                 const lRes = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(s.trackName + ' ' + s.artistName)}`);
                 const lData = await lRes.json();
@@ -627,7 +600,6 @@
           ctx.fillStyle = '#fff9ed';
           ctx.fillText(cur.text.slice(0, chars) + (progress < 0.95 ? '|' : ''), w / 2, baseY, w - 36);
         } else {
-          // Word-by-word pop/highlight
           const words = cur.text.split(/\s+/);
           const activeWord = Math.min(words.length - 1, Math.floor(progress * words.length));
           const fullW = ctx.measureText(cur.text).width;
@@ -642,7 +614,7 @@
         ctx.restore();
       }
 
-      // --- Waypoint Pins (hidden during playback/recording) ---
+      // --- Waypoint Pins ---
       function drawWaypointPins(w, h) {
         if (state.playing) return;
         state.waypoints.forEach((pt, i) => {
@@ -836,27 +808,43 @@
         rec.start();
       });
 
-      // --- Uploads ---
-      document.getElementById('btn-upload').addEventListener('click', () => document.getElementById('file-input').click());
-      document.getElementById('file-input').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            const sc = Math.min(1, 1200 / Math.max(img.width, img.height));
-            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * sc));
-            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * sc));
-            state.sampleSourceCanvas.getContext('2d').drawImage(img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height);
-            state.waypoints = []; document.getElementById('pt-count').textContent = '0';
-            buildPortrait();
-          };
-          img.src = ev.target.result;
-        };
-        r.readAsDataURL(f); e.target.value = '';
+      // --- Fixed Image Upload (URL.createObjectURL + error handling + value reset) ---
+      const fileInput = document.getElementById('file-input');
+      document.getElementById('btn-upload').addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
       });
 
-      document.getElementById('btn-upload-mp3').addEventListener('click', () => document.getElementById('mp3-input').click());
+      fileInput.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const objUrl = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          const sc = Math.min(1, 1200 / Math.max(img.width, img.height));
+          state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * sc));
+          state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * sc));
+          state.sampleSourceCanvas.getContext('2d').drawImage(
+            img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height
+          );
+          URL.revokeObjectURL(objUrl);
+          state.waypoints = [];
+          document.getElementById('pt-count').textContent = '0';
+          buildPortrait();
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          alert('Could not load that image. Please try a JPG or PNG photo.');
+        };
+        img.src = objUrl;
+      });
+
+      // --- MP3 Upload ---
+      document.getElementById('btn-upload-mp3').addEventListener('click', () => {
+        const mp3Input = document.getElementById('mp3-input');
+        mp3Input.value = '';
+        mp3Input.click();
+      });
       document.getElementById('mp3-input').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         audio.src = URL.createObjectURL(f);
@@ -865,22 +853,7 @@
         };
       });
 
-      // --- Preset Tracks, Lyric Style & Font Groups ---
-      document.querySelectorAll('#preset-tracks button').forEach(b => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#preset-tracks button').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          const t = PRESET_TRACKS[parseInt(b.dataset.preset, 10)];
-          state.activeSongName = t.name;
-          state.subtitles = t.subtitles;
-          state.snippetStart = 0;
-          sliderStart.value = 0;
-          document.getElementById('val-start-time').textContent = '0:00';
-          audio.src = t.audioUrl;
-          lyricsStatus.innerHTML = `Loaded: <span class="text-[#fff9ed]">${t.name}</span> (${t.subtitles.length} lines)`;
-        });
-      });
-
+      // --- Lyric Style & Font Groups ---
       document.querySelectorAll('#style-group button').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('#style-group button').forEach(x => x.classList.remove('active'));
