@@ -6,18 +6,18 @@
   <title>until it became you</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond (italic serif header & pill), Inter (UI) -->
+  <!-- Google Fonts: Cormorant Garamond (italic serif header & pill), Inter (micro-typography & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #0b0806;
-      --bg-warm: #1a120c;
-      --champagne: #fff4d9;
-      --sepia-light: #d8be9b;
-      --sepia-mid: #8a6d4e;
-      --sepia-dark: #261a12;
+      --bg-deep: #0b0705;
+      --bg-warm: #17100b;
+      --champagne: #fff9ed;
+      --sepia-light: #efe0c8;
+      --sepia-mid: #8f6745;
+      --sepia-dark: #1a110a;
     }
 
     * {
@@ -29,7 +29,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 50% 24%, #1f160f 0%, #120c08 46%, #0b0806 100%);
+      background: radial-gradient(circle at 50% 22%, #1d140d 0%, #110b07 48%, #0b0705 100%);
       color: var(--champagne);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -38,22 +38,29 @@
     .font-serif-glow {
       font-family: 'Cormorant Garamond', Georgia, serif;
       text-shadow:
-        0 0 18px rgba(255, 244, 217, 0.5),
-        0 0 42px rgba(216, 190, 155, 0.25);
+        0 0 18px rgba(255, 249, 237, 0.52),
+        0 0 42px rgba(201, 162, 123, 0.28);
     }
 
-    .font-serif-pill {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    .portrait-frame-shadow {
+      box-shadow:
+        inset 0 0 54px 12px #0b0705,
+        0 26px 76px rgba(0, 0, 0, 0.88);
     }
 
-    /* Custom minimalist sepia/champagne sliders */
+    .drop-highlight {
+      outline: 2px dashed rgba(255, 249, 237, 0.8);
+      outline-offset: -8px;
+    }
+
+    /* Minimalist sepia/champagne sliders */
     input[type="range"].sepia-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 2px;
       border-radius: 999px;
-      background: rgba(138, 109, 78, 0.35);
+      background: rgba(143, 103, 69, 0.4);
       outline: none;
       cursor: pointer;
     }
@@ -63,8 +70,8 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #fff4d9;
-      box-shadow: 0 0 8px rgba(255, 244, 217, 0.72);
+      background: #fff9ed;
+      box-shadow: 0 0 8px rgba(255, 249, 237, 0.8);
       cursor: pointer;
     }
     input[type="range"].sepia-slider::-moz-range-thumb {
@@ -72,27 +79,16 @@
       height: 12px;
       border: none;
       border-radius: 50%;
-      background: #fff4d9;
-      box-shadow: 0 0 8px rgba(255, 244, 217, 0.72);
+      background: #fff9ed;
+      box-shadow: 0 0 8px rgba(255, 249, 237, 0.8);
       cursor: pointer;
-    }
-
-    .portrait-frame-shadow {
-      box-shadow:
-        inset 0 0 56px 14px #0b0806,
-        0 26px 76px rgba(0, 0, 0, 0.85);
-    }
-
-    .drop-highlight {
-      outline: 2px dashed rgba(255, 244, 217, 0.75);
-      outline-offset: -8px;
     }
   </style>
 </head>
 <body class="flex flex-col items-center justify-start px-3 sm:px-4 py-5 sm:py-7">
 
   <!-- Main Centered Vertical Layout -->
-  <main class="w-full max-w-[490px] flex flex-col items-center">
+  <main class="w-full max-w-[500px] flex flex-col items-center">
 
     <!-- 1. Centered Italic Serif Glowing Header -->
     <header class="mb-3.5 text-center w-full">
@@ -100,86 +96,86 @@
         id="header-text"
         contenteditable="false"
         spellcheck="false"
-        class="font-serif-glow italic font-normal text-[32px] sm:text-[40px] leading-[1.12] tracking-wide text-[#fff4d9] outline-none rounded-lg px-2 py-0.5 transition"
+        class="font-serif-glow italic font-normal text-[32px] sm:text-[40px] leading-[1.12] tracking-wide text-[#fff9ed] outline-none rounded-lg px-2 py-0.5 transition"
       >until it became you</h1>
     </header>
 
-    <!-- 2. Pure Text Portrait Canvas Container (100% Text, Zero Photo Underlay) -->
+    <!-- 2. Pure Micro-Typography Portrait Canvas Container (Dynamic Aspect Ratio, Zero Underlay) -->
     <section
       id="portrait-frame"
-      class="relative w-full aspect-[6/7] rounded-2xl overflow-hidden bg-[#0b0806] border border-[#8a6d4e]/25 portrait-frame-shadow cursor-none select-none touch-none transition-[aspect-ratio] duration-300"
-      title="Move cursor to zoom & reveal true RGB text colors • Scroll to adjust zoom (2.0x–6.5x) • Drag & drop any photo"
+      class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/25 portrait-frame-shadow cursor-none select-none touch-none transition-[aspect-ratio] duration-300"
+      title="Hover or touch to zoom &amp; tint letters in original RGB • Scroll to adjust zoom (2.0x–6.5x) • Drag &amp; drop any photo"
     >
       <canvas id="portrait-canvas" class="block w-full h-full"></canvas>
 
-      <!-- Subtle outer vignette melting edges into espresso -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0806]/85 to-transparent"></div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0806]/85 to-transparent"></div>
+      <!-- Subtle top/bottom vignette melting into espresso -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0705]/80 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0705]/80 to-transparent"></div>
 
       <!-- Zoom Level Badge -->
-      <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase bg-[#0b0806]/75 border border-[#8a6d4e]/35 text-[#fff4d9]/90 backdrop-blur-sm opacity-0 transition-opacity duration-200">
+      <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase bg-[#0b0705]/75 border border-[#8f6745]/40 text-[#fff9ed]/90 backdrop-blur-sm opacity-0 transition-opacity duration-200">
         1.0x
       </div>
 
       <!-- Intro Skip Hint -->
-      <div id="intro-hint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase bg-[#0b0806]/60 border border-[#fff4d9]/20 text-[#fff4d9]/70 backdrop-blur-sm opacity-0 transition-opacity duration-500">
+      <div id="intro-hint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase bg-[#0b0705]/65 border border-[#fff9ed]/25 text-[#fff9ed]/80 backdrop-blur-sm opacity-0 transition-opacity duration-500">
         Tap or move to explore
       </div>
 
       <!-- Drag & Drop Overlay -->
-      <div id="drop-overlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0806]/85 backdrop-blur-sm z-30">
+      <div id="drop-overlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/85 backdrop-blur-sm z-30">
         <div class="text-center px-6">
-          <p class="font-serif-glow italic text-2xl text-[#fff4d9]">Drop photo to weave in text</p>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-[#8a6d4e] mt-1">100% pure typography • Zero underlay</p>
+          <p class="font-serif-glow italic text-2xl text-[#fff9ed]">Drop photo to engrave in text</p>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#c9a27b] mt-1">100% pure micro-typography &bull; Zero underlay</p>
         </div>
       </div>
 
       <!-- Rendering Indicator -->
-      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0806]/70 backdrop-blur-[2px] z-20">
-        <div class="px-4 py-2 rounded-full bg-[#1a120c] border border-[#8a6d4e]/35 text-[11px] text-[#fff4d9]">
-          Weaving 60 languages in pure text…
+      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/72 backdrop-blur-[2px] z-20">
+        <div class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/40 text-[11px] text-[#fff9ed] shadow-xl">
+          Weaving 60 languages in pure micro-text&hellip;
         </div>
       </div>
     </section>
 
-    <!-- 3. Bold White Caption (Editable via Edit Text) -->
+    <!-- 3. Editable Bold White Caption (No for-her.ts card!) -->
     <p
       id="caption-text"
       contenteditable="false"
       spellcheck="false"
-      class="mt-4 px-2 text-center text-[17px] sm:text-[19px] font-semibold leading-snug tracking-tight text-white max-w-[400px] outline-none rounded-md py-0.5 transition"
+      class="mt-4 px-2 text-center text-[17px] sm:text-[19px] font-semibold leading-snug tracking-tight text-white max-w-[420px] outline-none rounded-md py-0.5 transition"
     >he wrote &ldquo;I love you&rdquo; in 60 languages and it turned into me</p>
 
-    <!-- 4. Minimalist Control Dock (NO Clarity / Underlay slider, NO for-her.ts box) -->
-    <section class="w-full mt-4 rounded-xl border border-[#8a6d4e]/25 bg-[#120c08]/90 backdrop-blur-md p-3 flex flex-col gap-3">
+    <!-- 4. Minimalist Control Dock -->
+    <section class="w-full mt-4 rounded-xl border border-[#8f6745]/25 bg-[#120c08]/92 backdrop-blur-md p-3 flex flex-col gap-3">
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <button
             id="btn-upload"
             type="button"
-            class="px-3 py-1.5 rounded-lg bg-[#fff4d9] text-[#120c08] text-[11px] font-semibold hover:bg-[#d8be9b] transition active:scale-95"
+            class="px-3 py-1.5 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition active:scale-95"
           >
             Upload Photo
           </button>
           <button
             id="btn-replay"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#fff4d9] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
+            class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
           >
             Replay Intro
           </button>
           <button
             id="btn-zoom-toggle"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#d8be9b]/40 bg-[#8a6d4e]/20 text-[#fff4d9] text-[11px] font-medium hover:bg-[#8a6d4e]/30 transition active:scale-95"
+            class="px-2.5 py-1.5 rounded-lg border border-[#c9a27b]/45 bg-[#8f6745]/20 text-[#fff9ed] text-[11px] font-medium hover:bg-[#8f6745]/35 transition active:scale-95"
           >
             Zoom: On
           </button>
           <button
             id="btn-edit-text"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#d8be9b] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
+            class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#efe0c8] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
           >
             Edit Text
           </button>
@@ -188,41 +184,41 @@
         <button
           id="btn-download"
           type="button"
-          class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#fff4d9] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
+          class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
         >
           Export PNG
         </button>
       </div>
 
-      <!-- Contrast, Density & Wave Sliders (Pure Text Controls Only) -->
+      <!-- Contrast, Density & Wave Sliders -->
       <div class="grid grid-cols-3 gap-3 px-0.5">
         <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
             <span>Contrast</span>
-            <span id="val-contrast" class="text-[#fff4d9] tabular-nums">1.65</span>
+            <span id="val-contrast" class="text-[#fff9ed] tabular-nums">1.15</span>
           </div>
-          <input id="slider-contrast" type="range" min="1.0" max="2.6" step="0.05" value="1.65" class="sepia-slider" />
+          <input id="slider-contrast" type="range" min="0.6" max="2.2" step="0.05" value="1.15" class="sepia-slider" />
         </label>
 
         <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
             <span>Density</span>
-            <span id="val-density" class="text-[#fff4d9] tabular-nums">6.4px</span>
+            <span id="val-density" class="text-[#fff9ed] tabular-nums">4.2px</span>
           </div>
-          <input id="slider-density" type="range" min="5.0" max="9.0" step="0.2" value="6.4" class="sepia-slider" />
+          <input id="slider-density" type="range" min="2.8" max="8.0" step="0.2" value="4.2" class="sepia-slider" />
         </label>
 
         <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
             <span>Wave / Float</span>
-            <span id="val-wave" class="text-[#fff4d9] tabular-nums">55%</span>
+            <span id="val-wave" class="text-[#fff9ed] tabular-nums">55%</span>
           </div>
           <input id="slider-wave" type="range" min="0" max="100" step="1" value="55" class="sepia-slider" />
         </label>
       </div>
 
-      <p class="text-[10px] text-center text-[#8a6d4e]/90">
-        100% pure wavy text portrait &bull; Hover or touch to zoom &amp; tint letters in original RGB &bull; Scroll to zoom (2.0x&ndash;6.5x)
+      <p class="text-[10px] text-center text-[#8f6745]">
+        100% pure wavy micro-text portrait &bull; Hover or touch to zoom &amp; tint letters in original RGB &bull; Scroll to zoom (2.0x&ndash;6.5x)
       </p>
     </section>
 
@@ -230,85 +226,86 @@
     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
 
     <!-- Subtle Toast Notification -->
-    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#261a12] border border-[#d8be9b]/35 text-[11px] text-[#fff4d9] shadow-xl"></div>
+    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1f150e] border border-[#c9a27b]/40 text-[11px] text-[#fff9ed] shadow-xl"></div>
   </main>
 
   <script>
     /**
-     * "until it became you" — Pure Typographic Portrait Engine
-     * Renders 100% from tiny, tightly-packed text characters of "I love you"
-     * in 60 languages. Absolutely NO base photo underlay anywhere in the
-     * visible canvas layers. The offscreen source canvas is used strictly
-     * for getImageData() pixel sampling.
+     * "until it became you" — Fine-Art Pure Micro-Typography Portrait Engine
+     *
+     * Renders ANY photo into an 1800px-class 100% pure typographic portrait
+     * made exclusively from tightly packed rows of "I love you" in 60 languages.
+     * ZERO base photo underlay is ever drawn—every visible highlight, shadow,
+     * glow, and RGB color reveal comes strictly from the rendered text itself.
      */
     (function () {
       'use strict';
 
-      // --- 1. "I love you" in 60 Languages ---
+      // --- 1. Exact 60 Languages for "I love you" ---
       const LOVE_LANGUAGES = [
         { lang: 'English', phrase: 'I love you' },
         { lang: 'Spanish', phrase: 'Te amo' },
         { lang: 'French', phrase: "Je t'aime" },
-        { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
-        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' },
-        { lang: 'Japanese', phrase: '愛してる' },
-        { lang: 'Arabic', phrase: 'أحبك' },
-        { lang: 'Korean', phrase: '사랑해' },
         { lang: 'Italian', phrase: 'Ti amo' },
-        { lang: 'German', phrase: 'Ich liebe dich' },
         { lang: 'Portuguese', phrase: 'Eu te amo' },
-        { lang: 'Russian', phrase: 'Я тебя люблю' },
-        { lang: 'Mandarin', phrase: '我爱你' },
-        { lang: 'Turkish', phrase: 'Seni seviyorum' },
+        { lang: 'German', phrase: 'Ich liebe dich' },
         { lang: 'Dutch', phrase: 'Ik hou van jou' },
-        { lang: 'Polish', phrase: 'Kocham cię' },
         { lang: 'Swedish', phrase: 'Jag älskar dig' },
         { lang: 'Norwegian', phrase: 'Jeg elsker deg' },
         { lang: 'Danish', phrase: 'Jeg elsker dig' },
         { lang: 'Finnish', phrase: 'Rakastan sinua' },
-        { lang: 'Greek', phrase: 'Σ’ αγαπώ' },
+        { lang: 'Polish', phrase: 'Kocham cię' },
         { lang: 'Czech', phrase: 'Miluji tě' },
+        { lang: 'Slovak', phrase: 'Ľúbim ťa' },
         { lang: 'Hungarian', phrase: 'Szeretlek' },
         { lang: 'Romanian', phrase: 'Te iubesc' },
+        { lang: 'Greek', phrase: 'Σ’ αγαπώ' },
+        { lang: 'Turkish', phrase: 'Seni seviyorum' },
+        { lang: 'Russian', phrase: 'Я тебя люблю' },
         { lang: 'Ukrainian', phrase: 'Я тебе кохаю' },
+        { lang: 'Bulgarian', phrase: 'Обичам те' },
+        { lang: 'Serbian', phrase: 'Волим те' },
+        { lang: 'Croatian', phrase: 'Volim te' },
+        { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
+        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' },
+        { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
+        { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' },
+        { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
+        { lang: 'Arabic', phrase: 'أحبك' },
+        { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
+        { lang: 'Persian', phrase: 'دوستت دارم' },
+        { lang: 'Japanese', phrase: '愛してる' },
+        { lang: 'Korean', phrase: '사랑해' },
+        { lang: 'Mandarin', phrase: '我爱你' },
+        { lang: 'Cantonese', phrase: '我愛你' },
         { lang: 'Vietnamese', phrase: 'Anh yêu em' },
         { lang: 'Thai', phrase: 'ฉันรักคุณ' },
         { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
         { lang: 'Malay', phrase: 'Saya cinta padamu' },
         { lang: 'Filipino', phrase: 'Mahal kita' },
-        { lang: 'Icelandic', phrase: 'Ég elska þig' },
-        { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
-        { lang: 'Marathi', phrase: 'मी तुझ्यावर प्रेम करतो' },
-        { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
-        { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' },
-        { lang: 'Malayalam', phrase: 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു' },
-        { lang: 'Gujarati', phrase: 'હું તને પ્રેમ કરું છું' },
-        { lang: 'Punjabi', phrase: 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ' },
-        { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
-        { lang: 'Persian', phrase: 'دوستت دارم' },
-        { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
         { lang: 'Swahili', phrase: 'Nakupenda' },
-        { lang: 'Irish', phrase: 'Is breá liom thú' },
-        { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' },
-        { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
-        { lang: 'Croatian', phrase: 'Volim te' },
-        { lang: 'Albanian', phrase: 'Të dua' },
-        { lang: 'Catalan', phrase: "T'estimo" },
-        { lang: 'Afrikaans', phrase: 'Ek is lief vir jou' },
-        { lang: 'Esperanto', phrase: 'Mi amas vin' },
+        { lang: 'Zulu', phrase: 'Ngiyakuthanda' },
+        { lang: 'Yoruba', phrase: 'Mo nifẹ rẹ' },
         { lang: 'Hawaiian', phrase: 'Aloha au iā ʻoe' },
-        { lang: 'Slovenian', phrase: 'Ljubim te' },
-        { lang: 'Slovak', phrase: 'Ľúbim ťa' },
+        { lang: 'Maori', phrase: 'Aroha ahau ki a koe' },
+        { lang: 'Icelandic', phrase: 'Ég elska þig' },
+        { lang: 'Irish', phrase: 'Is breá liom thú' },
+        { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
+        { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' },
+        { lang: 'Latin', phrase: 'Te amo' },
+        { lang: 'Catalan', phrase: "T'estimo" },
         { lang: 'Basque', phrase: 'Maite zaitut' },
-        { lang: 'Māori', phrase: 'Aroha ahau ki a koe' },
         { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' },
-        { lang: 'Haitian Creole', phrase: 'Mwen renmen ou' },
-        { lang: 'Kinyarwanda', phrase: 'Ndagukunda' },
-        { lang: 'Nepali', phrase: 'म तिमीलाई माया गर्छु' },
-        { lang: 'Serbian', phrase: 'Волим те' }
+        { lang: 'Georgian', phrase: 'მიყვარხარ' },
+        { lang: 'Latvian', phrase: 'Es tevi mīlu' },
+        { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
+        { lang: 'Estonian', phrase: 'Ma armastan sind' },
+        { lang: 'Slovenian', phrase: 'Ljubim te' },
+        { lang: 'Albanian', phrase: 'Të dua' },
+        { lang: 'Maltese', phrase: 'Inħobbok' }
       ];
 
-      // --- 2. DOM Elements ---
+      // --- 2. DOM References ---
       const frame = document.getElementById('portrait-frame');
       const canvas = document.getElementById('portrait-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
@@ -335,53 +332,50 @@
       const valWave = document.getElementById('val-wave');
       const toastEl = document.getElementById('toast');
 
-      // --- 3. Dynamic High-Resolution Text Canvas Dimensions ---
-      let MOSAIC_W = 960;
-      let MOSAIC_H = 1120;
-
+      // --- 3. Application State ---
       const state = {
         viewW: 480,
-        viewH: 560,
+        viewH: 600,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
 
-        // Offscreen data-only canvas (used strictly for getImageData sampling)
+        // Internal offscreen source canvas (STRICTLY for getImageData sampling)
         sampleSourceCanvas: document.createElement('canvas'),
 
-        // Offscreen pre-rendered 100% pure-text portrait layers (zero photo underlay!)
-        textSepiaCanvas: document.createElement('canvas'),
-        textColorCanvas: document.createElement('canvas'),
+        // Pre-rendered 100% pure-text high-res layers (ZERO photo underlay!)
+        sepiaTextCanvas: document.createElement('canvas'),
+        colorTextCanvas: document.createElement('canvas'),
 
-        // Spatial lookup grid storing language index per text cell
-        gridCols: 64,
-        gridRows: 74,
-        langGrid: new Uint8Array(64 * 74),
+        // Lightweight spatial lookup table mapping (row, col) -> language index
+        gridCols: 90,
+        gridRows: 112,
+        langGrid: new Uint8Array(90 * 112),
 
-        // Pure text tuning parameters
-        contrast: 1.65,
-        fontSize: 6.4,
+        // Micro-typography & animation tuning
+        contrast: 1.15,
+        fontSize: 4.2,
+        lineHeightFactor: 0.96,
         waveIntensity: 0.55,
-        lineHeightFactor: 0.98,
-        colorSpotlightRadius: 150,
+        colorSpotlightRadius: 155,
 
-        // Camera & Cursor tracking
+        // Camera & cursor interaction (starts calmly at 1.0x)
         zoomEnabled: true,
-        hoverZoom: 3.5,
+        hoverZoom: 3.6,
         pointerActive: false,
         normX: 0.5,
         normY: 0.42,
         reticleX: 240,
-        reticleY: 235,
+        reticleY: 250,
         camX: 0.5,
         camY: 0.5,
         camZoom: 1.0,
         editingText: false,
 
-        // Optional single-pass Intro Timeline (never auto-plays on load/upload)
+        // Optional single-pass intro pull-out (only runs on Replay Intro)
         introPlaying: false,
         introStart: 0
       };
 
-      // --- 4. Toast Helper (No alert()) ---
+      // --- 4. Toast Notification Helper ---
       let toastTimer = null;
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -390,93 +384,22 @@
         toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
       }
 
-      // --- 5. High-Contrast Procedural Fallback Portrait (sampled via getImageData only) ---
+      // --- 5. Graceful Procedural Default Portrait (data source only, never drawn directly) ---
       function generateFallbackPortrait() {
-        const w = 600;
-        const h = 700;
+        const w = 640;
+        const h = 800;
         const c = state.sampleSourceCanvas;
         c.width = w;
         c.height = h;
         const g = c.getContext('2d');
 
-        // Deep espresso dark studio backdrop
-        const bg = g.createRadialGradient(w * 0.48, h * 0.36, 30, w * 0.5, h * 0.46, 440);
-        bg.addColorStop(0, '#2a1c14');
-        bg.addColorStop(0.55, '#120b07');
-        bg.addColorStop(1, '#040201');
+        // Soft studio espresso backdrop with gentle rim glow
+        const bg = g.createRadialGradient(w * 0.48, h * 0.38, 40, w * 0.5, h * 0.46, 520);
+        bg.addColorStop(0, '#3e2b1e');
+        bg.addColorStop(0.52, '#21160f');
+        bg.addColorStop(1, '#100a06');
         g.fillStyle = bg;
         g.fillRect(0, 0, w, h);
-
-        // Shoulders silhouette
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.02, h);
-        g.quadraticCurveTo(w * 0.16, h * 0.72, w * 0.37, h * 0.67);
-        g.lineTo(w * 0.63, h * 0.67);
-        g.quadraticCurveTo(w * 0.84, h * 0.72, w * 0.98, h);
-        g.closePath();
-        const shGrad = g.createLinearGradient(0, h * 0.66, 0, h);
-        shGrad.addColorStop(0, '#442f22');
-        shGrad.addColorStop(0.5, '#1a110c');
-        shGrad.addColorStop(1, '#050302');
-        g.fillStyle = shGrad;
-        g.fill();
-        g.restore();
-
-        // Flowing dark chestnut hair
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.12, h * 0.90);
-        g.bezierCurveTo(w * 0.04, h * 0.55, w * 0.11, h * 0.19, w * 0.34, h * 0.11);
-        g.bezierCurveTo(w * 0.46, h * 0.06, w * 0.60, h * 0.06, w * 0.72, h * 0.13);
-        g.bezierCurveTo(w * 0.90, h * 0.24, w * 0.96, h * 0.58, w * 0.84, h * 0.90);
-        g.closePath();
-        const hairGrad = g.createRadialGradient(w * 0.42, h * 0.22, 24, w * 0.50, h * 0.44, 310);
-        hairGrad.addColorStop(0, '#7a5640');
-        hairGrad.addColorStop(0.42, '#2d1c14');
-        hairGrad.addColorStop(1, '#070403');
-        g.fillStyle = hairGrad;
-        g.fill();
-        g.restore();
-
-        // Neck
-        g.save();
-        const neckGrad = g.createLinearGradient(w * 0.38, h * 0.56, w * 0.62, h * 0.78);
-        neckGrad.addColorStop(0, '#f0c7a4');
-        neckGrad.addColorStop(0.48, '#b58262');
-        neckGrad.addColorStop(1, '#3d261a');
-        g.fillStyle = neckGrad;
-        g.beginPath();
-        g.moveTo(w * 0.41, h * 0.54);
-        g.lineTo(w * 0.59, h * 0.54);
-        g.lineTo(w * 0.63, h * 0.78);
-        g.lineTo(w * 0.37, h * 0.78);
-        g.closePath();
-        g.fill();
-
-        const chinShadow = g.createRadialGradient(w * 0.5, h * 0.60, 8, w * 0.5, h * 0.62, 68);
-        chinShadow.addColorStop(0, 'rgba(14, 7, 4, 0.86)');
-        chinShadow.addColorStop(1, 'rgba(14, 7, 4, 0)');
-        g.fillStyle = chinShadow;
-        g.fillRect(w * 0.32, h * 0.52, w * 0.36, h * 0.22);
-        g.restore();
-
-        // Face oval with high-contrast chiaroscuro lighting
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.50, h * 0.18);
-        g.bezierCurveTo(w * 0.73, h * 0.18, w * 0.75, h * 0.45, w * 0.62, h * 0.56);
-        g.quadraticCurveTo(w * 0.50, h * 0.65, w * 0.38, h * 0.56);
-        g.bezierCurveTo(w * 0.25, h * 0.45, w * 0.27, h * 0.18, w * 0.50, h * 0.18);
-        g.closePath();
-        const faceGrad = g.createRadialGradient(w * 0.42, h * 0.38, 12, w * 0.50, h * 0.42, 195);
-        faceGrad.addColorStop(0, '#fff2df');
-        faceGrad.addColorStop(0.36, '#efbe9a');
-        faceGrad.addColorStop(0.70, '#a66e4d');
-        faceGrad.addColorStop(1, '#26170f');
-        g.fillStyle = faceGrad;
-        g.fill();
-        g.restore();
 
         function softGlow(x, y, rx, ry, color) {
           g.save();
@@ -492,172 +415,286 @@
           g.restore();
         }
 
-        // Warm blush & key highlights
-        softGlow(w * 0.36, h * 0.46, 44, 28, 'rgba(224, 108, 92, 0.42)');
-        softGlow(w * 0.64, h * 0.46, 38, 24, 'rgba(214, 96, 82, 0.34)');
-        softGlow(w * 0.43, h * 0.29, 68, 36, 'rgba(255, 246, 232, 0.6)');
-        softGlow(w * 0.50, h * 0.43, 16, 46, 'rgba(255, 248, 236, 0.78)');
-        softGlow(w * 0.50, h * 0.57, 26, 18, 'rgba(255, 242, 224, 0.52)');
-
-        // Hair edge highlights
+        // Shoulders & soft collar shadow
         g.save();
-        g.strokeStyle = 'rgba(24, 14, 9, 0.94)';
+        g.beginPath();
+        g.moveTo(w * 0.01, h);
+        g.quadraticCurveTo(w * 0.16, h * 0.72, w * 0.36, h * 0.67);
+        g.lineTo(w * 0.64, h * 0.67);
+        g.quadraticCurveTo(w * 0.84, h * 0.72, w * 0.99, h);
+        g.closePath();
+        const shGrad = g.createLinearGradient(0, h * 0.65, 0, h);
+        shGrad.addColorStop(0, '#5a3f2d');
+        shGrad.addColorStop(0.5, '#2b1d14');
+        shGrad.addColorStop(1, '#120b07');
+        g.fillStyle = shGrad;
+        g.fill();
+        g.restore();
+
+        // Flowing hair with warm sheen strands
+        g.save();
+        g.beginPath();
+        g.moveTo(w * 0.08, h * 0.94);
+        g.bezierCurveTo(w * 0.02, h * 0.56, w * 0.10, h * 0.18, w * 0.33, h * 0.09);
+        g.bezierCurveTo(w * 0.46, h * 0.04, w * 0.62, h * 0.05, w * 0.74, h * 0.12);
+        g.bezierCurveTo(w * 0.92, h * 0.24, w * 0.98, h * 0.58, w * 0.88, h * 0.94);
+        g.closePath();
+        const hairGrad = g.createRadialGradient(w * 0.40, h * 0.21, 24, w * 0.50, h * 0.44, 380);
+        hairGrad.addColorStop(0, '#8f694e');
+        hairGrad.addColorStop(0.4, '#452f20');
+        hairGrad.addColorStop(1, '#170f0a');
+        g.fillStyle = hairGrad;
+        g.fill();
+
+        // Subtle curved hair strands
+        g.strokeStyle = 'rgba(218, 178, 140, 0.24)';
+        g.lineWidth = 3.5;
+        for (let i = 0; i < 14; i++) {
+          const offset = i * 11;
+          g.beginPath();
+          g.moveTo(w * 0.32 - offset * 0.45, h * 0.15 + offset * 0.35);
+          g.quadraticCurveTo(w * 0.16 - offset * 0.22, h * 0.40 + offset * 0.25, w * 0.14 + offset * 0.1, h * 0.76);
+          g.stroke();
+        }
+        g.restore();
+
+        // Neck with smooth chin shadow
+        g.save();
+        const neckGrad = g.createLinearGradient(w * 0.37, h * 0.54, w * 0.63, h * 0.79);
+        neckGrad.addColorStop(0, '#f3cca9');
+        neckGrad.addColorStop(0.48, '#bd8967');
+        neckGrad.addColorStop(1, '#4c3222');
+        g.fillStyle = neckGrad;
+        g.beginPath();
+        g.moveTo(w * 0.40, h * 0.53);
+        g.lineTo(w * 0.60, h * 0.53);
+        g.lineTo(w * 0.64, h * 0.79);
+        g.lineTo(w * 0.36, h * 0.79);
+        g.closePath();
+        g.fill();
+        softGlow(w * 0.50, h * 0.60, 72, 36, 'rgba(30, 17, 10, 0.68)');
+        g.restore();
+
+        // Face oval with soft painterly lighting
+        g.save();
+        g.beginPath();
+        g.moveTo(w * 0.50, h * 0.16);
+        g.bezierCurveTo(w * 0.74, h * 0.16, w * 0.76, h * 0.44, w * 0.62, h * 0.56);
+        g.quadraticCurveTo(w * 0.50, h * 0.65, w * 0.38, h * 0.56);
+        g.bezierCurveTo(w * 0.24, h * 0.44, w * 0.26, h * 0.16, w * 0.50, h * 0.16);
+        g.closePath();
+        const faceGrad = g.createRadialGradient(w * 0.40, h * 0.36, 14, w * 0.50, h * 0.40, 230);
+        faceGrad.addColorStop(0, '#fff4e4');
+        faceGrad.addColorStop(0.35, '#efc19e');
+        faceGrad.addColorStop(0.68, '#b67d5b');
+        faceGrad.addColorStop(1, '#4a2e1f');
+        g.fillStyle = faceGrad;
+        g.fill();
+        g.restore();
+
+        // Cheek blush & luminous key highlights (cheeks, forehead, nose bridge, chin)
+        softGlow(w * 0.35, h * 0.44, 52, 34, 'rgba(228, 112, 96, 0.45)');
+        softGlow(w * 0.65, h * 0.44, 44, 28, 'rgba(218, 102, 86, 0.35)');
+        softGlow(w * 0.42, h * 0.27, 78, 42, 'rgba(255, 248, 236, 0.68)');
+        softGlow(w * 0.39, h * 0.43, 46, 36, 'rgba(255, 244, 226, 0.58)');
+        softGlow(w * 0.50, h * 0.41, 16, 52, 'rgba(255, 250, 240, 0.85)');
+        softGlow(w * 0.50, h * 0.56, 30, 18, 'rgba(255, 244, 228, 0.58)');
+
+        // Soft temple hair framing
+        g.save();
+        g.strokeStyle = 'rgba(34, 21, 13, 0.85)';
         g.lineWidth = 22;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(w * 0.46, h * 0.16);
-        g.quadraticCurveTo(w * 0.29, h * 0.24, w * 0.26, h * 0.47);
+        g.moveTo(w * 0.46, h * 0.14);
+        g.quadraticCurveTo(w * 0.28, h * 0.22, w * 0.24, h * 0.46);
         g.stroke();
         g.beginPath();
-        g.moveTo(w * 0.54, h * 0.16);
-        g.quadraticCurveTo(w * 0.71, h * 0.25, w * 0.75, h * 0.48);
+        g.moveTo(w * 0.54, h * 0.14);
+        g.quadraticCurveTo(w * 0.72, h * 0.23, w * 0.76, h * 0.47);
         g.stroke();
         g.restore();
 
         // Eyebrows
         g.save();
-        g.strokeStyle = '#140c08';
+        g.strokeStyle = '#24150d';
         g.lineWidth = 8.5;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(w * 0.33, h * 0.354);
-        g.quadraticCurveTo(w * 0.405, h * 0.324, w * 0.46, h * 0.348);
+        g.moveTo(w * 0.32, h * 0.338);
+        g.quadraticCurveTo(w * 0.40, h * 0.308, w * 0.46, h * 0.332);
         g.stroke();
         g.beginPath();
-        g.moveTo(w * 0.54, h * 0.348);
-        g.quadraticCurveTo(w * 0.595, h * 0.324, w * 0.67, h * 0.354);
+        g.moveTo(w * 0.54, h * 0.332);
+        g.quadraticCurveTo(w * 0.60, h * 0.308, w * 0.68, h * 0.338);
         g.stroke();
         g.restore();
 
-        // Eyes with crisp dark lashes and bright catchlights
+        // Expressive Eyes with bright catchlights
         function drawEye(cx, cy) {
           g.save();
-          softGlow(cx, cy - 2, 42, 32, 'rgba(30, 16, 10, 0.68)');
+          softGlow(cx, cy - 2, 46, 34, 'rgba(42, 24, 15, 0.52)');
           g.beginPath();
-          g.moveTo(cx - 26, cy);
-          g.quadraticCurveTo(cx, cy - 16, cx + 26, cy);
-          g.quadraticCurveTo(cx, cy + 11, cx - 26, cy);
+          g.moveTo(cx - 28, cy);
+          g.quadraticCurveTo(cx, cy - 17, cx + 28, cy);
+          g.quadraticCurveTo(cx, cy + 12, cx - 28, cy);
           g.closePath();
-          g.fillStyle = '#f2eae0';
+          g.fillStyle = '#f5ede2';
           g.fill();
           g.clip();
 
-          const iris = g.createRadialGradient(cx, cy, 1.5, cx, cy, 13);
-          iris.addColorStop(0, '#080503');
-          iris.addColorStop(0.45, '#3b2416');
-          iris.addColorStop(0.88, '#6e472c');
-          iris.addColorStop(1, '#120b07');
+          const iris = g.createRadialGradient(cx, cy, 1.5, cx, cy, 14);
+          iris.addColorStop(0, '#0f0905');
+          iris.addColorStop(0.45, '#472b1a');
+          iris.addColorStop(0.88, '#7d5235');
+          iris.addColorStop(1, '#1c110a');
           g.fillStyle = iris;
           g.beginPath();
-          g.arc(cx, cy - 0.8, 12.5, 0, Math.PI * 2);
+          g.arc(cx, cy - 0.6, 13.5, 0, Math.PI * 2);
           g.fill();
 
           g.fillStyle = '#ffffff';
           g.beginPath();
-          g.arc(cx - 4, cy - 4, 3.6, 0, Math.PI * 2);
+          g.arc(cx - 4.2, cy - 4.2, 4, 0, Math.PI * 2);
           g.fill();
           g.beginPath();
-          g.arc(cx + 4.5, cy + 2.5, 1.6, 0, Math.PI * 2);
+          g.arc(cx + 4.8, cy + 2.6, 1.8, 0, Math.PI * 2);
           g.fill();
 
-          g.strokeStyle = '#090604';
-          g.lineWidth = 6;
+          g.strokeStyle = '#140c07';
+          g.lineWidth = 5.5;
           g.beginPath();
-          g.moveTo(cx - 28, cy + 2);
-          g.quadraticCurveTo(cx, cy - 19, cx + 28, cy + 2);
+          g.moveTo(cx - 30, cy + 2);
+          g.quadraticCurveTo(cx, cy - 20, cx + 30, cy + 2);
           g.stroke();
           g.restore();
         }
-        drawEye(w * 0.405, h * 0.390);
-        drawEye(w * 0.595, h * 0.390);
+        drawEye(w * 0.402, h * 0.378);
+        drawEye(w * 0.598, h * 0.378);
 
-        // Nose shading & bright tip
+        // Nose shading & sculpted tip highlight
         g.save();
-        softGlow(w * 0.5, h * 0.486, 28, 22, 'rgba(32, 18, 12, 0.60)');
-        g.fillStyle = '#140b07';
+        softGlow(w * 0.50, h * 0.474, 30, 22, 'rgba(46, 28, 18, 0.52)');
+        g.fillStyle = '#24140c';
         g.beginPath();
-        g.ellipse(w * 0.474, h * 0.482, 6.2, 3.4, -0.22, 0, Math.PI * 2);
+        g.ellipse(w * 0.472, h * 0.470, 6.8, 3.6, -0.22, 0, Math.PI * 2);
         g.fill();
         g.beginPath();
-        g.ellipse(w * 0.526, h * 0.482, 6.2, 3.4, 0.22, 0, Math.PI * 2);
+        g.ellipse(w * 0.528, h * 0.470, 6.8, 3.6, 0.22, 0, Math.PI * 2);
         g.fill();
-        softGlow(w * 0.5, h * 0.464, 12, 10, 'rgba(255, 248, 236, 0.94)');
+        softGlow(w * 0.50, h * 0.450, 14, 11, 'rgba(255, 250, 240, 0.96)');
         g.restore();
 
-        // Rich rose-red lips
+        // Warm rose lips
         g.save();
-        const upperLip = g.createLinearGradient(0, h * 0.506, 0, h * 0.538);
-        upperLip.addColorStop(0, '#d65257');
-        upperLip.addColorStop(1, '#842b30');
+        const upperLip = g.createLinearGradient(0, h * 0.495, 0, h * 0.528);
+        upperLip.addColorStop(0, '#dc5a5e');
+        upperLip.addColorStop(1, '#8c3035');
         g.fillStyle = upperLip;
         g.beginPath();
-        g.moveTo(w * 0.422, h * 0.532);
-        g.quadraticCurveTo(w * 0.472, h * 0.504, w * 0.50, h * 0.517);
-        g.quadraticCurveTo(w * 0.528, h * 0.504, w * 0.578, h * 0.532);
-        g.quadraticCurveTo(w * 0.50, h * 0.542, w * 0.422, h * 0.532);
+        g.moveTo(w * 0.418, h * 0.522);
+        g.quadraticCurveTo(w * 0.470, h * 0.494, w * 0.50, h * 0.506);
+        g.quadraticCurveTo(w * 0.530, h * 0.494, w * 0.582, h * 0.522);
+        g.quadraticCurveTo(w * 0.50, h * 0.532, w * 0.418, h * 0.522);
         g.closePath();
         g.fill();
 
-        const lowerLip = g.createLinearGradient(0, h * 0.532, 0, h * 0.566);
-        lowerLip.addColorStop(0, '#eb6b71');
-        lowerLip.addColorStop(0.55, '#b63c44');
-        lowerLip.addColorStop(1, '#4f171b');
+        const lowerLip = g.createLinearGradient(0, h * 0.522, 0, h * 0.556);
+        lowerLip.addColorStop(0, '#f07479');
+        lowerLip.addColorStop(0.55, '#bc424a');
+        lowerLip.addColorStop(1, '#581c20');
         g.fillStyle = lowerLip;
         g.beginPath();
-        g.moveTo(w * 0.426, h * 0.534);
-        g.quadraticCurveTo(w * 0.50, h * 0.572, w * 0.574, h * 0.534);
-        g.quadraticCurveTo(w * 0.50, h * 0.544, w * 0.426, h * 0.534);
+        g.moveTo(w * 0.422, h * 0.524);
+        g.quadraticCurveTo(w * 0.50, h * 0.562, w * 0.578, h * 0.524);
+        g.quadraticCurveTo(w * 0.50, h * 0.534, w * 0.422, h * 0.524);
         g.closePath();
         g.fill();
 
-        g.strokeStyle = '#290a0d';
-        g.lineWidth = 2.2;
+        g.strokeStyle = '#361013';
+        g.lineWidth = 2;
         g.beginPath();
-        g.moveTo(w * 0.420, h * 0.532);
-        g.quadraticCurveTo(w * 0.50, h * 0.547, w * 0.580, h * 0.532);
+        g.moveTo(w * 0.416, h * 0.522);
+        g.quadraticCurveTo(w * 0.50, h * 0.537, w * 0.584, h * 0.522);
         g.stroke();
 
-        softGlow(w * 0.50, h * 0.548, 18, 7, 'rgba(255, 228, 228, 0.78)');
+        softGlow(w * 0.50, h * 0.538, 20, 7, 'rgba(255, 232, 232, 0.82)');
         g.restore();
 
-        // Subtle glowing earring
-        softGlow(w * 0.258, h * 0.515, 14, 14, 'rgba(255, 248, 232, 0.96)');
-        g.fillStyle = '#fffaf0';
+        // Luminous drop earring (fine-art sepia focal detail)
+        softGlow(w * 0.242, h * 0.506, 18, 18, 'rgba(255, 250, 236, 0.96)');
+        g.fillStyle = '#fffcf5';
         g.beginPath();
-        g.arc(w * 0.258, h * 0.515, 5.5, 0, Math.PI * 2);
+        g.arc(w * 0.242, h * 0.506, 5.5, 0, Math.PI * 2);
+        g.fill();
+        g.beginPath();
+        g.arc(w * 0.242, h * 0.525, 3.8, 0, Math.PI * 2);
         g.fill();
       }
 
-      // --- 6. Tonal Mapping Helpers ---
-      function applyScurve(x, contrast) {
-        let v = (x - 0.5) * contrast + 0.5;
+      // --- 6. Smooth Photographic Tonal Curve & Rich Warm Sepia Palette ---
+      function smoothToneCurve(x, contrast) {
+        // Gentle gamma lifts shadows so dark hair & neck remain richly textured
+        const lifted = Math.pow(Math.max(0, Math.min(1, x)), 0.88);
+        // Smooth S-curve around mid-gray driven by contrast slider
+        let v = (lifted - 0.5) * contrast + 0.5;
         v = Math.max(0, Math.min(1, v));
-        return v * v * (3 - 2 * v);
+        // Soft hermite blend keeps photographic midtones (0.12 - 0.85) silky smooth
+        return v * (0.45 + 0.55 * (v * (3 - 2 * v)));
       }
 
-      // Warm sepia/champagne ramp: #261a12 -> #8a6d4e -> #d8be9b -> #fff4d9
-      function mapSepiaRamp(lum) {
-        let r, g, b;
-        if (lum < 0.35) {
-          const t = lum / 0.35;
-          r = 38 + (138 - 38) * t;
-          g = 26 + (109 - 26) * t;
-          b = 18 + (78 - 18) * t;
-        } else if (lum < 0.72) {
-          const t = (lum - 0.35) / 0.37;
-          r = 138 + (216 - 138) * t;
-          g = 109 + (190 - 109) * t;
-          b = 78 + (155 - 78) * t;
-        } else {
-          const t = (lum - 0.72) / 0.28;
-          r = 216 + (255 - 216) * t;
-          g = 190 + (244 - 190) * t;
-          b = 155 + (217 - 155) * t;
+      // Multi-stop fine-art warm sepia engraving palette
+      // #1a110a -> #4d3321 -> #8f6745 -> #c9a27b -> #efe0c8 -> #fff9ed
+      const SEPIA_STOPS = [
+        { t: 0.00, r: 26,  g: 17,  b: 10  }, // #1a110a
+        { t: 0.26, r: 77,  g: 51,  b: 33  }, // #4d3321
+        { t: 0.52, r: 143, g: 103, b: 69  }, // #8f6745
+        { t: 0.72, r: 201, g: 162, b: 123 }, // #c9a27b
+        { t: 0.88, r: 239, g: 224, b: 200 }, // #efe0c8
+        { t: 1.00, r: 255, g: 249, b: 237 }  // #fff9ed
+      ];
+
+      function mapSepiaColor(lum) {
+        if (lum <= 0) return [26, 17, 10];
+        if (lum >= 1) return [255, 249, 237];
+        for (let i = 0; i < SEPIA_STOPS.length - 1; i++) {
+          const a = SEPIA_STOPS[i];
+          const b = SEPIA_STOPS[i + 1];
+          if (lum >= a.t && lum <= b.t) {
+            const f = (lum - a.t) / (b.t - a.t);
+            return [
+              Math.round(a.r + (b.r - a.r) * f),
+              Math.round(a.g + (b.g - a.g) * f),
+              Math.round(a.b + (b.b - a.b) * f)
+            ];
+          }
         }
-        return [Math.round(r), Math.round(g), Math.round(b)];
+        return [255, 249, 237];
       }
 
-      // --- 7. Pure Text Mosaic Renderer (ZERO photo underlay!) ---
+      // --- 7. Text-Only Bloom / Glow Pass (STRICTLY from rendered text canvas) ---
+      function applyTextOnlyBloom(targetCanvas, intensity) {
+        const w = targetCanvas.width;
+        const h = targetCanvas.height;
+        const bloom = document.createElement('canvas');
+        bloom.width = Math.round(w * 0.5);
+        bloom.height = Math.round(h * 0.5);
+        const bCtx = bloom.getContext('2d');
+
+        // Copy the pure-text canvas only (zero photo underlay!)
+        bCtx.filter = 'blur(3.2px)';
+        bCtx.drawImage(targetCanvas, 0, 0, bloom.width, bloom.height);
+        bCtx.filter = 'none';
+
+        const tCtx = targetCanvas.getContext('2d');
+        tCtx.save();
+        tCtx.globalCompositeOperation = 'lighter';
+        tCtx.globalAlpha = intensity;
+        tCtx.drawImage(bloom, 0, 0, w, h);
+        tCtx.restore();
+      }
+
+      // --- 8. Ultra-Detailed 1800px Pure Micro-Typography Builder ---
       function buildPureTextPortrait() {
         const src = state.sampleSourceCanvas;
         if (!src.width || !src.height) return;
@@ -665,34 +702,36 @@
         renderSpinner.classList.remove('hidden');
         renderSpinner.classList.add('flex');
 
+        // Yield one frame so the loading pill displays smoothly
         requestAnimationFrame(() => {
-          // Match virtual mosaic dimensions to the exact natural aspect ratio of the photo
           const aspect = src.width / src.height;
-          if (aspect >= 1) {
-            MOSAIC_W = 1080;
-            MOSAIC_H = Math.max(360, Math.round(MOSAIC_W / aspect));
-          } else {
-            MOSAIC_H = 1120;
-            MOSAIC_W = Math.max(360, Math.round(MOSAIC_H * aspect));
-          }
 
+          // Dynamically match visible container's CSS aspect-ratio with ZERO cropping
           frame.style.aspectRatio = `${src.width} / ${src.height}`;
           handleResize();
 
-          const outW = MOSAIC_W;
-          const outH = MOSAIC_H;
+          // Scale internal offscreen mosaic canvas so longest side is ~1800px
+          const maxSide = 1800;
+          let outW, outH;
+          if (aspect >= 1) {
+            outW = maxSide;
+            outH = Math.max(480, Math.round(maxSide / aspect));
+          } else {
+            outH = maxSide;
+            outW = Math.max(480, Math.round(maxSide * aspect));
+          }
 
-          // Offscreen sampling canvas matching exact aspect ratio (no forced crop)
-          const sampleW = 240;
-          const sampleH = Math.max(80, Math.round(sampleW / aspect));
+          // Sample pixels at high fidelity on an offscreen data-only canvas
+          const sampleW = 360;
+          const sampleH = Math.max(120, Math.round(sampleW / aspect));
           const sCanvas = document.createElement('canvas');
           sCanvas.width = sampleW;
           sCanvas.height = sampleH;
-          const sctx = sCanvas.getContext('2d');
-          sctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, sampleW, sampleH);
-          const pixels = sctx.getImageData(0, 0, sampleW, sampleH).data;
+          const sCtxSample = sCanvas.getContext('2d');
+          sCtxSample.drawImage(src, 0, 0, src.width, src.height, 0, 0, sampleW, sampleH);
+          const pixels = sCtxSample.getImageData(0, 0, sampleW, sampleH).data;
 
-          // Histogram auto-level stretch (2nd–98th percentile luminance)
+          // Gentle 2nd–98th percentile auto-leveling + smooth photographic tone curve
           const totalPx = sampleW * sampleH;
           const rawLum = new Float32Array(totalPx);
           const hist = new Uint32Array(256);
@@ -716,16 +755,16 @@
           }
 
           const lowNorm = lowCut / 255;
-          const range = Math.max(0.12, (highCut - lowCut) / 255);
+          const range = Math.max(0.14, (highCut - lowCut) / 255);
           const normLum = new Float32Array(totalPx);
           for (let i = 0; i < totalPx; i++) {
             const stretched = Math.max(0, Math.min(1, (rawLum[i] - lowNorm) / range));
-            normLum[i] = applyScurve(stretched, state.contrast);
+            normLum[i] = smoothToneCurve(stretched, state.contrast);
           }
 
-          // Prepare two cohesive 100% pure-text offscreen layers (sepia & RGB)
-          const sepiaCanvas = state.textSepiaCanvas;
-          const colorCanvas = state.textColorCanvas;
+          // Prepare two 100% pure-text offscreen canvases
+          const sepiaCanvas = state.sepiaTextCanvas;
+          const colorCanvas = state.colorTextCanvas;
           sepiaCanvas.width = outW;
           sepiaCanvas.height = outH;
           colorCanvas.width = outW;
@@ -736,26 +775,41 @@
           sCtx.clearRect(0, 0, outW, outH);
           cCtx.clearRect(0, 0, outW, outH);
 
-          sCtx.textBaseline = 'top';
-          sCtx.textAlign = 'left';
-          cCtx.textBaseline = 'top';
-          cCtx.textAlign = 'left';
-
+          // Ultra-tight micro-typography settings
           const fontSize = state.fontSize;
           const lineHeight = fontSize * state.lineHeightFactor;
-          const rows = Math.floor(outH / lineHeight);
+          const rows = Math.ceil(outH / lineHeight);
+          const condense = 0.92; // slightly condensed horizontal spacing
+
           const fontNormal = `400 ${fontSize}px "Inter", sans-serif`;
           const fontBold = `600 ${fontSize}px "Inter", sans-serif`;
 
           sCtx.font = fontNormal;
           cCtx.font = fontNormal;
-          let currentBold = false;
+          sCtx.textBaseline = 'top';
+          sCtx.textAlign = 'left';
+          cCtx.textBaseline = 'top';
+          cCtx.textAlign = 'left';
 
+          // Pre-measure character widths for ultra-fast rendering at 1800px
+          const widthCache = new Map();
+          function getCharWidth(ch) {
+            let w = widthCache.get(ch);
+            if (w === undefined) {
+              w = Math.max(fontSize * 0.28, sCtx.measureText(ch).width * condense);
+              widthCache.set(ch, w);
+            }
+            return w;
+          }
+
+          // Reset spatial lookup table
           state.langGrid.fill(0);
+
           let streamIdx = 0;
           let currentLangIdx = 0;
           let currentStream = '';
           let charCursor = 0;
+          let currentBold = false;
 
           function nextPhrase() {
             currentLangIdx = streamIdx % LOVE_LANGUAGES.length;
@@ -768,9 +822,10 @@
             const y = r * lineHeight;
             const py = Math.min(sampleH - 1, Math.floor(((y + lineHeight * 0.5) / outH) * sampleH));
             const rowOffset = py * sampleW;
-            const gridRow = Math.min(state.gridRows - 1, Math.floor((y / outH) * state.gridRows)) * state.gridCols;
+            const gRow = Math.min(state.gridRows - 1, Math.floor((y / outH) * state.gridRows)) * state.gridCols;
 
-            let x = (r % 2 === 0) ? 0 : -fontSize * 0.85;
+            // Subtle row stagger creates authentic engraved micro-texture
+            let x = (r % 2 === 0) ? 0 : -fontSize * 1.1;
 
             while (x < outW) {
               if (charCursor >= currentStream.length) {
@@ -778,87 +833,86 @@
                 charCursor = 0;
               }
               const ch = currentStream[charCursor++];
-              const cw = sCtx.measureText(ch).width;
+              const cw = getCharWidth(ch);
 
               if (ch !== ' ') {
                 const px = Math.max(0, Math.min(sampleW - 1, Math.floor(((x + cw * 0.5) / outW) * sampleW)));
                 const lum = normLum[rowOffset + px];
 
-                if (lum > 0.05) {
-                  let alpha;
-                  if (lum > 0.78) {
-                    alpha = 0.92 + (lum - 0.78) * 0.36;
-                  } else if (lum > 0.22) {
-                    alpha = 0.26 + ((lum - 0.22) / 0.56) * 0.59;
-                  } else {
-                    alpha = 0.05 + ((lum - 0.05) / 0.17) * 0.10;
-                  }
-                  alpha = Math.min(1, alpha);
+                // Min alpha 0.18 in shadows so micro-text texture fills frame smoothly with zero black holes
+                const alpha = 0.18 + lum * 0.82;
 
-                  const isBold = lum > 0.62;
-                  if (isBold !== currentBold) {
-                    sCtx.font = isBold ? fontBold : fontNormal;
-                    cCtx.font = isBold ? fontBold : fontNormal;
-                    currentBold = isBold;
-                  }
-
-                  const [sr, sg, sb] = mapSepiaRamp(lum);
-                  sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
-                  sCtx.fillText(ch, x, y);
-
-                  const p4 = (rowOffset + px) * 4;
-                  const boost = 1.08 + lum * 0.45;
-                  const rr = Math.min(255, Math.round(pixels[p4] * boost));
-                  const gg = Math.min(255, Math.round(pixels[p4 + 1] * boost));
-                  const bb = Math.min(255, Math.round(pixels[p4 + 2] * boost));
-                  cCtx.fillStyle = `rgba(${rr},${gg},${bb},${alpha.toFixed(2)})`;
-                  cCtx.fillText(ch, x, y);
-
-                  const gCol = Math.max(0, Math.min(state.gridCols - 1, Math.floor((x / outW) * state.gridCols)));
-                  state.langGrid[gridRow + gCol] = currentLangIdx;
+                const isBold = lum > 0.62;
+                if (isBold !== currentBold) {
+                  sCtx.font = isBold ? fontBold : fontNormal;
+                  cCtx.font = isBold ? fontBold : fontNormal;
+                  currentBold = isBold;
                 }
+
+                // 1) Sepia / champagne engraving layer
+                const [sr, sg, sb] = mapSepiaColor(lum);
+                sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
+                sCtx.fillText(ch, x, y);
+
+                // 2) Original RGB color layer (strictly on the letters themselves)
+                const p4 = (rowOffset + px) * 4;
+                const boost = 1.18 + lum * 0.52;
+                const rr = Math.min(255, Math.round(pixels[p4] * boost));
+                const gg = Math.min(255, Math.round(pixels[p4 + 1] * boost));
+                const bb = Math.min(255, Math.round(pixels[p4 + 2] * boost));
+                cCtx.fillStyle = `rgba(${rr},${gg},${bb},${alpha.toFixed(2)})`;
+                cCtx.fillText(ch, x, y);
+
+                // Store language index for live cursor hover pill
+                const gCol = Math.max(0, Math.min(state.gridCols - 1, Math.floor((x / outW) * state.gridCols)));
+                state.langGrid[gRow + gCol] = currentLangIdx;
               }
+
               x += cw;
             }
           }
+
+          // Text-only organic bloom/glow pass (ZERO underlying photo ever drawn)
+          applyTextOnlyBloom(sepiaCanvas, 0.34);
+          applyTextOnlyBloom(colorCanvas, 0.24);
 
           renderSpinner.classList.add('hidden');
           renderSpinner.classList.remove('flex');
         });
       }
 
-      // --- 7b. Draw Cohesive Whole-Portrait Wave, Float & Shimmer (Zero Letter Jitter) ---
+      // --- 9. Cohesive Silk-Wave, Floating Levitation & Shimmer Renderer ---
       const spotMaskCanvas = document.createElement('canvas');
 
       function drawWavyTextFrame(targetCtx, timeSec, camX, camY, camZoom, showColorSpot) {
-        const sepia = state.textSepiaCanvas;
-        const color = state.textColorCanvas;
+        const sepia = state.sepiaTextCanvas;
+        const color = state.colorTextCanvas;
         if (!sepia.width || !sepia.height) return;
 
         const w = state.viewW;
         const h = state.viewH;
         const intensity = state.waveIntensity;
 
-        // 1. Dreamy floating levitation motion (slow vertical drift, gentle tilt, breathing scale)
-        const floatY = Math.sin(timeSec * 0.9) * (6.5 * intensity);
-        const floatRot = Math.sin(timeSec * 0.62) * (0.012 * intensity);
-        const floatScale = 1 + Math.sin(timeSec * 0.78) * (0.015 * intensity);
+        // Dreamy floating levitation (vertical drift, gentle tilt, breathing scale)
+        const floatY = Math.sin(timeSec * 0.85) * (6.0 * intensity);
+        const floatRot = Math.sin(timeSec * 0.58) * (0.011 * intensity);
+        const floatScale = 1 + Math.sin(timeSec * 0.72) * (0.014 * intensity);
 
-        // 2. Build cohesive silk-wave portrait slice composite on a clean layer
+        // Cohesive horizontal silk-wave slice renderer (whole portrait flows together)
         function drawSlicedLayer(ctx2d, sourceCanvas) {
           if (intensity <= 0.01) {
             ctx2d.drawImage(sourceCanvas, 0, 0, w, h);
             return;
           }
-          const slices = 44;
+          const slices = 46;
           const sliceSrcH = sourceCanvas.height / slices;
           const sliceDstH = h / slices;
-          const waveAmp = intensity * 6.2;
+          const waveAmp = intensity * 5.8;
 
           for (let i = 0; i < slices; i++) {
             const sy = i * sliceSrcH;
             const dy = i * sliceDstH;
-            const phase = (i / slices) * Math.PI * 2.2 + timeSec * 1.45;
+            const phase = (i / slices) * Math.PI * 2.2 + timeSec * 1.4;
             const offsetX = Math.sin(phase) * waveAmp;
             ctx2d.drawImage(
               sourceCanvas,
@@ -874,45 +928,47 @@
         targetCtx.scale(camZoom * floatScale, camZoom * floatScale);
         targetCtx.translate(-camX * w, -camY * h);
 
-        // Draw cohesive sepia pure-text portrait
+        // Pure-text warm sepia portrait
         drawSlicedLayer(targetCtx, sepia);
 
-        // 3. Diagonal sweeping shimmer wave smoothly gliding over the whole portrait
-        const shimmerPos = ((timeSec * 0.22) % 1.6) - 0.3;
+        // Soft diagonal shimmer wave gliding over highlights
+        const shimmerPos = ((timeSec * 0.21) % 1.6) - 0.3;
         const grad = targetCtx.createLinearGradient(
-          (shimmerPos - 0.25) * w, (shimmerPos - 0.25) * h,
-          (shimmerPos + 0.25) * w, (shimmerPos + 0.25) * h
+          (shimmerPos - 0.24) * w, (shimmerPos - 0.24) * h,
+          (shimmerPos + 0.24) * w, (shimmerPos + 0.24) * h
         );
-        grad.addColorStop(0, 'rgba(255, 244, 217, 0)');
-        grad.addColorStop(0.5, `rgba(255, 244, 217, ${(0.09 * intensity + 0.03).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(255, 244, 217, 0)');
+        grad.addColorStop(0, 'rgba(255, 249, 237, 0)');
+        grad.addColorStop(0.5, `rgba(255, 249, 237, ${(0.08 * intensity + 0.025).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 249, 237, 0)');
         targetCtx.globalCompositeOperation = 'lighter';
         targetCtx.fillStyle = grad;
         targetCtx.fillRect(0, 0, w, h);
         targetCtx.globalCompositeOperation = 'source-over';
 
-        // 4. Localized Original RGB Color Reveal ON PURE TEXT ONLY under cursor reticle
+        // Localized Original RGB Color Reveal strictly on the pure-text letters
         if (showColorSpot) {
-          if (spotMaskCanvas.width !== Math.round(w) || spotMaskCanvas.height !== Math.round(h)) {
-            spotMaskCanvas.width = Math.round(w);
-            spotMaskCanvas.height = Math.round(h);
+          const mw = Math.round(w);
+          const mh = Math.round(h);
+          if (spotMaskCanvas.width !== mw || spotMaskCanvas.height !== mh) {
+            spotMaskCanvas.width = mw;
+            spotMaskCanvas.height = mh;
           }
           const mCtx = spotMaskCanvas.getContext('2d');
-          mCtx.clearRect(0, 0, spotMaskCanvas.width, spotMaskCanvas.height);
+          mCtx.clearRect(0, 0, mw, mh);
           drawSlicedLayer(mCtx, color);
 
           const spotWorldX = (state.reticleX - w / 2) / (camZoom * floatScale) + camX * w;
           const spotWorldY = (state.reticleY - h / 2 - floatY) / (camZoom * floatScale) + camY * h;
           const radius = state.colorSpotlightRadius / (camZoom * floatScale);
 
-          const maskGrad = mCtx.createRadialGradient(spotWorldX, spotWorldY, radius * 0.05, spotWorldX, spotWorldY, radius);
+          const maskGrad = mCtx.createRadialGradient(spotWorldX, spotWorldY, radius * 0.06, spotWorldX, spotWorldY, radius);
           maskGrad.addColorStop(0, 'rgba(255,255,255,1)');
-          maskGrad.addColorStop(0.55, 'rgba(255,255,255,0.65)');
+          maskGrad.addColorStop(0.55, 'rgba(255,255,255,0.68)');
           maskGrad.addColorStop(1, 'rgba(255,255,255,0)');
 
           mCtx.globalCompositeOperation = 'destination-in';
           mCtx.fillStyle = maskGrad;
-          mCtx.fillRect(0, 0, spotMaskCanvas.width, spotMaskCanvas.height);
+          mCtx.fillRect(0, 0, mw, mh);
           mCtx.globalCompositeOperation = 'source-over';
 
           targetCtx.drawImage(spotMaskCanvas, 0, 0, w, h);
@@ -921,53 +977,27 @@
         targetCtx.restore();
       }
 
-      // --- 8. Responsive Canvas Sizing ---
-      function handleResize() {
-        const rect = frame.getBoundingClientRect();
-        state.viewW = Math.max(200, rect.width);
-        state.viewH = Math.max(230, rect.height);
-        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvas.width = Math.round(state.viewW * state.dpr);
-        canvas.height = Math.round(state.viewH * state.dpr);
-      }
-      // --- 9. Single-Pass Optional Intro Pull-Out (3.5x -> 1.0x) ---
-      function startIntro() {
-        state.introPlaying = true;
-        state.introStart = performance.now();
-        state.pointerActive = false;
-        state.camX = 0.5;
-        state.camY = 0.42;
-        state.camZoom = 3.5;
-        introHint.style.opacity = '1';
-      }
-
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      // --- 10. Crisp White Reticle Ring + Floating Glassmorphism Language & Phrase Pill ---
+      // --- 10. Crisp White Reticle Ring & Floating Glassmorphism Language Pill ---
       function drawReticleAndPill() {
         const rx = state.reticleX;
         const ry = state.reticleY;
 
-        // Circular white reticle ring
         ctx.save();
         ctx.beginPath();
         ctx.arc(rx, ry, 14, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
         ctx.lineWidth = 1.3;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
         ctx.shadowBlur = 4;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(rx, ry, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff4d9';
+        ctx.arc(rx, ry, 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff9ed';
         ctx.fill();
         ctx.restore();
 
-        // Lookup language under cursor
+        // Lookup exact language & phrase under cursor
         const gc = Math.max(0, Math.min(state.gridCols - 1, Math.floor(state.normX * state.gridCols)));
         const gr = Math.max(0, Math.min(state.gridRows - 1, Math.floor(state.normY * state.gridRows)));
         const langIdx = state.langGrid[gr * state.gridCols + gc] || 0;
@@ -982,7 +1012,7 @@
         ctx.font = '400 10.5px "Inter", sans-serif';
         const w2 = ctx.measureText(subText).width;
 
-        const pillW = Math.max(82, Math.max(w1, w2) + 26);
+        const pillW = Math.max(88, Math.max(w1, w2) + 28);
         const pillH = 38;
         const pillX = Math.max(10, Math.min(state.viewW - pillW - 10, rx - pillW / 2));
         const pillY = Math.max(10, ry - 58);
@@ -990,9 +1020,9 @@
         // Glassmorphism pill
         ctx.beginPath();
         ctx.roundRect(pillX, pillY, pillW, pillH, 19);
-        ctx.fillStyle = 'rgba(14, 10, 7, 0.72)';
+        ctx.fillStyle = 'rgba(14, 10, 7, 0.76)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 244, 217, 0.48)';
+        ctx.strokeStyle = 'rgba(255, 249, 237, 0.52)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -1000,19 +1030,45 @@
         ctx.textBaseline = 'middle';
 
         ctx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = '#fff4d9';
+        ctx.fillStyle = '#fff9ed';
         ctx.fillText(titleText, pillX + pillW / 2, pillY + 13);
 
         ctx.font = '400 10.5px "Inter", sans-serif';
-        ctx.fillStyle = 'rgba(216, 190, 155, 0.92)';
+        ctx.fillStyle = 'rgba(239, 224, 200, 0.94)';
         ctx.fillText(subText, pillX + pillW / 2, pillY + 26.5);
         ctx.restore();
       }
 
-      // --- 11. Main 60fps Render Loop ---
+      // --- 11. Responsive Canvas Sizing ---
+      function handleResize() {
+        const rect = frame.getBoundingClientRect();
+        state.viewW = Math.max(200, rect.width);
+        state.viewH = Math.max(200, rect.height);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(state.viewW * state.dpr);
+        canvas.height = Math.round(state.viewH * state.dpr);
+      }
+
+      // --- 12. Optional Single-Pass Intro Pull-Out (3.5x -> 1.0x) ---
+      function startIntro() {
+        state.introPlaying = true;
+        state.introStart = performance.now();
+        state.pointerActive = false;
+        state.camX = 0.5;
+        state.camY = 0.42;
+        state.camZoom = 3.5;
+        introHint.style.opacity = '1';
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      // --- 13. Main 60fps Animation Loop ---
       function render(now) {
         ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-        ctx.fillStyle = '#0b0806';
+        ctx.fillStyle = '#0b0705';
         ctx.fillRect(0, 0, state.viewW, state.viewH);
 
         const timeSec = now * 0.001;
@@ -1020,7 +1076,6 @@
 
         if (state.introPlaying) {
           if (elapsed < 2.2) {
-            // Single-pass smooth pull-out from 3.5x directly to 1.0x
             const t = easeOutCubic(elapsed / 2.2);
             const zoom = 3.5 - 2.5 * t;
             const cy = 0.42 + 0.08 * t;
@@ -1029,7 +1084,6 @@
             state.camZoom = zoom;
             drawWavyTextFrame(ctx, timeSec, 0.5, cy, zoom, false);
           } else {
-            // Cleanly settle at 1.0x full portrait
             state.introPlaying = false;
             state.camX = 0.5;
             state.camY = 0.5;
@@ -1052,10 +1106,8 @@
           state.reticleX += (targetRX - state.reticleX) * 0.25;
           state.reticleY += (targetRY - state.reticleY) * 0.25;
 
-          // Draw live animated wavy pure-text portrait with optional RGB cursor spotlight
           drawWavyTextFrame(ctx, timeSec, state.camX, state.camY, state.camZoom, state.pointerActive);
 
-          // Zoom badge
           if (state.camZoom > 1.08) {
             zoomBadge.textContent = `${state.camZoom.toFixed(1)}x`;
             zoomBadge.classList.remove('opacity-0');
@@ -1063,7 +1115,6 @@
             zoomBadge.classList.add('opacity-0');
           }
 
-          // Reticle & floating pill
           if (state.pointerActive) {
             drawReticleAndPill();
           }
@@ -1072,11 +1123,11 @@
         requestAnimationFrame(render);
       }
 
-      // --- 12. Pointer, Touch & Scroll-Wheel Zoom ---
+      // --- 14. Pointer, Touch & Scroll-Wheel Zoom ---
       function updatePointer(clientX, clientY) {
         const rect = frame.getBoundingClientRect();
-        state.normX = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
-        state.normY = Math.max(0.05, Math.min(0.95, (clientY - rect.top) / rect.height));
+        state.normX = Math.max(0.03, Math.min(0.97, (clientX - rect.left) / rect.width));
+        state.normY = Math.max(0.03, Math.min(0.97, (clientY - rect.top) / rect.height));
         state.pointerActive = true;
       }
 
@@ -1120,7 +1171,7 @@
         state.pointerActive = false;
       });
 
-      // --- 13. File Upload & Drag-and-Drop ---
+      // --- 15. Photo Upload & Drag-and-Drop ---
       function loadPhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) {
           showToast('Please select a valid JPG, PNG, or WebP image.');
@@ -1130,7 +1181,7 @@
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 800;
+            const maxDim = 1200;
             const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
             state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * scale));
             state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * scale));
@@ -1144,7 +1195,7 @@
             state.camY = 0.5;
             state.camZoom = 1.0;
             introHint.style.opacity = '0';
-            showToast('Woven purely from text — hover to tint in original RGB');
+            showToast('Engraved purely from 60 languages — hover for RGB');
           };
           img.onerror = () => showToast('Could not read that image file.');
           img.src = ev.target.result;
@@ -1181,7 +1232,7 @@
         }
       });
 
-      // --- 14. Controls ---
+      // --- 16. Controls ---
       btnReplay.addEventListener('click', startIntro);
 
       btnZoomToggle.addEventListener('click', () => {
@@ -1196,21 +1247,21 @@
         captionEl.contentEditable = state.editingText ? 'true' : 'false';
         btnEditText.textContent = state.editingText ? 'Done Editing' : 'Edit Text';
         headerEl.classList.toggle('ring-1', state.editingText);
-        headerEl.classList.toggle('ring-[#d8be9b]/50', state.editingText);
+        headerEl.classList.toggle('ring-[#c9a27b]/50', state.editingText);
         captionEl.classList.toggle('ring-1', state.editingText);
-        captionEl.classList.toggle('ring-[#d8be9b]/50', state.editingText);
+        captionEl.classList.toggle('ring-[#c9a27b]/50', state.editingText);
         if (state.editingText) headerEl.focus();
       });
 
       btnDownload.addEventListener('click', () => {
         try {
           const link = document.createElement('a');
-          link.download = 'until-it-became-you-wavy-text.png';
-          link.href = canvas.toDataURL('image/png');
+          link.download = 'until-it-became-you-micro-typography.png';
+          link.href = state.sepiaTextCanvas.toDataURL('image/png');
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast('Exported wavy pure-text PNG portrait');
+          showToast('Exported high-resolution 100% pure-text PNG');
         } catch (err) {
           showToast('Unable to export PNG in this browser.');
         }
@@ -1241,7 +1292,7 @@
 
       window.addEventListener('resize', handleResize);
 
-      // --- 15. Initialize ---
+      // --- 17. Initialize Cleanly at 1.0x ---
       window.addEventListener('load', () => {
         handleResize();
         generateFallbackPortrait();
