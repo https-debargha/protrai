@@ -6,17 +6,18 @@
   <title>until it became you</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond (italic serif header), Inter (UI), JetBrains Mono (IDE card) -->
+  <!-- Google Fonts: Cormorant Garamond (italic serif header & pill), Inter (UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-espresso: #0b0705;
-      --bg-surface: #140d09;
-      --champagne: #f6ede0;
-      --sepia-mid: #9c7d5c;
-      --ivory: #fff8ea;
+      --bg-deep: #0b0806;
+      --bg-warm: #1a120c;
+      --champagne: #fff4d9;
+      --sepia-light: #d8be9b;
+      --sepia-mid: #8a6d4e;
+      --sepia-dark: #261a12;
     }
 
     * {
@@ -28,7 +29,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 50% 24%, #1f140d 0%, #0e0906 46%, #060403 100%);
+      background: radial-gradient(circle at 50% 24%, #1f160f 0%, #120c08 46%, #0b0806 100%);
       color: var(--champagne);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -37,30 +38,22 @@
     .font-serif-glow {
       font-family: 'Cormorant Garamond', Georgia, serif;
       text-shadow:
-        0 0 18px rgba(246, 237, 224, 0.48),
-        0 0 42px rgba(156, 125, 92, 0.28);
+        0 0 18px rgba(255, 244, 217, 0.5),
+        0 0 42px rgba(216, 190, 155, 0.25);
     }
 
-    .font-mono-ide {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .font-serif-pill {
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .cursor-blink {
-      animation: blink 1.05s infinite;
-    }
-
-    /* Minimalist sepia range sliders */
+    /* Custom minimalist sepia/champagne sliders */
     input[type="range"].sepia-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 2px;
       border-radius: 999px;
-      background: rgba(156, 125, 92, 0.32);
+      background: rgba(138, 109, 78, 0.35);
       outline: none;
       cursor: pointer;
     }
@@ -70,8 +63,8 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #fff8ea;
-      box-shadow: 0 0 8px rgba(255, 248, 234, 0.72);
+      background: #fff4d9;
+      box-shadow: 0 0 8px rgba(255, 244, 217, 0.72);
       cursor: pointer;
     }
     input[type="range"].sepia-slider::-moz-range-thumb {
@@ -79,20 +72,19 @@
       height: 12px;
       border: none;
       border-radius: 50%;
-      background: #fff8ea;
-      box-shadow: 0 0 8px rgba(255, 248, 234, 0.72);
+      background: #fff4d9;
+      box-shadow: 0 0 8px rgba(255, 244, 217, 0.72);
       cursor: pointer;
     }
 
-    /* Vignette melted into deep espresso frame */
-    .portrait-vignette {
+    .portrait-frame-shadow {
       box-shadow:
-        inset 0 0 70px 22px #0b0705,
-        0 26px 80px rgba(0, 0, 0, 0.8);
+        inset 0 0 56px 14px #0b0806,
+        0 26px 76px rgba(0, 0, 0, 0.85);
     }
 
     .drop-highlight {
-      outline: 2px dashed rgba(255, 248, 234, 0.75);
+      outline: 2px dashed rgba(255, 244, 217, 0.75);
       outline-offset: -8px;
     }
   </style>
@@ -102,215 +94,174 @@
   <!-- Main Centered Vertical Layout -->
   <main class="w-full max-w-[490px] flex flex-col items-center">
 
-    <!-- 1. Top Centered Italic Serif Header -->
-    <header class="mb-3.5 text-center select-none">
-      <h1 class="font-serif-glow italic font-normal text-[36px] sm:text-[44px] leading-none tracking-wide text-[#f6ede0]">
-        until it became you
-      </h1>
+    <!-- 1. Centered Italic Serif Glowing Header -->
+    <header class="mb-3.5 text-center w-full">
+      <h1
+        id="header-text"
+        contenteditable="false"
+        spellcheck="false"
+        class="font-serif-glow italic font-normal text-[32px] sm:text-[40px] leading-[1.12] tracking-wide text-[#fff4d9] outline-none rounded-lg px-2 py-0.5 transition"
+      >until it became you</h1>
     </header>
 
-    <!-- 2. Centered High-Res Portrait Canvas Frame (7:8 aspect matching 1400x1600) -->
+    <!-- 2. Pure Text Portrait Canvas Container (100% Text, Zero Photo Underlay) -->
     <section
       id="portrait-frame"
-      class="relative w-full aspect-[7/8] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#9c7d5c]/25 portrait-vignette cursor-crosshair select-none touch-none"
-      title="Move cursor to zoom • Scroll to adjust zoom (2.5x–6x) • Drag & drop any photo"
+      class="relative w-full aspect-[6/7] rounded-2xl overflow-hidden bg-[#0b0806] border border-[#8a6d4e]/25 portrait-frame-shadow cursor-none select-none touch-none transition-[aspect-ratio] duration-300"
+      title="Move cursor to zoom & reveal true RGB text colors • Scroll to adjust zoom (2.0x–6.5x) • Drag & drop any photo"
     >
       <canvas id="portrait-canvas" class="block w-full h-full"></canvas>
 
-      <!-- Subtle soft top/bottom vignette gradients -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0705]/90 to-transparent"></div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0705]/90 to-transparent"></div>
+      <!-- Subtle outer vignette melting edges into espresso -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0806]/85 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0806]/85 to-transparent"></div>
 
-      <!-- Subtle corner zoom badge -->
-      <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase font-mono-ide bg-[#0b0705]/75 border border-[#9c7d5c]/35 text-[#fff8ea]/90 backdrop-blur-sm opacity-0 transition-opacity duration-200">
+      <!-- Zoom Level Badge -->
+      <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase bg-[#0b0806]/75 border border-[#8a6d4e]/35 text-[#fff4d9]/90 backdrop-blur-sm opacity-0 transition-opacity duration-200">
         1.0x
       </div>
 
-      <!-- Floating Language Tooltip near cursor when zoomed in -->
-      <div
-        id="lang-tooltip"
-        class="pointer-events-none fixed z-40 hidden px-2.5 py-1 rounded-full bg-[#140d09]/92 border border-[#d8be9b]/40 shadow-[0_6px_22px_rgba(0,0,0,0.75)] backdrop-blur-sm text-[11px] text-[#fff8ea] whitespace-nowrap"
-      >
-        <span id="tooltip-lang" class="font-semibold text-[#f0bc74]">English</span>
-        <span class="mx-1.5 text-[#9c7d5c]">•</span>
-        <span id="tooltip-phrase" class="italic text-[#f6ede0]">I love you</span>
+      <!-- Intro Skip Hint -->
+      <div id="intro-hint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase bg-[#0b0806]/60 border border-[#fff4d9]/20 text-[#fff4d9]/70 backdrop-blur-sm opacity-0 transition-opacity duration-500">
+        Tap or move to explore
       </div>
 
       <!-- Drag & Drop Overlay -->
-      <div id="drop-overlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/85 backdrop-blur-sm">
+      <div id="drop-overlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0806]/85 backdrop-blur-sm z-30">
         <div class="text-center px-6">
-          <p class="font-serif-glow italic text-2xl text-[#fff8ea]">Drop photo to transform</p>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-[#9c7d5c] mt-1">Auto-leveled • 60 languages</p>
+          <p class="font-serif-glow italic text-2xl text-[#fff4d9]">Drop photo to weave in text</p>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#8a6d4e] mt-1">100% pure typography • Zero underlay</p>
         </div>
       </div>
 
       <!-- Rendering Indicator -->
-      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/65 backdrop-blur-[2px]">
-        <div class="px-4 py-2 rounded-full bg-[#1a110b] border border-[#9c7d5c]/35 text-[11px] font-mono-ide text-[#fff8ea]">
-          Weaving 60 languages…
+      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0806]/70 backdrop-blur-[2px] z-20">
+        <div class="px-4 py-2 rounded-full bg-[#1a120c] border border-[#8a6d4e]/35 text-[11px] text-[#fff4d9]">
+          Weaving 60 languages in pure text…
         </div>
       </div>
     </section>
 
-    <!-- 3. Bold Clean Editable Caption -->
+    <!-- 3. Bold White Caption (Editable via Edit Text) -->
     <p
       id="caption-text"
-      contenteditable="true"
+      contenteditable="false"
       spellcheck="false"
-      title="Click to edit caption"
-      class="mt-4 px-2 text-center text-[17px] sm:text-[19px] font-semibold leading-snug tracking-tight text-white max-w-[400px] outline-none focus:ring-1 focus:ring-[#9c7d5c]/40 rounded-md cursor-text"
+      class="mt-4 px-2 text-center text-[17px] sm:text-[19px] font-semibold leading-snug tracking-tight text-white max-w-[400px] outline-none rounded-md py-0.5 transition"
     >he wrote &ldquo;I love you&rdquo; in 60 languages and it turned into me</p>
 
-    <!-- 4. Stylized Dark IDE Code Card (for-her.ts) -->
-    <section class="w-full mt-4 rounded-xl overflow-hidden border border-[#9c7d5c]/25 bg-[#120c08]/95 shadow-[0_14px_42px_rgba(0,0,0,0.72)]">
-      <!-- IDE Header Bar -->
-      <div class="flex items-center justify-between px-3.5 py-2 border-b border-[#9c7d5c]/20 bg-[#1a120c] text-[11px] font-mono-ide text-[#b89f80]">
-        <span>for-her.ts</span>
-        <span id="phrase-counter" class="tabular-nums text-[#f0d8b8]">14,442 &ldquo;I love you&rdquo;s</span>
-      </div>
-
-      <!-- Syntax-Highlighted Code Lines -->
-      <div class="py-3 text-[12px] sm:text-[12.5px] leading-[1.75] font-mono-ide overflow-x-auto">
-        <div class="flex items-center px-3.5 text-[#e8d6be]">
-          <span class="w-6 shrink-0 text-[#6e5a45] select-none">1</span>
-          <span><span class="text-[#d4a36a]">type</span><span class="text-[#9e876a]">(</span><span class="text-[#e6c78c]">'I love you'</span><span class="text-[#9e876a]">)</span></span>
-        </div>
-
-        <div class="flex items-center px-3.5 text-[#e8d6be]">
-          <span class="w-6 shrink-0 text-[#6e5a45] select-none">2</span>
-          <span><span class="text-[#c99563]">const</span> <span class="text-[#f0e2ce]">words</span> <span class="text-[#9e876a]">=</span> <span class="text-[#d4a36a]">inEveryLanguage</span><span class="text-[#9e876a]">(</span><span class="text-[#f0c987]">60</span><span class="text-[#9e876a]">)</span></span>
-        </div>
-
-        <div class="flex items-center px-3.5 text-[#e8d6be]">
-          <span class="w-6 shrink-0 text-[#6e5a45] select-none">3</span>
-          <span><span class="text-[#f0e2ce]">camera</span><span class="text-[#9e876a]">.</span><span class="text-[#d4a36a]">pullOut</span><span class="text-[#9e876a]">({</span> <span class="text-[#d8be9b]">slowly:</span> <span class="text-[#f0c987]">true</span> <span class="text-[#9e876a]">})</span></span>
-        </div>
-
-        <!-- Highlighted Active Line 4 -->
-        <div class="flex items-center px-3.5 bg-[#3b2919]/45 border-l-2 border-[#d4a36a] text-[#fff8ea]">
-          <span class="w-6 shrink-0 text-[#b89a74] select-none -ml-[2px]">4</span>
-          <span class="whitespace-nowrap"><span class="text-[#f5e7d2]">words</span><span class="text-[#9e876a]">.</span><span class="text-[#f0bc74]">turnInto</span><span class="text-[#9e876a]">(</span><span class="text-[#fff8ea]">herPhoto</span><span class="text-[#9e876a]">)</span><span class="inline-block w-[1.5px] h-[14px] bg-[#fff8ea] align-middle ml-[2px] cursor-blink"></span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Minimalist Control Bar -->
-    <section class="w-full mt-4 rounded-xl border border-[#9c7d5c]/20 bg-[#120c08]/88 backdrop-blur-md p-3 flex flex-col gap-3">
-      <!-- Action Buttons Row -->
+    <!-- 4. Minimalist Control Dock (NO Clarity / Underlay slider, NO for-her.ts box) -->
+    <section class="w-full mt-4 rounded-xl border border-[#8a6d4e]/25 bg-[#120c08]/90 backdrop-blur-md p-3 flex flex-col gap-3">
+      <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <button
             id="btn-upload"
             type="button"
-            class="px-3 py-1.5 rounded-lg bg-[#fff8ea] text-[#140d09] text-[11px] font-semibold hover:bg-[#f0e2c8] transition active:scale-95"
+            class="px-3 py-1.5 rounded-lg bg-[#fff4d9] text-[#120c08] text-[11px] font-semibold hover:bg-[#d8be9b] transition active:scale-95"
           >
             Upload Photo
           </button>
           <button
             id="btn-replay"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#9c7d5c]/30 bg-white/5 text-[#f6ede0] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
+            class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#fff4d9] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
           >
             Replay Intro
           </button>
           <button
             id="btn-zoom-toggle"
             type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#d8be9b]/40 bg-[#9c7d5c]/20 text-[#fff8ea] text-[11px] font-medium hover:bg-[#9c7d5c]/30 transition active:scale-95"
+            class="px-2.5 py-1.5 rounded-lg border border-[#d8be9b]/40 bg-[#8a6d4e]/20 text-[#fff4d9] text-[11px] font-medium hover:bg-[#8a6d4e]/30 transition active:scale-95"
           >
             Zoom: On
+          </button>
+          <button
+            id="btn-edit-text"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#d8be9b] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
+          >
+            Edit Text
           </button>
         </div>
 
         <button
           id="btn-download"
           type="button"
-          class="px-3 py-1.5 rounded-lg border border-[#d8be9b]/35 bg-[#2a1d14] text-[#fff8ea] text-[11px] font-medium hover:bg-[#3a281b] transition active:scale-95"
+          class="px-2.5 py-1.5 rounded-lg border border-[#8a6d4e]/30 bg-white/5 text-[#fff4d9] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
         >
-          Download PNG
+          Export PNG
         </button>
       </div>
 
-      <!-- Sliders Grid: Density, Clarity (Underlay), Contrast, Glow -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 px-0.5">
+      <!-- Contrast, Density & Wave Sliders (Pure Text Controls Only) -->
+      <div class="grid grid-cols-3 gap-3 px-0.5">
         <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b89f80]">
-            <span>Density</span>
-            <span id="val-density" class="text-[#fff8ea] tabular-nums">7.0</span>
-          </div>
-          <input id="slider-density" type="range" min="5.5" max="10" step="0.5" value="7.0" class="sepia-slider" />
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b89f80]">
-            <span>Clarity</span>
-            <span id="val-clarity" class="text-[#fff8ea] tabular-nums">28%</span>
-          </div>
-          <input id="slider-clarity" type="range" min="0" max="60" step="2" value="28" class="sepia-slider" />
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b89f80]">
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
             <span>Contrast</span>
-            <span id="val-contrast" class="text-[#fff8ea] tabular-nums">1.55</span>
+            <span id="val-contrast" class="text-[#fff4d9] tabular-nums">1.65</span>
           </div>
-          <input id="slider-contrast" type="range" min="0.9" max="2.4" step="0.05" value="1.55" class="sepia-slider" />
+          <input id="slider-contrast" type="range" min="1.0" max="2.6" step="0.05" value="1.65" class="sepia-slider" />
         </label>
 
         <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b89f80]">
-            <span>Glow</span>
-            <span id="val-glow" class="text-[#fff8ea] tabular-nums">35%</span>
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
+            <span>Density</span>
+            <span id="val-density" class="text-[#fff4d9] tabular-nums">6.4px</span>
           </div>
-          <input id="slider-glow" type="range" min="0" max="80" step="5" value="35" class="sepia-slider" />
+          <input id="slider-density" type="range" min="5.0" max="9.0" step="0.2" value="6.4" class="sepia-slider" />
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#b59c7e]">
+            <span>Wave / Float</span>
+            <span id="val-wave" class="text-[#fff4d9] tabular-nums">55%</span>
+          </div>
+          <input id="slider-wave" type="range" min="0" max="100" step="1" value="55" class="sepia-slider" />
         </label>
       </div>
 
-      <p class="text-[10px] text-center text-[#9c7d5c]/80">
-        Hover or touch to zoom into eyes, nose &amp; lips • Scroll wheel adjusts zoom (2.5x–6x)
+      <p class="text-[10px] text-center text-[#8a6d4e]/90">
+        100% pure wavy text portrait &bull; Hover or touch to zoom &amp; tint letters in original RGB &bull; Scroll to zoom (2.0x&ndash;6.5x)
       </p>
     </section>
 
     <!-- Hidden File Input -->
     <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
 
-    <!-- Subtle Status Toast (never uses alert()) -->
-    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#241911] border border-[#d8be9b]/35 text-[11px] text-[#fff8ea] shadow-xl"></div>
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#261a12] border border-[#d8be9b]/35 text-[11px] text-[#fff4d9] shadow-xl"></div>
   </main>
 
   <script>
     /**
-     * "until it became you" — Dense Sepia/Champagne Typographic Portrait Engine
-     * Renders on a 1400x1600 virtual high-res canvas with:
-     * - Auto-level histogram stretch for dramatic chiaroscuro on any uploaded photo
-     * - True character-by-character luminance mapping with S-curve & gamma
-     * - Subtle sepia underlay + soft bloom/screen highlight pass
-     * - Smooth 5x -> 1x intro pull-out & scroll-adjustable cursor zoom with language tooltip
+     * "until it became you" — Pure Typographic Portrait Engine
+     * Renders 100% from tiny, tightly-packed text characters of "I love you"
+     * in 60 languages. Absolutely NO base photo underlay anywhere in the
+     * visible canvas layers. The offscreen source canvas is used strictly
+     * for getImageData() pixel sampling.
      */
     (function () {
       'use strict';
 
-      // --- 1. "I love you" in 60 Languages with Language Names ---
-      const LOVE_60 = [
+      // --- 1. "I love you" in 60 Languages ---
+      const LOVE_LANGUAGES = [
         { lang: 'English', phrase: 'I love you' },
         { lang: 'Spanish', phrase: 'Te amo' },
         { lang: 'French', phrase: "Je t'aime" },
+        { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
+        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' },
+        { lang: 'Japanese', phrase: '愛してる' },
+        { lang: 'Arabic', phrase: 'أحبك' },
+        { lang: 'Korean', phrase: '사랑해' },
         { lang: 'Italian', phrase: 'Ti amo' },
         { lang: 'German', phrase: 'Ich liebe dich' },
         { lang: 'Portuguese', phrase: 'Eu te amo' },
-        { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
-        { lang: 'Icelandic', phrase: 'Ég elska þig' },
-        { lang: 'Filipino', phrase: 'Mahal kita' },
-        { lang: 'Turkish', phrase: 'Seni seviyorum' },
-        { lang: 'Polish', phrase: 'Kocham cię' },
         { lang: 'Russian', phrase: 'Я тебя люблю' },
         { lang: 'Mandarin', phrase: '我爱你' },
-        { lang: 'Japanese', phrase: '愛してる' },
-        { lang: 'Korean', phrase: '사랑해' },
-        { lang: 'Arabic', phrase: 'أحبك' },
-        { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
-        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' },
+        { lang: 'Turkish', phrase: 'Seni seviyorum' },
         { lang: 'Dutch', phrase: 'Ik hou van jou' },
+        { lang: 'Polish', phrase: 'Kocham cię' },
         { lang: 'Swedish', phrase: 'Jag älskar dig' },
         { lang: 'Norwegian', phrase: 'Jeg elsker deg' },
         { lang: 'Danish', phrase: 'Jeg elsker dig' },
@@ -324,15 +275,19 @@
         { lang: 'Thai', phrase: 'ฉันรักคุณ' },
         { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
         { lang: 'Malay', phrase: 'Saya cinta padamu' },
-        { lang: 'Swahili', phrase: 'Nakupenda' },
-        { lang: 'Persian', phrase: 'دوستت دارم' },
-        { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
+        { lang: 'Filipino', phrase: 'Mahal kita' },
+        { lang: 'Icelandic', phrase: 'Ég elska þig' },
+        { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
+        { lang: 'Marathi', phrase: 'मी तुझ्यावर प्रेम करतो' },
         { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
         { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' },
         { lang: 'Malayalam', phrase: 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു' },
         { lang: 'Gujarati', phrase: 'હું તને પ્રેમ કરું છું' },
         { lang: 'Punjabi', phrase: 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ' },
+        { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
+        { lang: 'Persian', phrase: 'دوستت دارم' },
         { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
+        { lang: 'Swahili', phrase: 'Nakupenda' },
         { lang: 'Irish', phrase: 'Is breá liom thú' },
         { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' },
         { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
@@ -342,87 +297,88 @@
         { lang: 'Afrikaans', phrase: 'Ek is lief vir jou' },
         { lang: 'Esperanto', phrase: 'Mi amas vin' },
         { lang: 'Hawaiian', phrase: 'Aloha au iā ʻoe' },
-        { lang: 'Spanish (Aff.)', phrase: 'Te quiero' },
-        { lang: 'Italian (Aff.)', phrase: 'Ti voglio bene' },
         { lang: 'Slovenian', phrase: 'Ljubim te' },
+        { lang: 'Slovak', phrase: 'Ľúbim ťa' },
         { lang: 'Basque', phrase: 'Maite zaitut' },
         { lang: 'Māori', phrase: 'Aroha ahau ki a koe' },
-        { lang: 'Kinyarwanda', phrase: 'Ndagukunda' },
+        { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' },
         { lang: 'Haitian Creole', phrase: 'Mwen renmen ou' },
-        { lang: 'European Portuguese', phrase: 'Amo-te' },
-        { lang: 'Slovak', phrase: 'Ľúbim ťa' },
-        { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' }
+        { lang: 'Kinyarwanda', phrase: 'Ndagukunda' },
+        { lang: 'Nepali', phrase: 'म तिमीलाई माया गर्छु' },
+        { lang: 'Serbian', phrase: 'Волим те' }
       ];
 
-      // --- 2. DOM References ---
+      // --- 2. DOM Elements ---
       const frame = document.getElementById('portrait-frame');
       const canvas = document.getElementById('portrait-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
+
+      const headerEl = document.getElementById('header-text');
+      const captionEl = document.getElementById('caption-text');
       const zoomBadge = document.getElementById('zoom-badge');
-      const langTooltip = document.getElementById('lang-tooltip');
-      const tooltipLang = document.getElementById('tooltip-lang');
-      const tooltipPhrase = document.getElementById('tooltip-phrase');
+      const introHint = document.getElementById('intro-hint');
       const dropOverlay = document.getElementById('drop-overlay');
       const renderSpinner = document.getElementById('render-spinner');
-      const phraseCounter = document.getElementById('phrase-counter');
 
       const btnUpload = document.getElementById('btn-upload');
       const btnReplay = document.getElementById('btn-replay');
       const btnZoomToggle = document.getElementById('btn-zoom-toggle');
+      const btnEditText = document.getElementById('btn-edit-text');
       const btnDownload = document.getElementById('btn-download');
       const fileInput = document.getElementById('file-input');
 
-      const sliderDensity = document.getElementById('slider-density');
-      const sliderClarity = document.getElementById('slider-clarity');
       const sliderContrast = document.getElementById('slider-contrast');
-      const sliderGlow = document.getElementById('slider-glow');
-
-      const valDensity = document.getElementById('val-density');
-      const valClarity = document.getElementById('val-clarity');
+      const sliderDensity = document.getElementById('slider-density');
+      const sliderWave = document.getElementById('slider-wave');
       const valContrast = document.getElementById('val-contrast');
-      const valGlow = document.getElementById('val-glow');
+      const valDensity = document.getElementById('val-density');
+      const valWave = document.getElementById('val-wave');
       const toastEl = document.getElementById('toast');
 
-      // --- 3. Application State ---
+      // --- 3. Dynamic High-Resolution Text Canvas Dimensions ---
+      let MOSAIC_W = 960;
+      let MOSAIC_H = 1120;
+
       const state = {
-        viewW: 490,
+        viewW: 480,
         viewH: 560,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
 
-        sourceCanvas: document.createElement('canvas'),
-        mosaicCanvas: document.createElement('canvas'),
-        mosaicW: 1400,
-        mosaicH: 1600,
+        // Offscreen data-only canvas (used strictly for getImageData sampling)
+        sampleSourceCanvas: document.createElement('canvas'),
 
-        // Spatial lookup grid for instant language tooltips
-        langGridCols: 70,
-        langGridRows: 80,
-        langGrid: new Uint8Array(70 * 80),
+        // Offscreen pre-rendered 100% pure-text portrait layers (zero photo underlay!)
+        textSepiaCanvas: document.createElement('canvas'),
+        textColorCanvas: document.createElement('canvas'),
 
-        // Tunable parameters
-        fontSize: 7.0,
-        clarity: 0.28,
-        contrast: 1.55,
-        glow: 0.35,
+        // Spatial lookup grid storing language index per text cell
+        gridCols: 64,
+        gridRows: 74,
+        langGrid: new Uint8Array(64 * 74),
 
-        // Interactive Camera
+        // Pure text tuning parameters
+        contrast: 1.65,
+        fontSize: 6.4,
+        waveIntensity: 0.55,
+        lineHeightFactor: 0.98,
+        colorSpotlightRadius: 150,
+
+        // Camera & Cursor tracking
         zoomEnabled: true,
-        hoverZoom: 3.6, // adjustable via scroll wheel (2.5x–6x)
+        hoverZoom: 3.5,
         pointerActive: false,
         normX: 0.5,
-        normY: 0.41,
-        clientX: 0,
-        clientY: 0,
+        normY: 0.42,
+        reticleX: 240,
+        reticleY: 235,
         camX: 0.5,
-        camY: 0.41,
+        camY: 0.5,
         camZoom: 1.0,
+        editingText: false,
 
-        // Intro pull-out (5x -> 1x over 3 seconds)
-        introPlaying: true,
-        introStart: 0,
-        introDuration: 3000,
-
-        phraseCount: 0
+        // Optional single-pass Intro Timeline (never auto-plays on load/upload)
+        introPlaying: false,
+        introStart: 0
       };
 
       // --- 4. Toast Helper (No alert()) ---
@@ -431,68 +387,64 @@
         toastEl.textContent = msg;
         toastEl.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
       }
 
-      // --- 5. Rich Procedural Demo Portrait (Instant Load) ---
-      function generateDemoPortrait() {
-        const w = 700;
-        const h = 800;
-        const c = state.sourceCanvas;
+      // --- 5. High-Contrast Procedural Fallback Portrait (sampled via getImageData only) ---
+      function generateFallbackPortrait() {
+        const w = 600;
+        const h = 700;
+        const c = state.sampleSourceCanvas;
         c.width = w;
         c.height = h;
         const g = c.getContext('2d');
 
-        // Deep espresso-black backdrop
-        g.fillStyle = '#060403';
-        g.fillRect(0, 0, w, h);
-
-        // Soft warm chiaroscuro rim halo
-        const halo = g.createRadialGradient(w * 0.48, h * 0.40, 35, w * 0.48, h * 0.42, 360);
-        halo.addColorStop(0, 'rgba(130, 108, 88, 0.35)');
-        halo.addColorStop(0.65, 'rgba(42, 29, 21, 0.22)');
-        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        g.fillStyle = halo;
+        // Deep espresso dark studio backdrop
+        const bg = g.createRadialGradient(w * 0.48, h * 0.36, 30, w * 0.5, h * 0.46, 440);
+        bg.addColorStop(0, '#2a1c14');
+        bg.addColorStop(0.55, '#120b07');
+        bg.addColorStop(1, '#040201');
+        g.fillStyle = bg;
         g.fillRect(0, 0, w, h);
 
         // Shoulders silhouette
         g.save();
         g.beginPath();
-        g.moveTo(w * 0.04, h);
-        g.quadraticCurveTo(w * 0.14, h * 0.72, w * 0.36, h * 0.67);
-        g.lineTo(w * 0.64, h * 0.67);
-        g.quadraticCurveTo(w * 0.86, h * 0.72, w * 0.96, h);
+        g.moveTo(w * 0.02, h);
+        g.quadraticCurveTo(w * 0.16, h * 0.72, w * 0.37, h * 0.67);
+        g.lineTo(w * 0.63, h * 0.67);
+        g.quadraticCurveTo(w * 0.84, h * 0.72, w * 0.98, h);
         g.closePath();
         const shGrad = g.createLinearGradient(0, h * 0.66, 0, h);
-        shGrad.addColorStop(0, '#362a21');
-        shGrad.addColorStop(0.55, '#19120e');
-        shGrad.addColorStop(1, '#060403');
+        shGrad.addColorStop(0, '#442f22');
+        shGrad.addColorStop(0.5, '#1a110c');
+        shGrad.addColorStop(1, '#050302');
         g.fillStyle = shGrad;
         g.fill();
         g.restore();
 
-        // Outer flowing hair volume
+        // Flowing dark chestnut hair
         g.save();
         g.beginPath();
-        g.moveTo(w * 0.15, h * 0.86);
-        g.bezierCurveTo(w * 0.07, h * 0.56, w * 0.14, h * 0.21, w * 0.34, h * 0.13);
-        g.bezierCurveTo(w * 0.46, h * 0.08, w * 0.60, h * 0.08, w * 0.72, h * 0.15);
-        g.bezierCurveTo(w * 0.88, h * 0.25, w * 0.92, h * 0.58, w * 0.81, h * 0.86);
+        g.moveTo(w * 0.12, h * 0.90);
+        g.bezierCurveTo(w * 0.04, h * 0.55, w * 0.11, h * 0.19, w * 0.34, h * 0.11);
+        g.bezierCurveTo(w * 0.46, h * 0.06, w * 0.60, h * 0.06, w * 0.72, h * 0.13);
+        g.bezierCurveTo(w * 0.90, h * 0.24, w * 0.96, h * 0.58, w * 0.84, h * 0.90);
         g.closePath();
-        const hairGrad = g.createRadialGradient(w * 0.44, h * 0.24, 28, w * 0.50, h * 0.44, 330);
-        hairGrad.addColorStop(0, '#625042');
-        hairGrad.addColorStop(0.45, '#291f18');
-        hairGrad.addColorStop(1, '#080504');
+        const hairGrad = g.createRadialGradient(w * 0.42, h * 0.22, 24, w * 0.50, h * 0.44, 310);
+        hairGrad.addColorStop(0, '#7a5640');
+        hairGrad.addColorStop(0.42, '#2d1c14');
+        hairGrad.addColorStop(1, '#070403');
         g.fillStyle = hairGrad;
         g.fill();
         g.restore();
 
-        // Neck & chin cast shadow
+        // Neck
         g.save();
         const neckGrad = g.createLinearGradient(w * 0.38, h * 0.56, w * 0.62, h * 0.78);
-        neckGrad.addColorStop(0, '#e3d0ba');
-        neckGrad.addColorStop(0.48, '#a08770');
-        neckGrad.addColorStop(1, '#3b2e24');
+        neckGrad.addColorStop(0, '#f0c7a4');
+        neckGrad.addColorStop(0.48, '#b58262');
+        neckGrad.addColorStop(1, '#3d261a');
         g.fillStyle = neckGrad;
         g.beginPath();
         g.moveTo(w * 0.41, h * 0.54);
@@ -502,138 +454,117 @@
         g.closePath();
         g.fill();
 
-        const chinCast = g.createRadialGradient(w * 0.5, h * 0.60, 12, w * 0.5, h * 0.62, 76);
-        chinCast.addColorStop(0, 'rgba(14, 9, 6, 0.84)');
-        chinCast.addColorStop(1, 'rgba(14, 9, 6, 0)');
-        g.fillStyle = chinCast;
+        const chinShadow = g.createRadialGradient(w * 0.5, h * 0.60, 8, w * 0.5, h * 0.62, 68);
+        chinShadow.addColorStop(0, 'rgba(14, 7, 4, 0.86)');
+        chinShadow.addColorStop(1, 'rgba(14, 7, 4, 0)');
+        g.fillStyle = chinShadow;
         g.fillRect(w * 0.32, h * 0.52, w * 0.36, h * 0.22);
         g.restore();
 
-        // Face oval with dramatic key light
+        // Face oval with high-contrast chiaroscuro lighting
         g.save();
         g.beginPath();
-        g.moveTo(w * 0.50, h * 0.19);
-        g.bezierCurveTo(w * 0.72, h * 0.19, w * 0.74, h * 0.44, w * 0.62, h * 0.55);
-        g.quadraticCurveTo(w * 0.50, h * 0.64, w * 0.38, h * 0.55);
-        g.bezierCurveTo(w * 0.26, h * 0.44, w * 0.28, h * 0.19, w * 0.50, h * 0.19);
+        g.moveTo(w * 0.50, h * 0.18);
+        g.bezierCurveTo(w * 0.73, h * 0.18, w * 0.75, h * 0.45, w * 0.62, h * 0.56);
+        g.quadraticCurveTo(w * 0.50, h * 0.65, w * 0.38, h * 0.56);
+        g.bezierCurveTo(w * 0.25, h * 0.45, w * 0.27, h * 0.18, w * 0.50, h * 0.18);
         g.closePath();
-
-        const faceGrad = g.createRadialGradient(w * 0.42, h * 0.38, 16, w * 0.50, h * 0.42, 205);
-        faceGrad.addColorStop(0, '#fffaf0');
-        faceGrad.addColorStop(0.38, '#e8d7c3');
-        faceGrad.addColorStop(0.72, '#967f6b');
-        faceGrad.addColorStop(1, '#261c15');
+        const faceGrad = g.createRadialGradient(w * 0.42, h * 0.38, 12, w * 0.50, h * 0.42, 195);
+        faceGrad.addColorStop(0, '#fff2df');
+        faceGrad.addColorStop(0.36, '#efbe9a');
+        faceGrad.addColorStop(0.70, '#a66e4d');
+        faceGrad.addColorStop(1, '#26170f');
         g.fillStyle = faceGrad;
         g.fill();
         g.restore();
 
-        function softLight(x, y, rx, ry, alpha) {
+        function softGlow(x, y, rx, ry, color) {
           g.save();
           g.translate(x, y);
           g.scale(rx, ry);
           const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-          rg.addColorStop(0, `rgba(255, 248, 234, ${alpha})`);
-          rg.addColorStop(1, 'rgba(255, 248, 234, 0)');
+          rg.addColorStop(0, color);
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
           g.fillStyle = rg;
           g.beginPath();
           g.arc(0, 0, 1, 0, Math.PI * 2);
           g.fill();
           g.restore();
         }
-        softLight(w * 0.43, h * 0.29, 78, 44, 0.55); // Forehead
-        softLight(w * 0.39, h * 0.46, 56, 36, 0.65); // Left cheek
-        softLight(w * 0.62, h * 0.46, 44, 28, 0.42); // Right cheek
-        softLight(w * 0.50, h * 0.43, 19, 54, 0.78); // Nose bridge
-        softLight(w * 0.50, h * 0.57, 32, 20, 0.52); // Chin highlight
 
-        // Side framing hair strands
+        // Warm blush & key highlights
+        softGlow(w * 0.36, h * 0.46, 44, 28, 'rgba(224, 108, 92, 0.42)');
+        softGlow(w * 0.64, h * 0.46, 38, 24, 'rgba(214, 96, 82, 0.34)');
+        softGlow(w * 0.43, h * 0.29, 68, 36, 'rgba(255, 246, 232, 0.6)');
+        softGlow(w * 0.50, h * 0.43, 16, 46, 'rgba(255, 248, 236, 0.78)');
+        softGlow(w * 0.50, h * 0.57, 26, 18, 'rgba(255, 242, 224, 0.52)');
+
+        // Hair edge highlights
         g.save();
-        g.strokeStyle = 'rgba(22, 15, 11, 0.92)';
-        g.lineWidth = 28;
+        g.strokeStyle = 'rgba(24, 14, 9, 0.94)';
+        g.lineWidth = 22;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(w * 0.46, h * 0.17);
-        g.quadraticCurveTo(w * 0.30, h * 0.24, w * 0.27, h * 0.45);
+        g.moveTo(w * 0.46, h * 0.16);
+        g.quadraticCurveTo(w * 0.29, h * 0.24, w * 0.26, h * 0.47);
         g.stroke();
-
         g.beginPath();
-        g.moveTo(w * 0.54, h * 0.17);
-        g.quadraticCurveTo(w * 0.70, h * 0.25, w * 0.74, h * 0.46);
+        g.moveTo(w * 0.54, h * 0.16);
+        g.quadraticCurveTo(w * 0.71, h * 0.25, w * 0.75, h * 0.48);
         g.stroke();
-
-        g.strokeStyle = 'rgba(235, 212, 184, 0.22)';
-        g.lineWidth = 2.6;
-        for (let i = 0; i < 20; i++) {
-          const off = (i - 10) * 14;
-          g.beginPath();
-          g.moveTo(w * 0.48 + off * 0.4, h * 0.13);
-          g.bezierCurveTo(
-            w * 0.25 + off * 0.6, h * 0.32,
-            w * 0.18 + off * 0.5, h * 0.52,
-            w * 0.24 + off * 0.7, h * 0.78
-          );
-          g.stroke();
-        }
         g.restore();
 
         // Eyebrows
         g.save();
-        g.strokeStyle = '#1b130d';
-        g.lineWidth = 9.5;
+        g.strokeStyle = '#140c08';
+        g.lineWidth = 8.5;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(w * 0.34, h * 0.356);
-        g.quadraticCurveTo(w * 0.405, h * 0.326, w * 0.46, h * 0.350);
+        g.moveTo(w * 0.33, h * 0.354);
+        g.quadraticCurveTo(w * 0.405, h * 0.324, w * 0.46, h * 0.348);
         g.stroke();
         g.beginPath();
-        g.moveTo(w * 0.54, h * 0.350);
-        g.quadraticCurveTo(w * 0.595, h * 0.326, w * 0.66, h * 0.356);
+        g.moveTo(w * 0.54, h * 0.348);
+        g.quadraticCurveTo(w * 0.595, h * 0.324, w * 0.67, h * 0.354);
         g.stroke();
         g.restore();
 
-        // Eyes with crisp iris & catchlights
+        // Eyes with crisp dark lashes and bright catchlights
         function drawEye(cx, cy) {
           g.save();
-          const sock = g.createRadialGradient(cx, cy - 4, 8, cx, cy, 48);
-          sock.addColorStop(0, 'rgba(28, 19, 13, 0.68)');
-          sock.addColorStop(1, 'rgba(28, 19, 13, 0)');
-          g.fillStyle = sock;
+          softGlow(cx, cy - 2, 42, 32, 'rgba(30, 16, 10, 0.68)');
           g.beginPath();
-          g.arc(cx, cy, 48, 0, Math.PI * 2);
-          g.fill();
-
-          g.beginPath();
-          g.moveTo(cx - 29, cy);
-          g.quadraticCurveTo(cx, cy - 18, cx + 29, cy);
-          g.quadraticCurveTo(cx, cy + 12, cx - 29, cy);
+          g.moveTo(cx - 26, cy);
+          g.quadraticCurveTo(cx, cy - 16, cx + 26, cy);
+          g.quadraticCurveTo(cx, cy + 11, cx - 26, cy);
           g.closePath();
-          g.fillStyle = '#e5dacb';
+          g.fillStyle = '#f2eae0';
           g.fill();
           g.clip();
 
-          const iris = g.createRadialGradient(cx, cy, 2, cx, cy, 14.5);
-          iris.addColorStop(0, '#0a0705');
-          iris.addColorStop(0.45, '#1d140e');
-          iris.addColorStop(0.9, '#3d2c20');
-          iris.addColorStop(1, '#120c08');
+          const iris = g.createRadialGradient(cx, cy, 1.5, cx, cy, 13);
+          iris.addColorStop(0, '#080503');
+          iris.addColorStop(0.45, '#3b2416');
+          iris.addColorStop(0.88, '#6e472c');
+          iris.addColorStop(1, '#120b07');
           g.fillStyle = iris;
           g.beginPath();
-          g.arc(cx, cy - 1, 14, 0, Math.PI * 2);
+          g.arc(cx, cy - 0.8, 12.5, 0, Math.PI * 2);
           g.fill();
 
           g.fillStyle = '#ffffff';
           g.beginPath();
-          g.arc(cx - 4.5, cy - 4.5, 4.0, 0, Math.PI * 2);
+          g.arc(cx - 4, cy - 4, 3.6, 0, Math.PI * 2);
           g.fill();
           g.beginPath();
-          g.arc(cx + 5, cy + 3, 1.7, 0, Math.PI * 2);
+          g.arc(cx + 4.5, cy + 2.5, 1.6, 0, Math.PI * 2);
           g.fill();
 
           g.strokeStyle = '#090604';
-          g.lineWidth = 6.8;
+          g.lineWidth = 6;
           g.beginPath();
-          g.moveTo(cx - 31, cy + 2);
-          g.quadraticCurveTo(cx, cy - 20, cx + 31, cy + 2);
+          g.moveTo(cx - 28, cy + 2);
+          g.quadraticCurveTo(cx, cy - 19, cx + 28, cy + 2);
           g.stroke();
           g.restore();
         }
@@ -642,136 +573,130 @@
 
         // Nose shading & bright tip
         g.save();
-        const noseShade = g.createRadialGradient(w * 0.5, h * 0.478, 4, w * 0.5, h * 0.486, 32);
-        noseShade.addColorStop(0, 'rgba(30, 21, 14, 0.58)');
-        noseShade.addColorStop(1, 'rgba(30, 21, 14, 0)');
-        g.fillStyle = noseShade;
+        softGlow(w * 0.5, h * 0.486, 28, 22, 'rgba(32, 18, 12, 0.60)');
+        g.fillStyle = '#140b07';
         g.beginPath();
-        g.arc(w * 0.5, h * 0.486, 32, 0, Math.PI * 2);
-        g.fill();
-
-        g.fillStyle = '#19110c';
-        g.beginPath();
-        g.ellipse(w * 0.476, h * 0.482, 6.8, 3.6, -0.22, 0, Math.PI * 2);
+        g.ellipse(w * 0.474, h * 0.482, 6.2, 3.4, -0.22, 0, Math.PI * 2);
         g.fill();
         g.beginPath();
-        g.ellipse(w * 0.524, h * 0.482, 6.8, 3.6, 0.22, 0, Math.PI * 2);
+        g.ellipse(w * 0.526, h * 0.482, 6.2, 3.4, 0.22, 0, Math.PI * 2);
         g.fill();
-        softLight(w * 0.5, h * 0.464, 12, 10, 0.92);
+        softGlow(w * 0.5, h * 0.464, 12, 10, 'rgba(255, 248, 236, 0.94)');
         g.restore();
 
-        // Soft gentle smile
+        // Rich rose-red lips
         g.save();
-        g.fillStyle = '#5e4538';
+        const upperLip = g.createLinearGradient(0, h * 0.506, 0, h * 0.538);
+        upperLip.addColorStop(0, '#d65257');
+        upperLip.addColorStop(1, '#842b30');
+        g.fillStyle = upperLip;
         g.beginPath();
-        g.moveTo(w * 0.425, h * 0.528);
-        g.quadraticCurveTo(w * 0.472, h * 0.508, w * 0.5, h * 0.519);
-        g.quadraticCurveTo(w * 0.528, h * 0.508, w * 0.575, h * 0.528);
-        g.quadraticCurveTo(w * 0.5, h * 0.538, w * 0.425, h * 0.528);
+        g.moveTo(w * 0.422, h * 0.532);
+        g.quadraticCurveTo(w * 0.472, h * 0.504, w * 0.50, h * 0.517);
+        g.quadraticCurveTo(w * 0.528, h * 0.504, w * 0.578, h * 0.532);
+        g.quadraticCurveTo(w * 0.50, h * 0.542, w * 0.422, h * 0.532);
         g.closePath();
         g.fill();
 
-        g.strokeStyle = '#1e140e';
-        g.lineWidth = 2.8;
+        const lowerLip = g.createLinearGradient(0, h * 0.532, 0, h * 0.566);
+        lowerLip.addColorStop(0, '#eb6b71');
+        lowerLip.addColorStop(0.55, '#b63c44');
+        lowerLip.addColorStop(1, '#4f171b');
+        g.fillStyle = lowerLip;
         g.beginPath();
-        g.moveTo(w * 0.422, h * 0.528);
-        g.quadraticCurveTo(w * 0.5, h * 0.542, w * 0.578, h * 0.528);
+        g.moveTo(w * 0.426, h * 0.534);
+        g.quadraticCurveTo(w * 0.50, h * 0.572, w * 0.574, h * 0.534);
+        g.quadraticCurveTo(w * 0.50, h * 0.544, w * 0.426, h * 0.534);
+        g.closePath();
+        g.fill();
+
+        g.strokeStyle = '#290a0d';
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(w * 0.420, h * 0.532);
+        g.quadraticCurveTo(w * 0.50, h * 0.547, w * 0.580, h * 0.532);
         g.stroke();
 
-        const lipGrad = g.createLinearGradient(0, h * 0.528, 0, h * 0.558);
-        lipGrad.addColorStop(0, '#d2b89e');
-        lipGrad.addColorStop(0.55, '#997e68');
-        lipGrad.addColorStop(1, '#3b2c22');
-        g.fillStyle = lipGrad;
-        g.beginPath();
-        g.moveTo(w * 0.428, h * 0.530);
-        g.quadraticCurveTo(w * 0.5, h * 0.562, w * 0.572, h * 0.530);
-        g.quadraticCurveTo(w * 0.5, h * 0.540, w * 0.428, h * 0.530);
-        g.closePath();
-        g.fill();
-        softLight(w * 0.5, h * 0.542, 19, 6.8, 0.75);
+        softGlow(w * 0.50, h * 0.548, 18, 7, 'rgba(255, 228, 228, 0.78)');
         g.restore();
 
-        // Luminous glowing pearl earring
-        softLight(w * 0.275, h * 0.508, 15, 15, 0.96);
-        g.fillStyle = '#fff9ee';
+        // Subtle glowing earring
+        softGlow(w * 0.258, h * 0.515, 14, 14, 'rgba(255, 248, 232, 0.96)');
+        g.fillStyle = '#fffaf0';
         g.beginPath();
-        g.arc(w * 0.275, h * 0.508, 6.2, 0, Math.PI * 2);
+        g.arc(w * 0.258, h * 0.515, 5.5, 0, Math.PI * 2);
         g.fill();
       }
 
-      // --- 6. High-Contrast S-Curve + Auto-Level Histogram Stretch ---
+      // --- 6. Tonal Mapping Helpers ---
       function applyScurve(x, contrast) {
-        // Stretch around midpoint with smooth S-curve
         let v = (x - 0.5) * contrast + 0.5;
         v = Math.max(0, Math.min(1, v));
-        // Gentle cubic S-curve to deepen darks & elevate champagne highlights
         return v * v * (3 - 2 * v);
       }
 
-      // Interpolate between #1b110c (espresso) -> #9c7d5c (bronze/sepia) -> #fff8ea (champagne/ivory)
-      function mapSepiaColor(lum) {
+      // Warm sepia/champagne ramp: #261a12 -> #8a6d4e -> #d8be9b -> #fff4d9
+      function mapSepiaRamp(lum) {
         let r, g, b;
-        if (lum < 0.5) {
-          const t = lum * 2;
-          r = 27 + (156 - 27) * t;
-          g = 17 + (125 - 17) * t;
-          b = 12 + (92 - 12) * t;
+        if (lum < 0.35) {
+          const t = lum / 0.35;
+          r = 38 + (138 - 38) * t;
+          g = 26 + (109 - 26) * t;
+          b = 18 + (78 - 18) * t;
+        } else if (lum < 0.72) {
+          const t = (lum - 0.35) / 0.37;
+          r = 138 + (216 - 138) * t;
+          g = 109 + (190 - 109) * t;
+          b = 78 + (155 - 78) * t;
         } else {
-          const t = (lum - 0.5) * 2;
-          r = 156 + (255 - 156) * t;
-          g = 125 + (248 - 125) * t;
-          b = 92 + (234 - 92) * t;
+          const t = (lum - 0.72) / 0.28;
+          r = 216 + (255 - 216) * t;
+          g = 190 + (244 - 190) * t;
+          b = 155 + (217 - 155) * t;
         }
         return [Math.round(r), Math.round(g), Math.round(b)];
       }
 
-      // --- 7. Build High-Resolution 1400x1600 Typographic Portrait ---
-      function rebuildMosaic() {
-        const src = state.sourceCanvas;
+      // --- 7. Pure Text Mosaic Renderer (ZERO photo underlay!) ---
+      function buildPureTextPortrait() {
+        const src = state.sampleSourceCanvas;
         if (!src.width || !src.height) return;
 
         renderSpinner.classList.remove('hidden');
         renderSpinner.classList.add('flex');
 
         requestAnimationFrame(() => {
-          const outW = state.mosaicW;
-          const outH = state.mosaicH;
-          const mc = state.mosaicCanvas;
-          mc.width = outW;
-          mc.height = outH;
-          const mctx = mc.getContext('2d');
+          // Match virtual mosaic dimensions to the exact natural aspect ratio of the photo
+          const aspect = src.width / src.height;
+          if (aspect >= 1) {
+            MOSAIC_W = 1080;
+            MOSAIC_H = Math.max(360, Math.round(MOSAIC_W / aspect));
+          } else {
+            MOSAIC_H = 1120;
+            MOSAIC_W = Math.max(360, Math.round(MOSAIC_H * aspect));
+          }
 
-          // Deep espresso-black background (#0b0705)
-          mctx.fillStyle = '#0b0705';
-          mctx.fillRect(0, 0, outW, outH);
+          frame.style.aspectRatio = `${src.width} / ${src.height}`;
+          handleResize();
 
-          // Sample source image with cover-crop onto an offscreen canvas
-          const sampleW = 350;
-          const sampleH = 400;
+          const outW = MOSAIC_W;
+          const outH = MOSAIC_H;
+
+          // Offscreen sampling canvas matching exact aspect ratio (no forced crop)
+          const sampleW = 240;
+          const sampleH = Math.max(80, Math.round(sampleW / aspect));
           const sCanvas = document.createElement('canvas');
           sCanvas.width = sampleW;
           sCanvas.height = sampleH;
           const sctx = sCanvas.getContext('2d');
+          sctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, sampleW, sampleH);
+          const pixels = sctx.getImageData(0, 0, sampleW, sampleH).data;
 
-          const srcAspect = src.width / src.height;
-          const dstAspect = outW / outH;
-          let sx = 0, sy = 0, sw = src.width, sh = src.height;
-          if (srcAspect > dstAspect) {
-            sw = src.height * dstAspect;
-            sx = (src.width - sw) / 2;
-          } else {
-            sh = src.width / dstAspect;
-            sy = (src.height - sh) / 2;
-          }
-          sctx.drawImage(src, sx, sy, sw, sh, 0, 0, sampleW, sampleH);
-          const imgData = sctx.getImageData(0, 0, sampleW, sampleH);
-          const pixels = imgData.data;
-
-          // Auto-level / Histogram Stretch (2nd–98th percentile) so flat/dim uploads pop
+          // Histogram auto-level stretch (2nd–98th percentile luminance)
           const totalPx = sampleW * sampleH;
           const rawLum = new Float32Array(totalPx);
           const hist = new Uint32Array(256);
+
           for (let i = 0; i < totalPx; i++) {
             const p = i * 4;
             const lum = (0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2]) / 255;
@@ -780,264 +705,411 @@
           }
 
           let lowCut = 0, highCut = 255, acc = 0;
-          const pLow = totalPx * 0.02;
-          const pHigh = totalPx * 0.985;
           for (let i = 0; i < 256; i++) {
             acc += hist[i];
-            if (acc >= pLow) { lowCut = i; break; }
+            if (acc >= totalPx * 0.02) { lowCut = i; break; }
           }
           acc = 0;
           for (let i = 0; i < 256; i++) {
             acc += hist[i];
-            if (acc >= pHigh) { highCut = i; break; }
+            if (acc >= totalPx * 0.98) { highCut = i; break; }
           }
-          const range = Math.max(0.12, (highCut - lowCut) / 255);
+
           const lowNorm = lowCut / 255;
-
-          // Build normalized luminance map & tinted underlay canvas
+          const range = Math.max(0.12, (highCut - lowCut) / 255);
           const normLum = new Float32Array(totalPx);
-          const underlay = document.createElement('canvas');
-          underlay.width = sampleW;
-          underlay.height = sampleH;
-          const uctx = underlay.getContext('2d');
-          const uData = uctx.createImageData(sampleW, sampleH);
-
           for (let i = 0; i < totalPx; i++) {
             const stretched = Math.max(0, Math.min(1, (rawLum[i] - lowNorm) / range));
-            const finalL = applyScurve(stretched, state.contrast);
-            normLum[i] = finalL;
-
-            const [r, g, b] = mapSepiaColor(finalL);
-            const p = i * 4;
-            uData.data[p] = r;
-            uData.data[p + 1] = g;
-            uData.data[p + 2] = b;
-            uData.data[p + 3] = 255;
-          }
-          uctx.putImageData(uData, 0, 0);
-
-          // Subtle sepia luminance underlay (~25-35% default)
-          if (state.clarity > 0) {
-            mctx.save();
-            mctx.globalAlpha = state.clarity;
-            mctx.imageSmoothingEnabled = true;
-            mctx.imageSmoothingQuality = 'high';
-            mctx.drawImage(underlay, 0, 0, outW, outH);
-            mctx.restore();
+            normLum[i] = applyScurve(stretched, state.contrast);
           }
 
-          // Dense horizontal rows of tiny monospace/sans text
+          // Prepare two cohesive 100% pure-text offscreen layers (sepia & RGB)
+          const sepiaCanvas = state.textSepiaCanvas;
+          const colorCanvas = state.textColorCanvas;
+          sepiaCanvas.width = outW;
+          sepiaCanvas.height = outH;
+          colorCanvas.width = outW;
+          colorCanvas.height = outH;
+
+          const sCtx = sepiaCanvas.getContext('2d');
+          const cCtx = colorCanvas.getContext('2d');
+          sCtx.clearRect(0, 0, outW, outH);
+          cCtx.clearRect(0, 0, outW, outH);
+
+          sCtx.textBaseline = 'top';
+          sCtx.textAlign = 'left';
+          cCtx.textBaseline = 'top';
+          cCtx.textAlign = 'left';
+
           const fontSize = state.fontSize;
-          const lineHeight = fontSize * 1.02;
+          const lineHeight = fontSize * state.lineHeightFactor;
           const rows = Math.floor(outH / lineHeight);
-          mctx.font = `600 ${fontSize}px "JetBrains Mono", "Inter", monospace`;
-          mctx.textBaseline = 'top';
-          mctx.textAlign = 'left';
+          const fontNormal = `400 ${fontSize}px "Inter", sans-serif`;
+          const fontBold = `600 ${fontSize}px "Inter", sans-serif`;
+
+          sCtx.font = fontNormal;
+          cCtx.font = fontNormal;
+          let currentBold = false;
 
           state.langGrid.fill(0);
-          let phraseCount = 0;
           let streamIdx = 0;
           let currentLangIdx = 0;
           let currentStream = '';
-          let cursorInStream = 0;
+          let charCursor = 0;
 
           function nextPhrase() {
-            currentLangIdx = streamIdx % LOVE_60.length;
+            currentLangIdx = streamIdx % LOVE_LANGUAGES.length;
             streamIdx++;
-            phraseCount++;
-            return LOVE_60[currentLangIdx].phrase + ' ';
+            return LOVE_LANGUAGES[currentLangIdx].phrase + ' ';
           }
-
           currentStream = nextPhrase();
 
           for (let r = 0; r < rows; r++) {
             const y = r * lineHeight;
             const py = Math.min(sampleH - 1, Math.floor(((y + lineHeight * 0.5) / outH) * sampleH));
             const rowOffset = py * sampleW;
-            const gridRow = Math.min(state.langGridRows - 1, Math.floor((y / outH) * state.langGridRows)) * state.langGridCols;
+            const gridRow = Math.min(state.gridRows - 1, Math.floor((y / outH) * state.gridRows)) * state.gridCols;
 
-            let x = (r % 2 === 0) ? 0 : -fontSize * 0.8;
+            let x = (r % 2 === 0) ? 0 : -fontSize * 0.85;
 
             while (x < outW) {
-              if (cursorInStream >= currentStream.length) {
+              if (charCursor >= currentStream.length) {
                 currentStream = nextPhrase();
-                cursorInStream = 0;
+                charCursor = 0;
               }
-              const ch = currentStream[cursorInStream++];
-              const cw = mctx.measureText(ch).width;
+              const ch = currentStream[charCursor++];
+              const cw = sCtx.measureText(ch).width;
 
               if (ch !== ' ') {
                 const px = Math.max(0, Math.min(sampleW - 1, Math.floor(((x + cw * 0.5) / outW) * sampleW)));
                 const lum = normLum[rowOffset + px];
 
-                const [rr, gg, bb] = mapSepiaColor(lum);
-                const alpha = 0.14 + lum * 0.86;
-                mctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, ${alpha.toFixed(3)})`;
-                mctx.fillText(ch, x, y);
+                if (lum > 0.05) {
+                  let alpha;
+                  if (lum > 0.78) {
+                    alpha = 0.92 + (lum - 0.78) * 0.36;
+                  } else if (lum > 0.22) {
+                    alpha = 0.26 + ((lum - 0.22) / 0.56) * 0.59;
+                  } else {
+                    alpha = 0.05 + ((lum - 0.05) / 0.17) * 0.10;
+                  }
+                  alpha = Math.min(1, alpha);
 
-                const gCol = Math.max(0, Math.min(state.langGridCols - 1, Math.floor((x / outW) * state.langGridCols)));
-                state.langGrid[gridRow + gCol] = currentLangIdx;
+                  const isBold = lum > 0.62;
+                  if (isBold !== currentBold) {
+                    sCtx.font = isBold ? fontBold : fontNormal;
+                    cCtx.font = isBold ? fontBold : fontNormal;
+                    currentBold = isBold;
+                  }
+
+                  const [sr, sg, sb] = mapSepiaRamp(lum);
+                  sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
+                  sCtx.fillText(ch, x, y);
+
+                  const p4 = (rowOffset + px) * 4;
+                  const boost = 1.08 + lum * 0.45;
+                  const rr = Math.min(255, Math.round(pixels[p4] * boost));
+                  const gg = Math.min(255, Math.round(pixels[p4 + 1] * boost));
+                  const bb = Math.min(255, Math.round(pixels[p4 + 2] * boost));
+                  cCtx.fillStyle = `rgba(${rr},${gg},${bb},${alpha.toFixed(2)})`;
+                  cCtx.fillText(ch, x, y);
+
+                  const gCol = Math.max(0, Math.min(state.gridCols - 1, Math.floor((x / outW) * state.gridCols)));
+                  state.langGrid[gridRow + gCol] = currentLangIdx;
+                }
               }
-
               x += cw;
             }
           }
-
-          // Soft glowing bloom / screen pass on the brightest highlights
-          if (state.glow > 0) {
-            mctx.save();
-            mctx.globalCompositeOperation = 'screen';
-            mctx.globalAlpha = state.glow;
-            mctx.filter = 'blur(14px) brightness(1.15)';
-            mctx.drawImage(mc, 0, 0);
-            mctx.filter = 'none';
-            mctx.restore();
-          }
-
-          // Warm radial vignette to melt edges seamlessly into espresso background
-          const vig = mctx.createRadialGradient(
-            outW * 0.5, outH * 0.45, outW * 0.25,
-            outW * 0.5, outH * 0.5, outW * 0.78
-          );
-          vig.addColorStop(0, 'rgba(11, 7, 5, 0)');
-          vig.addColorStop(1, 'rgba(11, 7, 5, 0.72)');
-          mctx.fillStyle = vig;
-          mctx.fillRect(0, 0, outW, outH);
-
-          state.phraseCount = phraseCount;
-          phraseCounter.innerHTML = `${phraseCount.toLocaleString()} &ldquo;I love you&rdquo;s`;
 
           renderSpinner.classList.add('hidden');
           renderSpinner.classList.remove('flex');
         });
       }
 
-      // --- 8. Responsive Retina Canvas Resize ---
+      // --- 7b. Draw Cohesive Whole-Portrait Wave, Float & Shimmer (Zero Letter Jitter) ---
+      const spotMaskCanvas = document.createElement('canvas');
+
+      function drawWavyTextFrame(targetCtx, timeSec, camX, camY, camZoom, showColorSpot) {
+        const sepia = state.textSepiaCanvas;
+        const color = state.textColorCanvas;
+        if (!sepia.width || !sepia.height) return;
+
+        const w = state.viewW;
+        const h = state.viewH;
+        const intensity = state.waveIntensity;
+
+        // 1. Dreamy floating levitation motion (slow vertical drift, gentle tilt, breathing scale)
+        const floatY = Math.sin(timeSec * 0.9) * (6.5 * intensity);
+        const floatRot = Math.sin(timeSec * 0.62) * (0.012 * intensity);
+        const floatScale = 1 + Math.sin(timeSec * 0.78) * (0.015 * intensity);
+
+        // 2. Build cohesive silk-wave portrait slice composite on a clean layer
+        function drawSlicedLayer(ctx2d, sourceCanvas) {
+          if (intensity <= 0.01) {
+            ctx2d.drawImage(sourceCanvas, 0, 0, w, h);
+            return;
+          }
+          const slices = 44;
+          const sliceSrcH = sourceCanvas.height / slices;
+          const sliceDstH = h / slices;
+          const waveAmp = intensity * 6.2;
+
+          for (let i = 0; i < slices; i++) {
+            const sy = i * sliceSrcH;
+            const dy = i * sliceDstH;
+            const phase = (i / slices) * Math.PI * 2.2 + timeSec * 1.45;
+            const offsetX = Math.sin(phase) * waveAmp;
+            ctx2d.drawImage(
+              sourceCanvas,
+              0, sy, sourceCanvas.width, sliceSrcH + 1,
+              offsetX, dy, w, sliceDstH + 1
+            );
+          }
+        }
+
+        targetCtx.save();
+        targetCtx.translate(w / 2, h / 2 + floatY);
+        targetCtx.rotate(floatRot);
+        targetCtx.scale(camZoom * floatScale, camZoom * floatScale);
+        targetCtx.translate(-camX * w, -camY * h);
+
+        // Draw cohesive sepia pure-text portrait
+        drawSlicedLayer(targetCtx, sepia);
+
+        // 3. Diagonal sweeping shimmer wave smoothly gliding over the whole portrait
+        const shimmerPos = ((timeSec * 0.22) % 1.6) - 0.3;
+        const grad = targetCtx.createLinearGradient(
+          (shimmerPos - 0.25) * w, (shimmerPos - 0.25) * h,
+          (shimmerPos + 0.25) * w, (shimmerPos + 0.25) * h
+        );
+        grad.addColorStop(0, 'rgba(255, 244, 217, 0)');
+        grad.addColorStop(0.5, `rgba(255, 244, 217, ${(0.09 * intensity + 0.03).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 244, 217, 0)');
+        targetCtx.globalCompositeOperation = 'lighter';
+        targetCtx.fillStyle = grad;
+        targetCtx.fillRect(0, 0, w, h);
+        targetCtx.globalCompositeOperation = 'source-over';
+
+        // 4. Localized Original RGB Color Reveal ON PURE TEXT ONLY under cursor reticle
+        if (showColorSpot) {
+          if (spotMaskCanvas.width !== Math.round(w) || spotMaskCanvas.height !== Math.round(h)) {
+            spotMaskCanvas.width = Math.round(w);
+            spotMaskCanvas.height = Math.round(h);
+          }
+          const mCtx = spotMaskCanvas.getContext('2d');
+          mCtx.clearRect(0, 0, spotMaskCanvas.width, spotMaskCanvas.height);
+          drawSlicedLayer(mCtx, color);
+
+          const spotWorldX = (state.reticleX - w / 2) / (camZoom * floatScale) + camX * w;
+          const spotWorldY = (state.reticleY - h / 2 - floatY) / (camZoom * floatScale) + camY * h;
+          const radius = state.colorSpotlightRadius / (camZoom * floatScale);
+
+          const maskGrad = mCtx.createRadialGradient(spotWorldX, spotWorldY, radius * 0.05, spotWorldX, spotWorldY, radius);
+          maskGrad.addColorStop(0, 'rgba(255,255,255,1)');
+          maskGrad.addColorStop(0.55, 'rgba(255,255,255,0.65)');
+          maskGrad.addColorStop(1, 'rgba(255,255,255,0)');
+
+          mCtx.globalCompositeOperation = 'destination-in';
+          mCtx.fillStyle = maskGrad;
+          mCtx.fillRect(0, 0, spotMaskCanvas.width, spotMaskCanvas.height);
+          mCtx.globalCompositeOperation = 'source-over';
+
+          targetCtx.drawImage(spotMaskCanvas, 0, 0, w, h);
+        }
+
+        targetCtx.restore();
+      }
+
+      // --- 8. Responsive Canvas Sizing ---
       function handleResize() {
         const rect = frame.getBoundingClientRect();
         state.viewW = Math.max(200, rect.width);
-        state.viewH = Math.max(220, rect.height);
+        state.viewH = Math.max(230, rect.height);
         state.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.round(state.viewW * state.dpr);
         canvas.height = Math.round(state.viewH * state.dpr);
       }
-
-      // --- 9. Smooth Pull-Out Intro (5x -> 1x over 3 seconds) ---
+      // --- 9. Single-Pass Optional Intro Pull-Out (3.5x -> 1.0x) ---
       function startIntro() {
         state.introPlaying = true;
         state.introStart = performance.now();
+        state.pointerActive = false;
         state.camX = 0.5;
-        state.camY = 0.41; // Focus near eyes
-        state.camZoom = 5.0;
-        langTooltip.classList.add('hidden');
+        state.camY = 0.42;
+        state.camZoom = 3.5;
+        introHint.style.opacity = '1';
       }
 
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
       }
 
-      // --- 10. Main Render Loop ---
-      function render(now) {
-        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-        ctx.fillStyle = '#0b0705';
-        ctx.fillRect(0, 0, state.viewW, state.viewH);
+      // --- 10. Crisp White Reticle Ring + Floating Glassmorphism Language & Phrase Pill ---
+      function drawReticleAndPill() {
+        const rx = state.reticleX;
+        const ry = state.reticleY;
 
-        let targetX = 0.5;
-        let targetY = 0.5;
-        let targetZoom = 1.0;
-
-        if (state.introPlaying) {
-          const t = Math.min(1, (now - state.introStart) / state.introDuration);
-          const eased = easeOutCubic(t);
-          targetZoom = 5.0 - 4.0 * eased;
-          targetX = 0.5;
-          targetY = 0.41 + 0.09 * eased;
-          if (t >= 1) state.introPlaying = false;
-        } else if (state.zoomEnabled && state.pointerActive) {
-          targetX = state.normX;
-          targetY = state.normY;
-          targetZoom = state.hoverZoom;
-        }
-
-        const lerp = state.introPlaying ? 0.16 : 0.09;
-        state.camX += (targetX - state.camX) * lerp;
-        state.camY += (targetY - state.camY) * lerp;
-        state.camZoom += (targetZoom - state.camZoom) * lerp;
-
+        // Circular white reticle ring
         ctx.save();
-        ctx.translate(state.viewW / 2, state.viewH / 2);
-        ctx.scale(state.camZoom, state.camZoom);
-        ctx.translate(-state.camX * state.viewW, -state.camY * state.viewH);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(state.mosaicCanvas, 0, 0, state.viewW, state.viewH);
+        ctx.beginPath();
+        ctx.arc(rx, ry, 14, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 1.3;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(rx, ry, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff4d9';
+        ctx.fill();
         ctx.restore();
 
-        // Zoom badge & language tooltip
-        if (state.camZoom > 1.08) {
-          zoomBadge.textContent = `${state.camZoom.toFixed(1)}x`;
-          zoomBadge.classList.remove('opacity-0');
-        } else {
-          zoomBadge.classList.add('opacity-0');
+        // Lookup language under cursor
+        const gc = Math.max(0, Math.min(state.gridCols - 1, Math.floor(state.normX * state.gridCols)));
+        const gr = Math.max(0, Math.min(state.gridRows - 1, Math.floor(state.normY * state.gridRows)));
+        const langIdx = state.langGrid[gr * state.gridCols + gc] || 0;
+        const entry = LOVE_LANGUAGES[langIdx];
+
+        const titleText = entry.lang;
+        const subText = entry.phrase;
+
+        ctx.save();
+        ctx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
+        const w1 = ctx.measureText(titleText).width;
+        ctx.font = '400 10.5px "Inter", sans-serif';
+        const w2 = ctx.measureText(subText).width;
+
+        const pillW = Math.max(82, Math.max(w1, w2) + 26);
+        const pillH = 38;
+        const pillX = Math.max(10, Math.min(state.viewW - pillW - 10, rx - pillW / 2));
+        const pillY = Math.max(10, ry - 58);
+
+        // Glassmorphism pill
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 19);
+        ctx.fillStyle = 'rgba(14, 10, 7, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 244, 217, 0.48)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = '#fff4d9';
+        ctx.fillText(titleText, pillX + pillW / 2, pillY + 13);
+
+        ctx.font = '400 10.5px "Inter", sans-serif';
+        ctx.fillStyle = 'rgba(216, 190, 155, 0.92)';
+        ctx.fillText(subText, pillX + pillW / 2, pillY + 26.5);
+        ctx.restore();
+      }
+
+      // --- 11. Main 60fps Render Loop ---
+      function render(now) {
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+        ctx.fillStyle = '#0b0806';
+        ctx.fillRect(0, 0, state.viewW, state.viewH);
+
+        const timeSec = now * 0.001;
+        const elapsed = (now - state.introStart) / 1000;
+
+        if (state.introPlaying) {
+          if (elapsed < 2.2) {
+            // Single-pass smooth pull-out from 3.5x directly to 1.0x
+            const t = easeOutCubic(elapsed / 2.2);
+            const zoom = 3.5 - 2.5 * t;
+            const cy = 0.42 + 0.08 * t;
+            state.camX = 0.5;
+            state.camY = cy;
+            state.camZoom = zoom;
+            drawWavyTextFrame(ctx, timeSec, 0.5, cy, zoom, false);
+          } else {
+            // Cleanly settle at 1.0x full portrait
+            state.introPlaying = false;
+            state.camX = 0.5;
+            state.camY = 0.5;
+            state.camZoom = 1.0;
+            introHint.style.opacity = '0';
+          }
         }
 
-        if (!state.introPlaying && state.zoomEnabled && state.pointerActive && state.camZoom > 1.8) {
-          const gc = Math.max(0, Math.min(state.langGridCols - 1, Math.floor(state.normX * state.langGridCols)));
-          const gr = Math.max(0, Math.min(state.langGridRows - 1, Math.floor(state.normY * state.langGridRows)));
-          const langIdx = state.langGrid[gr * state.langGridCols + gc] || 0;
-          const entry = LOVE_60[langIdx];
+        if (!state.introPlaying) {
+          const targetX = (state.zoomEnabled && state.pointerActive) ? state.normX : 0.5;
+          const targetY = (state.zoomEnabled && state.pointerActive) ? state.normY : 0.5;
+          const targetZoom = (state.zoomEnabled && state.pointerActive) ? state.hoverZoom : 1.0;
 
-          tooltipLang.textContent = entry.lang;
-          tooltipPhrase.textContent = entry.phrase;
-          langTooltip.style.left = `${Math.min(window.innerWidth - 180, state.clientX + 16)}px`;
-          langTooltip.style.top = `${Math.max(12, state.clientY - 38)}px`;
-          langTooltip.classList.remove('hidden');
-        } else {
-          langTooltip.classList.add('hidden');
+          state.camX += (targetX - state.camX) * 0.095;
+          state.camY += (targetY - state.camY) * 0.095;
+          state.camZoom += (targetZoom - state.camZoom) * 0.095;
+
+          const targetRX = state.normX * state.viewW;
+          const targetRY = state.normY * state.viewH;
+          state.reticleX += (targetRX - state.reticleX) * 0.25;
+          state.reticleY += (targetRY - state.reticleY) * 0.25;
+
+          // Draw live animated wavy pure-text portrait with optional RGB cursor spotlight
+          drawWavyTextFrame(ctx, timeSec, state.camX, state.camY, state.camZoom, state.pointerActive);
+
+          // Zoom badge
+          if (state.camZoom > 1.08) {
+            zoomBadge.textContent = `${state.camZoom.toFixed(1)}x`;
+            zoomBadge.classList.remove('opacity-0');
+          } else {
+            zoomBadge.classList.add('opacity-0');
+          }
+
+          // Reticle & floating pill
+          if (state.pointerActive) {
+            drawReticleAndPill();
+          }
         }
 
         requestAnimationFrame(render);
       }
 
-      // --- 11. Pointer, Touch & Scroll-Wheel Zoom ---
+      // --- 12. Pointer, Touch & Scroll-Wheel Zoom ---
       function updatePointer(clientX, clientY) {
         const rect = frame.getBoundingClientRect();
-        state.clientX = clientX;
-        state.clientY = clientY;
-        state.normX = Math.max(0.06, Math.min(0.94, (clientX - rect.left) / rect.width));
-        state.normY = Math.max(0.06, Math.min(0.94, (clientY - rect.top) / rect.height));
+        state.normX = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
+        state.normY = Math.max(0.05, Math.min(0.95, (clientY - rect.top) / rect.height));
         state.pointerActive = true;
       }
 
       frame.addEventListener('pointermove', (e) => {
-        if (state.introPlaying && e.buttons > 0) state.introPlaying = false;
+        if (state.introPlaying && e.buttons > 0) {
+          state.introPlaying = false;
+          introHint.style.opacity = '0';
+        }
         updatePointer(e.clientX, e.clientY);
       });
       frame.addEventListener('pointerdown', (e) => {
-        if (state.introPlaying) state.introPlaying = false;
+        if (state.introPlaying) {
+          state.introPlaying = false;
+          introHint.style.opacity = '0';
+        }
         updatePointer(e.clientX, e.clientY);
       });
       frame.addEventListener('pointerleave', () => {
         state.pointerActive = false;
-        langTooltip.classList.add('hidden');
-      });
-      frame.addEventListener('dblclick', () => {
-        state.pointerActive = false;
-        state.introPlaying = false;
       });
       frame.addEventListener('wheel', (e) => {
         if (!state.zoomEnabled) return;
         e.preventDefault();
         state.introPlaying = false;
-        const delta = e.deltaY < 0 ? 0.4 : -0.4;
-        state.hoverZoom = Math.max(2.5, Math.min(6.0, state.hoverZoom + delta));
+        introHint.style.opacity = '0';
+        state.hoverZoom = Math.max(2.0, Math.min(6.5, state.hoverZoom + (e.deltaY < 0 ? 0.35 : -0.35)));
         updatePointer(e.clientX, e.clientY);
       }, { passive: false });
 
       frame.addEventListener('touchstart', (e) => {
         if (e.touches[0]) {
-          if (state.introPlaying) state.introPlaying = false;
+          state.introPlaying = false;
+          introHint.style.opacity = '0';
           updatePointer(e.touches[0].clientX, e.touches[0].clientY);
         }
       }, { passive: true });
@@ -1046,29 +1118,35 @@
       }, { passive: true });
       frame.addEventListener('touchend', () => {
         state.pointerActive = false;
-        langTooltip.classList.add('hidden');
       });
 
-      // --- 12. Upload & Drag-and-Drop ---
+      // --- 13. File Upload & Drag-and-Drop ---
       function loadPhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select a valid JPG, PNG, or WebP photo.');
+          showToast('Please select a valid JPG, PNG, or WebP image.');
           return;
         }
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1000;
+            const maxDim = 800;
             const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            state.sourceCanvas.width = Math.max(120, Math.round(img.width * scale));
-            state.sourceCanvas.height = Math.max(120, Math.round(img.height * scale));
-            state.sourceCanvas.getContext('2d').drawImage(img, 0, 0, state.sourceCanvas.width, state.sourceCanvas.height);
-            rebuildMosaic();
-            startIntro();
-            showToast('Photo transformed with auto-level chiaroscuro');
+            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * scale));
+            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * scale));
+            state.sampleSourceCanvas.getContext('2d').drawImage(
+              img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height
+            );
+            buildPureTextPortrait();
+            state.introPlaying = false;
+            state.pointerActive = false;
+            state.camX = 0.5;
+            state.camY = 0.5;
+            state.camZoom = 1.0;
+            introHint.style.opacity = '0';
+            showToast('Woven purely from text — hover to tint in original RGB');
           };
-          img.onerror = () => showToast('Could not read that image.');
+          img.onerror = () => showToast('Could not read that image file.');
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
@@ -1103,69 +1181,71 @@
         }
       });
 
-      // --- 13. Buttons & Sliders ---
+      // --- 14. Controls ---
       btnReplay.addEventListener('click', startIntro);
 
       btnZoomToggle.addEventListener('click', () => {
         state.zoomEnabled = !state.zoomEnabled;
         btnZoomToggle.textContent = state.zoomEnabled ? 'Zoom: On' : 'Zoom: Off';
-        if (!state.zoomEnabled) {
-          state.pointerActive = false;
-          langTooltip.classList.add('hidden');
-        }
+        if (!state.zoomEnabled) state.pointerActive = false;
+      });
+
+      btnEditText.addEventListener('click', () => {
+        state.editingText = !state.editingText;
+        headerEl.contentEditable = state.editingText ? 'true' : 'false';
+        captionEl.contentEditable = state.editingText ? 'true' : 'false';
+        btnEditText.textContent = state.editingText ? 'Done Editing' : 'Edit Text';
+        headerEl.classList.toggle('ring-1', state.editingText);
+        headerEl.classList.toggle('ring-[#d8be9b]/50', state.editingText);
+        captionEl.classList.toggle('ring-1', state.editingText);
+        captionEl.classList.toggle('ring-[#d8be9b]/50', state.editingText);
+        if (state.editingText) headerEl.focus();
       });
 
       btnDownload.addEventListener('click', () => {
         try {
           const link = document.createElement('a');
-          link.download = 'until-it-became-you.png';
-          link.href = state.mosaicCanvas.toDataURL('image/png');
+          link.download = 'until-it-became-you-wavy-text.png';
+          link.href = canvas.toDataURL('image/png');
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast('Saved 1400×1600 PNG portrait');
+          showToast('Exported wavy pure-text PNG portrait');
         } catch (err) {
           showToast('Unable to export PNG in this browser.');
         }
       });
 
       let rebuildTimer = null;
-      function scheduleRebuild() {
+      sliderContrast.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.contrast = val;
+        valContrast.textContent = val.toFixed(2);
         clearTimeout(rebuildTimer);
-        rebuildTimer = setTimeout(rebuildMosaic, 90);
-      }
+        rebuildTimer = setTimeout(buildPureTextPortrait, 90);
+      });
 
       sliderDensity.addEventListener('input', (e) => {
-        state.fontSize = parseFloat(e.target.value);
-        valDensity.textContent = state.fontSize.toFixed(1);
-        scheduleRebuild();
+        const val = parseFloat(e.target.value);
+        state.fontSize = val;
+        valDensity.textContent = `${val.toFixed(1)}px`;
+        clearTimeout(rebuildTimer);
+        rebuildTimer = setTimeout(buildPureTextPortrait, 90);
       });
-      sliderClarity.addEventListener('input', (e) => {
-        const pct = parseInt(e.target.value, 10);
-        state.clarity = pct / 100;
-        valClarity.textContent = `${pct}%`;
-        scheduleRebuild();
-      });
-      sliderContrast.addEventListener('input', (e) => {
-        state.contrast = parseFloat(e.target.value);
-        valContrast.textContent = state.contrast.toFixed(2);
-        scheduleRebuild();
-      });
-      sliderGlow.addEventListener('input', (e) => {
-        const pct = parseInt(e.target.value, 10);
-        state.glow = pct / 100;
-        valGlow.textContent = `${pct}%`;
-        scheduleRebuild();
+
+      sliderWave.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.waveIntensity = val / 100;
+        valWave.textContent = `${val}%`;
       });
 
       window.addEventListener('resize', handleResize);
 
-      // --- 14. Startup ---
+      // --- 15. Initialize ---
       window.addEventListener('load', () => {
         handleResize();
-        generateDemoPortrait();
-        rebuildMosaic();
-        startIntro();
+        generateFallbackPortrait();
+        buildPureTextPortrait();
         requestAnimationFrame(render);
       });
     })();
