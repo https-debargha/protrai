@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>until it became you</title>
-  <!-- Tailwind CSS -->
+  <title>until it became you — Custom 45s Word-Portrait Video (₹20)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond (italic serif header & pill), Inter (micro-typography & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #0b0705;
@@ -17,7 +15,6 @@
       --champagne: #fff9ed;
       --sepia-light: #efe0c8;
       --sepia-mid: #8f6745;
-      --sepia-dark: #1a110a;
     }
 
     * {
@@ -29,7 +26,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 50% 22%, #1d140d 0%, #110b07 48%, #0b0705 100%);
+      background: radial-gradient(circle at 50% 18%, #1d140d 0%, #110b07 48%, #0b0705 100%);
       color: var(--champagne);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -42,1262 +39,391 @@
         0 0 42px rgba(201, 162, 123, 0.28);
     }
 
+    .font-preview-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-preview-sans { font-family: 'Inter', sans-serif; }
+    .font-preview-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-preview-script { font-family: 'Caveat', cursive; }
+
     .portrait-frame-shadow {
       box-shadow:
         inset 0 0 54px 12px #0b0705,
-        0 26px 76px rgba(0, 0, 0, 0.88);
+        0 24px 70px rgba(0, 0, 0, 0.85);
     }
 
-    .drop-highlight {
-      outline: 2px dashed rgba(255, 249, 237, 0.8);
-      outline-offset: -8px;
+    .option-card {
+      transition: all 0.18s ease;
+      border: 1px solid rgba(143, 103, 69, 0.28);
+      background: rgba(23, 16, 11, 0.65);
+    }
+    .option-card:hover {
+      border-color: rgba(201, 162, 123, 0.55);
+      background: rgba(34, 23, 15, 0.8);
+    }
+    .option-card.selected {
+      border-color: #fff9ed;
+      background: rgba(143, 103, 69, 0.28);
+      box-shadow: 0 0 16px rgba(201, 162, 123, 0.22);
     }
 
-    /* Minimalist sepia/champagne sliders */
-    input[type="range"].sepia-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 2px;
-      border-radius: 999px;
-      background: rgba(143, 103, 69, 0.4);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"].sepia-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #fff9ed;
-      box-shadow: 0 0 8px rgba(255, 249, 237, 0.8);
-      cursor: pointer;
-    }
-    input[type="range"].sepia-slider::-moz-range-thumb {
-      width: 12px;
-      height: 12px;
-      border: none;
-      border-radius: 50%;
-      background: #fff9ed;
-      box-shadow: 0 0 8px rgba(255, 249, 237, 0.8);
-      cursor: pointer;
+    .micro-bg {
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(239, 224, 200, 0.04) 0px,
+          rgba(239, 224, 200, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        );
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-start px-3 sm:px-4 py-5 sm:py-7">
+<body class="flex flex-col items-center px-3 sm:px-4 py-6 sm:py-8">
 
-  <!-- Main Centered Vertical Layout -->
   <main class="w-full max-w-[500px] flex flex-col items-center">
 
-    <!-- 1. Centered Italic Serif Glowing Header -->
-    <header class="mb-3.5 text-center w-full">
-      <h1
-        id="header-text"
-        contenteditable="false"
-        spellcheck="false"
-        class="font-serif-glow italic font-normal text-[32px] sm:text-[40px] leading-[1.12] tracking-wide text-[#fff9ed] outline-none rounded-lg px-2 py-0.5 transition"
-      >until it became you</h1>
+    <!-- Header -->
+    <header class="text-center mb-4">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-[#c9a27b] mb-1">Custom 45-Second Word-Portrait Video</p>
+      <h1 class="font-serif-glow italic font-normal text-[36px] sm:text-[42px] leading-[1.1] text-[#fff9ed]">
+        until it became you
+      </h1>
+      <p class="text-[12px] text-[#efe0c8]/80 mt-2">
+        Your photo woven from &ldquo;I love you&rdquo; in 60 languages &bull; Sent to your WhatsApp
+      </p>
     </header>
 
-    <!-- 2. Pure Micro-Typography Portrait Canvas Container (Dynamic Aspect Ratio, Zero Underlay) -->
-    <section
-      id="portrait-frame"
-      class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/25 portrait-frame-shadow cursor-none select-none touch-none transition-[aspect-ratio] duration-300"
-      title="Hover or touch to zoom &amp; tint letters in original RGB • Scroll to adjust zoom (2.0x–6.5x) • Drag &amp; drop any photo"
-    >
-      <canvas id="portrait-canvas" class="block w-full h-full"></canvas>
-
-      <!-- Subtle top/bottom vignette melting into espresso -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0705]/80 to-transparent"></div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0705]/80 to-transparent"></div>
-
-      <!-- Zoom Level Badge -->
-      <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase bg-[#0b0705]/75 border border-[#8f6745]/40 text-[#fff9ed]/90 backdrop-blur-sm opacity-0 transition-opacity duration-200">
-        1.0x
-      </div>
-
-      <!-- Intro Skip Hint -->
-      <div id="intro-hint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase bg-[#0b0705]/65 border border-[#fff9ed]/25 text-[#fff9ed]/80 backdrop-blur-sm opacity-0 transition-opacity duration-500">
-        Tap or move to explore
-      </div>
-
-      <!-- Drag & Drop Overlay -->
-      <div id="drop-overlay" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/85 backdrop-blur-sm z-30">
-        <div class="text-center px-6">
-          <p class="font-serif-glow italic text-2xl text-[#fff9ed]">Drop photo to engrave in text</p>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-[#c9a27b] mt-1">100% pure micro-typography &bull; Zero underlay</p>
+    <!-- Fixed Showcase Preview (Replace src with your real sample image or 10s looping MP4) -->
+    <section class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/30 portrait-frame-shadow mb-4 flex items-center justify-center micro-bg">
+      <!-- TIP: Replace the div below with <img src="sample.jpg" class="w-full h-full object-cover" alt="Sample Word Portrait" /> -->
+      <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#17100b]/60 via-[#0b0705]/40 to-[#0b0705]/90">
+        <div class="w-14 h-14 rounded-full border border-[#c9a27b]/45 flex items-center justify-center mb-3 bg-[#17100b]/80">
+          <svg class="w-6 h-6 text-[#fff9ed]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </div>
+        <p class="font-serif-glow italic text-2xl text-[#fff9ed]">Sample Preview</p>
+        <p class="text-[11px] text-[#c9a27b] mt-1 max-w-[260px]">
+          Drop your <code class="text-[#fff9ed]">sample.jpg</code> or looping <code class="text-[#fff9ed]">sample.mp4</code> here in <code class="text-[#fff9ed]">index.html</code>
+        </p>
       </div>
 
-      <!-- Rendering Indicator -->
-      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/72 backdrop-blur-[2px] z-20">
-        <div class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/40 text-[11px] text-[#fff9ed] shadow-xl">
-          Weaving 60 languages in pure micro-text&hellip;
-        </div>
+      <!-- Price Badge -->
+      <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0b0705]/80 border border-[#c9a27b]/50 backdrop-blur-md text-[12px] font-semibold text-[#fff9ed]">
+        ₹20 <span class="text-[10px] font-normal text-[#c9a27b]">/ 45s video</span>
+      </div>
+
+      <!-- Bottom Caption Preview -->
+      <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0b0705] via-[#0b0705]/70 to-transparent text-center">
+        <p id="preview-lyric" class="font-preview-serif italic text-[17px] text-[#fff9ed]">
+          &ldquo;he wrote I love you in 60 languages&rdquo;
+        </p>
       </div>
     </section>
 
-    <!-- 3. Editable Bold White Caption (No for-her.ts card!) -->
-    <p
-      id="caption-text"
-      contenteditable="false"
-      spellcheck="false"
-      class="mt-4 px-2 text-center text-[17px] sm:text-[19px] font-semibold leading-snug tracking-tight text-white max-w-[420px] outline-none rounded-md py-0.5 transition"
-    >he wrote &ldquo;I love you&rdquo; in 60 languages and it turned into me</p>
+    <!-- Order Form -->
+    <form id="order-form" class="w-full rounded-2xl border border-[#8f6745]/30 bg-[#120c08]/92 backdrop-blur-md p-4 sm:p-5 flex flex-col gap-5 shadow-2xl">
 
-    <!-- 4. Minimalist Control Dock -->
-    <section class="w-full mt-4 rounded-xl border border-[#8f6745]/25 bg-[#120c08]/92 backdrop-blur-md p-3 flex flex-col gap-3">
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button
-            id="btn-upload"
-            type="button"
-            class="px-3 py-1.5 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition active:scale-95"
-          >
-            Upload Photo
+      <!-- Step 1: Upload Photo -->
+      <div class="flex flex-col gap-2">
+        <label class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
+          <span>1. Upload Photo</span>
+          <span id="photo-status" class="text-[10px] normal-case tracking-normal text-[#8f6745]">Required</span>
+        </label>
+
+        <label id="upload-box" class="relative flex items-center gap-3 p-3 rounded-xl border border-dashed border-[#8f6745]/50 bg-[#17100b]/60 hover:border-[#fff9ed]/70 cursor-pointer transition">
+          <img id="photo-thumb" src="" alt="Preview" class="hidden w-14 h-14 rounded-lg object-cover border border-[#c9a27b]/40 shrink-0" />
+          <div id="upload-placeholder" class="w-12 h-12 rounded-lg bg-[#241810] border border-[#8f6745]/30 flex items-center justify-center shrink-0 text-[#c9a27b]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p id="upload-title" class="text-[13px] font-medium text-[#fff9ed] truncate">Tap to choose a portrait photo</p>
+            <p class="text-[10px] text-[#8f6745]">JPG, PNG or WebP &bull; Clear face works best</p>
+          </div>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" required />
+        </label>
+      </div>
+
+      <!-- Step 2: Music Selection -->
+      <div class="flex flex-col gap-2">
+        <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
+          2. Choose Background Music
+        </label>
+        <div class="grid grid-cols-1 gap-2" id="music-options">
+          <button type="button" data-value="Romantic Lo-fi" class="option-card selected rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
+            <div>
+              <p class="text-[13px] font-medium text-[#fff9ed]">Romantic Lo-fi</p>
+              <p class="text-[10px] text-[#8f6745]">Soft ambient beat with synced subtitles</p>
+            </div>
+            <span class="text-[10px] text-[#c9a27b]">♪</span>
           </button>
-          <button
-            id="btn-replay"
-            type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
-          >
-            Replay Intro
+          <button type="button" data-value="Acoustic Piano" class="option-card rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
+            <div>
+              <p class="text-[13px] font-medium text-[#fff9ed]">Acoustic Piano</p>
+              <p class="text-[10px] text-[#8f6745]">Warm emotional piano melody</p>
+            </div>
+            <span class="text-[10px] text-[#c9a27b]">♪</span>
           </button>
-          <button
-            id="btn-zoom-toggle"
-            type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#c9a27b]/45 bg-[#8f6745]/20 text-[#fff9ed] text-[11px] font-medium hover:bg-[#8f6745]/35 transition active:scale-95"
-          >
-            Zoom: On
-          </button>
-          <button
-            id="btn-edit-text"
-            type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#efe0c8] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
-          >
-            Edit Text
+          <button type="button" data-value="Custom Song" class="option-card rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between">
+            <div>
+              <p class="text-[13px] font-medium text-[#fff9ed]">Custom Song (I&rsquo;ll type it below)</p>
+              <p class="text-[10px] text-[#8f6745]">Send us your favourite track name</p>
+            </div>
+            <span class="text-[10px] text-[#c9a27b]">✎</span>
           </button>
         </div>
-
-        <button
-          id="btn-download"
-          type="button"
-          class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px] font-medium hover:bg-white/10 transition active:scale-95"
-        >
-          Export PNG
-        </button>
+        <input id="custom-song-input" type="text" placeholder="Enter song name &amp; timestamp (e.g. Tum Hi Ho 0:45–1:30)"
+          class="hidden mt-1 w-full rounded-xl bg-[#0b0705] border border-[#8f6745]/40 px-3.5 py-2.5 text-[12px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
       </div>
 
-      <!-- Contrast, Density & Wave Sliders -->
-      <div class="grid grid-cols-3 gap-3 px-0.5">
-        <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
-            <span>Contrast</span>
-            <span id="val-contrast" class="text-[#fff9ed] tabular-nums">1.15</span>
-          </div>
-          <input id="slider-contrast" type="range" min="0.6" max="2.2" step="0.05" value="1.15" class="sepia-slider" />
+      <!-- Step 3: Subtitle Font Style -->
+      <div class="flex flex-col gap-2">
+        <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
+          3. Subtitle Font Style
         </label>
-
-        <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
-            <span>Density</span>
-            <span id="val-density" class="text-[#fff9ed] tabular-nums">4.2px</span>
-          </div>
-          <input id="slider-density" type="range" min="2.8" max="8.0" step="0.2" value="4.2" class="sepia-slider" />
-        </label>
-
-        <label class="flex flex-col gap-1">
-          <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
-            <span>Wave / Float</span>
-            <span id="val-wave" class="text-[#fff9ed] tabular-nums">55%</span>
-          </div>
-          <input id="slider-wave" type="range" min="0" max="100" step="1" value="55" class="sepia-slider" />
-        </label>
+        <div class="grid grid-cols-2 gap-2" id="font-options">
+          <button type="button" data-value="Italic Serif" data-class="font-preview-serif italic" class="option-card selected rounded-xl p-3 text-center">
+            <p class="font-preview-serif italic text-[17px] text-[#fff9ed]">I love you</p>
+            <p class="text-[10px] text-[#8f6745] mt-0.5">Italic Serif</p>
+          </button>
+          <button type="button" data-value="Clean Bold Sans" data-class="font-preview-sans font-semibold" class="option-card rounded-xl p-3 text-center">
+            <p class="font-preview-sans font-semibold text-[13px] text-[#fff9ed]">I love you</p>
+            <p class="text-[10px] text-[#8f6745] mt-1">Clean Bold Sans</p>
+          </button>
+          <button type="button" data-value="Minimal Typewriter" data-class="font-preview-mono text-[13px]" class="option-card rounded-xl p-3 text-center">
+            <p class="font-preview-mono text-[12px] text-[#fff9ed]">I love you</p>
+            <p class="text-[10px] text-[#8f6745] mt-1">Typewriter</p>
+          </button>
+          <button type="button" data-value="Handwritten Script" data-class="font-preview-script text-[20px]" class="option-card rounded-xl p-3 text-center">
+            <p class="font-preview-script text-[19px] text-[#fff9ed] leading-none">I love you</p>
+            <p class="text-[10px] text-[#8f6745] mt-0.5">Handwritten</p>
+          </button>
+        </div>
       </div>
 
-      <p class="text-[10px] text-center text-[#8f6745]">
-        100% pure wavy micro-text portrait &bull; Hover or touch to zoom &amp; tint letters in original RGB &bull; Scroll to zoom (2.0x&ndash;6.5x)
-      </p>
+      <!-- Step 4: Ratio & Resolution -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-2">
+          <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">4. Ratio</label>
+          <div class="flex flex-col gap-1.5" id="ratio-options">
+            <button type="button" data-value="9:16" class="option-card selected rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">9:16 <span class="text-[#8f6745]">Reel / Status</span></button>
+            <button type="button" data-value="16:9" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">16:9 <span class="text-[#8f6745]">Landscape</span></button>
+            <button type="button" data-value="1:1" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">1:1 <span class="text-[#8f6745]">Square</span></button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">5. Quality</label>
+          <div class="flex flex-col gap-1.5" id="quality-options">
+            <button type="button" data-value="1080p HD" class="option-card selected rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">1080p HD <span class="text-[#c9a27b]">₹20</span></button>
+            <button type="button" data-value="4K 60fps" class="option-card rounded-lg px-2.5 py-2 text-[11px] text-[#fff9ed] text-left">4K 60fps <span class="text-[#8f6745]">HD+</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: Optional Custom Caption + WhatsApp Number -->
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label for="caption-input" class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
+            6. Header / Caption <span class="normal-case tracking-normal text-[#8f6745]">(optional)</span>
+          </label>
+          <input id="caption-input" type="text" maxlength="70" value="until it became you"
+            class="w-full rounded-xl bg-[#0b0705] border border-[#8f6745]/40 px-3.5 py-2.5 text-[12px] text-[#fff9ed] focus:outline-none focus:border-[#fff9ed]" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="whatsapp-input" class="text-[11px] uppercase tracking-[0.18em] text-[#c9a27b] font-medium">
+            7. Your WhatsApp Number
+          </label>
+          <div class="flex items-center rounded-xl bg-[#0b0705] border border-[#8f6745]/40 overflow-hidden focus-within:border-[#fff9ed]">
+            <span class="px-3 py-2.5 text-[12px] text-[#c9a27b] border-r border-[#8f6745]/25">+91</span>
+            <input id="whatsapp-input" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp number" required
+              class="w-full bg-transparent px-3 py-2.5 text-[13px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none" />
+          </div>
+          <p class="text-[10px] text-[#8f6745]">We&rsquo;ll send your finished 45-second MP4 video here.</p>
+        </div>
+      </div>
+
+      <!-- Step 8: UPI Payment Reference -->
+      <div class="rounded-xl border border-[#c9a27b]/30 bg-[#17100b]/80 p-3.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <p class="text-[12px] font-semibold text-[#fff9ed]">Total Amount</p>
+          <p class="text-[16px] font-bold text-[#fff9ed]">₹20</p>
+        </div>
+        <p class="text-[11px] text-[#efe0c8]/80 leading-relaxed">
+          Pay <strong class="text-[#fff9ed]">₹20</strong> via UPI (<span id="upi-id-display" class="text-[#c9a27b]">yourupi@okaxis</span>), then enter the last 4 digits of your UTR / Transaction ID below.
+        </p>
+        <input id="utr-input" type="text" maxlength="12" placeholder="Last 4 digits of UPI Ref / UTR (optional)"
+          class="w-full rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-3 py-2 text-[12px] text-[#fff9ed] placeholder-[#8f6745] focus:outline-none focus:border-[#fff9ed]" />
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submit-btn"
+        class="w-full py-3.5 rounded-xl bg-[#fff9ed] text-[#120c08] font-semibold text-[14px] hover:bg-[#efe0c8] active:scale-[0.99] transition shadow-lg">
+        Place Order &mdash; ₹20
+      </button>
+
+    </form>
+
+    <!-- Order Confirmation Card (Hidden until submit) -->
+    <section id="confirmation-card" class="hidden w-full mt-4 rounded-2xl border border-[#c9a27b]/45 bg-[#17100b]/95 p-5 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-[#8f6745]/25 border border-[#fff9ed]/60 flex items-center justify-center text-[#fff9ed] text-xl">
+        ✓
+      </div>
+      <h2 class="font-serif-glow italic text-2xl text-[#fff9ed]">Order Received!</h2>
+      <p class="text-[12px] text-[#c9a27b] mt-1">Order ID: <strong id="confirm-order-id" class="text-[#fff9ed]">#WP-001</strong></p>
+      <p id="confirm-summary" class="text-[11px] text-[#efe0c8]/85 mt-3 leading-relaxed"></p>
+
+      <a id="wa-confirm-link" href="#" target="_blank" rel="noopener"
+        class="mt-4 inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#25D366] text-[#072110] font-semibold text-[13px] hover:brightness-105 transition">
+        Confirm Order on WhatsApp
+      </a>
+
+      <button type="button" id="new-order-btn" class="mt-3 text-[11px] text-[#c9a27b] underline underline-offset-4 hover:text-[#fff9ed]">
+        Place another order
+      </button>
     </section>
 
-    <!-- Hidden File Input -->
-    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
-
-    <!-- Subtle Toast Notification -->
-    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1f150e] border border-[#c9a27b]/40 text-[11px] text-[#fff9ed] shadow-xl"></div>
+    <footer class="mt-6 text-center text-[10px] text-[#8f6745]">
+      45-second custom MP4 delivered manually on WhatsApp &bull; Powered by <span class="text-[#c9a27b]">until it became you</span>
+    </footer>
   </main>
 
   <script>
-    /**
-     * "until it became you" — Fine-Art Pure Micro-Typography Portrait Engine
-     *
-     * Renders ANY photo into an 1800px-class 100% pure typographic portrait
-     * made exclusively from tightly packed rows of "I love you" in 60 languages.
-     * ZERO base photo underlay is ever drawn—every visible highlight, shadow,
-     * glow, and RGB color reveal comes strictly from the rendered text itself.
-     */
     (function () {
       'use strict';
 
-      // --- 1. Exact 60 Languages for "I love you" ---
-      const LOVE_LANGUAGES = [
-        { lang: 'English', phrase: 'I love you' },
-        { lang: 'Spanish', phrase: 'Te amo' },
-        { lang: 'French', phrase: "Je t'aime" },
-        { lang: 'Italian', phrase: 'Ti amo' },
-        { lang: 'Portuguese', phrase: 'Eu te amo' },
-        { lang: 'German', phrase: 'Ich liebe dich' },
-        { lang: 'Dutch', phrase: 'Ik hou van jou' },
-        { lang: 'Swedish', phrase: 'Jag älskar dig' },
-        { lang: 'Norwegian', phrase: 'Jeg elsker deg' },
-        { lang: 'Danish', phrase: 'Jeg elsker dig' },
-        { lang: 'Finnish', phrase: 'Rakastan sinua' },
-        { lang: 'Polish', phrase: 'Kocham cię' },
-        { lang: 'Czech', phrase: 'Miluji tě' },
-        { lang: 'Slovak', phrase: 'Ľúbim ťa' },
-        { lang: 'Hungarian', phrase: 'Szeretlek' },
-        { lang: 'Romanian', phrase: 'Te iubesc' },
-        { lang: 'Greek', phrase: 'Σ’ αγαπώ' },
-        { lang: 'Turkish', phrase: 'Seni seviyorum' },
-        { lang: 'Russian', phrase: 'Я тебя люблю' },
-        { lang: 'Ukrainian', phrase: 'Я тебе кохаю' },
-        { lang: 'Bulgarian', phrase: 'Обичам те' },
-        { lang: 'Serbian', phrase: 'Волим те' },
-        { lang: 'Croatian', phrase: 'Volim te' },
-        { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
-        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' },
-        { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
-        { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' },
-        { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
-        { lang: 'Arabic', phrase: 'أحبك' },
-        { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
-        { lang: 'Persian', phrase: 'دوستت دارم' },
-        { lang: 'Japanese', phrase: '愛してる' },
-        { lang: 'Korean', phrase: '사랑해' },
-        { lang: 'Mandarin', phrase: '我爱你' },
-        { lang: 'Cantonese', phrase: '我愛你' },
-        { lang: 'Vietnamese', phrase: 'Anh yêu em' },
-        { lang: 'Thai', phrase: 'ฉันรักคุณ' },
-        { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
-        { lang: 'Malay', phrase: 'Saya cinta padamu' },
-        { lang: 'Filipino', phrase: 'Mahal kita' },
-        { lang: 'Swahili', phrase: 'Nakupenda' },
-        { lang: 'Zulu', phrase: 'Ngiyakuthanda' },
-        { lang: 'Yoruba', phrase: 'Mo nifẹ rẹ' },
-        { lang: 'Hawaiian', phrase: 'Aloha au iā ʻoe' },
-        { lang: 'Maori', phrase: 'Aroha ahau ki a koe' },
-        { lang: 'Icelandic', phrase: 'Ég elska þig' },
-        { lang: 'Irish', phrase: 'Is breá liom thú' },
-        { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
-        { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' },
-        { lang: 'Latin', phrase: 'Te amo' },
-        { lang: 'Catalan', phrase: "T'estimo" },
-        { lang: 'Basque', phrase: 'Maite zaitut' },
-        { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' },
-        { lang: 'Georgian', phrase: 'მიყვარხარ' },
-        { lang: 'Latvian', phrase: 'Es tevi mīlu' },
-        { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
-        { lang: 'Estonian', phrase: 'Ma armastan sind' },
-        { lang: 'Slovenian', phrase: 'Ljubim te' },
-        { lang: 'Albanian', phrase: 'Të dua' },
-        { lang: 'Maltese', phrase: 'Inħobbok' }
-      ];
+      // --- BUSINESS CONFIG (Update these two values before going live) ---
+      const BUSINESS_WHATSAPP = '919239065501'; // country code + 10-digit number
+      const BUSINESS_UPI_ID = 'yourupi@okaxis';
 
-      // --- 2. DOM References ---
-      const frame = document.getElementById('portrait-frame');
-      const canvas = document.getElementById('portrait-canvas');
-      const ctx = canvas.getContext('2d', { alpha: false });
+      document.getElementById('upi-id-display').textContent = BUSINESS_UPI_ID;
 
-      const headerEl = document.getElementById('header-text');
-      const captionEl = document.getElementById('caption-text');
-      const zoomBadge = document.getElementById('zoom-badge');
-      const introHint = document.getElementById('intro-hint');
-      const dropOverlay = document.getElementById('drop-overlay');
-      const renderSpinner = document.getElementById('render-spinner');
-
-      const btnUpload = document.getElementById('btn-upload');
-      const btnReplay = document.getElementById('btn-replay');
-      const btnZoomToggle = document.getElementById('btn-zoom-toggle');
-      const btnEditText = document.getElementById('btn-edit-text');
-      const btnDownload = document.getElementById('btn-download');
-      const fileInput = document.getElementById('file-input');
-
-      const sliderContrast = document.getElementById('slider-contrast');
-      const sliderDensity = document.getElementById('slider-density');
-      const sliderWave = document.getElementById('slider-wave');
-      const valContrast = document.getElementById('val-contrast');
-      const valDensity = document.getElementById('val-density');
-      const valWave = document.getElementById('val-wave');
-      const toastEl = document.getElementById('toast');
-
-      // --- 3. Application State ---
-      const state = {
-        viewW: 480,
-        viewH: 600,
-        dpr: Math.min(window.devicePixelRatio || 1, 2),
-
-        // Internal offscreen source canvas (STRICTLY for getImageData sampling)
-        sampleSourceCanvas: document.createElement('canvas'),
-
-        // Pre-rendered 100% pure-text high-res layers (ZERO photo underlay!)
-        sepiaTextCanvas: document.createElement('canvas'),
-        colorTextCanvas: document.createElement('canvas'),
-
-        // Lightweight spatial lookup table mapping (row, col) -> language index
-        gridCols: 90,
-        gridRows: 112,
-        langGrid: new Uint8Array(90 * 112),
-
-        // Micro-typography & animation tuning
-        contrast: 1.15,
-        fontSize: 4.2,
-        lineHeightFactor: 0.96,
-        waveIntensity: 0.55,
-        colorSpotlightRadius: 155,
-
-        // Camera & cursor interaction (starts calmly at 1.0x)
-        zoomEnabled: true,
-        hoverZoom: 3.6,
-        pointerActive: false,
-        normX: 0.5,
-        normY: 0.42,
-        reticleX: 240,
-        reticleY: 250,
-        camX: 0.5,
-        camY: 0.5,
-        camZoom: 1.0,
-        editingText: false,
-
-        // Optional single-pass intro pull-out (only runs on Replay Intro)
-        introPlaying: false,
-        introStart: 0
+      const orderState = {
+        photoName: '',
+        music: 'Romantic Lo-fi',
+        customSong: '',
+        subtitleFont: 'Italic Serif',
+        aspectRatio: '9:16',
+        resolution: '1080p HD',
+        caption: 'until it became you',
+        whatsapp: '',
+        utr: '',
+        price: 20
       };
 
-      // --- 4. Toast Notification Helper ---
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
-      }
+      // Photo thumbnail preview
+      const photoInput = document.getElementById('photo-input');
+      const photoThumb = document.getElementById('photo-thumb');
+      const uploadPlaceholder = document.getElementById('upload-placeholder');
+      const uploadTitle = document.getElementById('upload-title');
+      const photoStatus = document.getElementById('photo-status');
 
-      // --- 5. Graceful Procedural Default Portrait (data source only, never drawn directly) ---
-      function generateFallbackPortrait() {
-        const w = 640;
-        const h = 800;
-        const c = state.sampleSourceCanvas;
-        c.width = w;
-        c.height = h;
-        const g = c.getContext('2d');
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        orderState.photoName = file.name;
+        uploadTitle.textContent = file.name;
+        photoStatus.textContent = 'Ready ✓';
+        photoStatus.classList.remove('text-[#8f6745]');
+        photoStatus.classList.add('text-[#c9a27b]');
 
-        // Soft studio espresso backdrop with gentle rim glow
-        const bg = g.createRadialGradient(w * 0.48, h * 0.38, 40, w * 0.5, h * 0.46, 520);
-        bg.addColorStop(0, '#3e2b1e');
-        bg.addColorStop(0.52, '#21160f');
-        bg.addColorStop(1, '#100a06');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, w, h);
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoThumb.src = ev.target.result;
+          photoThumb.classList.remove('hidden');
+          uploadPlaceholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
 
-        function softGlow(x, y, rx, ry, color) {
-          g.save();
-          g.translate(x, y);
-          g.scale(rx, ry);
-          const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-          rg.addColorStop(0, color);
-          rg.addColorStop(1, 'rgba(0,0,0,0)');
-          g.fillStyle = rg;
-          g.beginPath();
-          g.arc(0, 0, 1, 0, Math.PI * 2);
-          g.fill();
-          g.restore();
-        }
-
-        // Shoulders & soft collar shadow
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.01, h);
-        g.quadraticCurveTo(w * 0.16, h * 0.72, w * 0.36, h * 0.67);
-        g.lineTo(w * 0.64, h * 0.67);
-        g.quadraticCurveTo(w * 0.84, h * 0.72, w * 0.99, h);
-        g.closePath();
-        const shGrad = g.createLinearGradient(0, h * 0.65, 0, h);
-        shGrad.addColorStop(0, '#5a3f2d');
-        shGrad.addColorStop(0.5, '#2b1d14');
-        shGrad.addColorStop(1, '#120b07');
-        g.fillStyle = shGrad;
-        g.fill();
-        g.restore();
-
-        // Flowing hair with warm sheen strands
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.08, h * 0.94);
-        g.bezierCurveTo(w * 0.02, h * 0.56, w * 0.10, h * 0.18, w * 0.33, h * 0.09);
-        g.bezierCurveTo(w * 0.46, h * 0.04, w * 0.62, h * 0.05, w * 0.74, h * 0.12);
-        g.bezierCurveTo(w * 0.92, h * 0.24, w * 0.98, h * 0.58, w * 0.88, h * 0.94);
-        g.closePath();
-        const hairGrad = g.createRadialGradient(w * 0.40, h * 0.21, 24, w * 0.50, h * 0.44, 380);
-        hairGrad.addColorStop(0, '#8f694e');
-        hairGrad.addColorStop(0.4, '#452f20');
-        hairGrad.addColorStop(1, '#170f0a');
-        g.fillStyle = hairGrad;
-        g.fill();
-
-        // Subtle curved hair strands
-        g.strokeStyle = 'rgba(218, 178, 140, 0.24)';
-        g.lineWidth = 3.5;
-        for (let i = 0; i < 14; i++) {
-          const offset = i * 11;
-          g.beginPath();
-          g.moveTo(w * 0.32 - offset * 0.45, h * 0.15 + offset * 0.35);
-          g.quadraticCurveTo(w * 0.16 - offset * 0.22, h * 0.40 + offset * 0.25, w * 0.14 + offset * 0.1, h * 0.76);
-          g.stroke();
-        }
-        g.restore();
-
-        // Neck with smooth chin shadow
-        g.save();
-        const neckGrad = g.createLinearGradient(w * 0.37, h * 0.54, w * 0.63, h * 0.79);
-        neckGrad.addColorStop(0, '#f3cca9');
-        neckGrad.addColorStop(0.48, '#bd8967');
-        neckGrad.addColorStop(1, '#4c3222');
-        g.fillStyle = neckGrad;
-        g.beginPath();
-        g.moveTo(w * 0.40, h * 0.53);
-        g.lineTo(w * 0.60, h * 0.53);
-        g.lineTo(w * 0.64, h * 0.79);
-        g.lineTo(w * 0.36, h * 0.79);
-        g.closePath();
-        g.fill();
-        softGlow(w * 0.50, h * 0.60, 72, 36, 'rgba(30, 17, 10, 0.68)');
-        g.restore();
-
-        // Face oval with soft painterly lighting
-        g.save();
-        g.beginPath();
-        g.moveTo(w * 0.50, h * 0.16);
-        g.bezierCurveTo(w * 0.74, h * 0.16, w * 0.76, h * 0.44, w * 0.62, h * 0.56);
-        g.quadraticCurveTo(w * 0.50, h * 0.65, w * 0.38, h * 0.56);
-        g.bezierCurveTo(w * 0.24, h * 0.44, w * 0.26, h * 0.16, w * 0.50, h * 0.16);
-        g.closePath();
-        const faceGrad = g.createRadialGradient(w * 0.40, h * 0.36, 14, w * 0.50, h * 0.40, 230);
-        faceGrad.addColorStop(0, '#fff4e4');
-        faceGrad.addColorStop(0.35, '#efc19e');
-        faceGrad.addColorStop(0.68, '#b67d5b');
-        faceGrad.addColorStop(1, '#4a2e1f');
-        g.fillStyle = faceGrad;
-        g.fill();
-        g.restore();
-
-        // Cheek blush & luminous key highlights (cheeks, forehead, nose bridge, chin)
-        softGlow(w * 0.35, h * 0.44, 52, 34, 'rgba(228, 112, 96, 0.45)');
-        softGlow(w * 0.65, h * 0.44, 44, 28, 'rgba(218, 102, 86, 0.35)');
-        softGlow(w * 0.42, h * 0.27, 78, 42, 'rgba(255, 248, 236, 0.68)');
-        softGlow(w * 0.39, h * 0.43, 46, 36, 'rgba(255, 244, 226, 0.58)');
-        softGlow(w * 0.50, h * 0.41, 16, 52, 'rgba(255, 250, 240, 0.85)');
-        softGlow(w * 0.50, h * 0.56, 30, 18, 'rgba(255, 244, 228, 0.58)');
-
-        // Soft temple hair framing
-        g.save();
-        g.strokeStyle = 'rgba(34, 21, 13, 0.85)';
-        g.lineWidth = 22;
-        g.lineCap = 'round';
-        g.beginPath();
-        g.moveTo(w * 0.46, h * 0.14);
-        g.quadraticCurveTo(w * 0.28, h * 0.22, w * 0.24, h * 0.46);
-        g.stroke();
-        g.beginPath();
-        g.moveTo(w * 0.54, h * 0.14);
-        g.quadraticCurveTo(w * 0.72, h * 0.23, w * 0.76, h * 0.47);
-        g.stroke();
-        g.restore();
-
-        // Eyebrows
-        g.save();
-        g.strokeStyle = '#24150d';
-        g.lineWidth = 8.5;
-        g.lineCap = 'round';
-        g.beginPath();
-        g.moveTo(w * 0.32, h * 0.338);
-        g.quadraticCurveTo(w * 0.40, h * 0.308, w * 0.46, h * 0.332);
-        g.stroke();
-        g.beginPath();
-        g.moveTo(w * 0.54, h * 0.332);
-        g.quadraticCurveTo(w * 0.60, h * 0.308, w * 0.68, h * 0.338);
-        g.stroke();
-        g.restore();
-
-        // Expressive Eyes with bright catchlights
-        function drawEye(cx, cy) {
-          g.save();
-          softGlow(cx, cy - 2, 46, 34, 'rgba(42, 24, 15, 0.52)');
-          g.beginPath();
-          g.moveTo(cx - 28, cy);
-          g.quadraticCurveTo(cx, cy - 17, cx + 28, cy);
-          g.quadraticCurveTo(cx, cy + 12, cx - 28, cy);
-          g.closePath();
-          g.fillStyle = '#f5ede2';
-          g.fill();
-          g.clip();
-
-          const iris = g.createRadialGradient(cx, cy, 1.5, cx, cy, 14);
-          iris.addColorStop(0, '#0f0905');
-          iris.addColorStop(0.45, '#472b1a');
-          iris.addColorStop(0.88, '#7d5235');
-          iris.addColorStop(1, '#1c110a');
-          g.fillStyle = iris;
-          g.beginPath();
-          g.arc(cx, cy - 0.6, 13.5, 0, Math.PI * 2);
-          g.fill();
-
-          g.fillStyle = '#ffffff';
-          g.beginPath();
-          g.arc(cx - 4.2, cy - 4.2, 4, 0, Math.PI * 2);
-          g.fill();
-          g.beginPath();
-          g.arc(cx + 4.8, cy + 2.6, 1.8, 0, Math.PI * 2);
-          g.fill();
-
-          g.strokeStyle = '#140c07';
-          g.lineWidth = 5.5;
-          g.beginPath();
-          g.moveTo(cx - 30, cy + 2);
-          g.quadraticCurveTo(cx, cy - 20, cx + 30, cy + 2);
-          g.stroke();
-          g.restore();
-        }
-        drawEye(w * 0.402, h * 0.378);
-        drawEye(w * 0.598, h * 0.378);
-
-        // Nose shading & sculpted tip highlight
-        g.save();
-        softGlow(w * 0.50, h * 0.474, 30, 22, 'rgba(46, 28, 18, 0.52)');
-        g.fillStyle = '#24140c';
-        g.beginPath();
-        g.ellipse(w * 0.472, h * 0.470, 6.8, 3.6, -0.22, 0, Math.PI * 2);
-        g.fill();
-        g.beginPath();
-        g.ellipse(w * 0.528, h * 0.470, 6.8, 3.6, 0.22, 0, Math.PI * 2);
-        g.fill();
-        softGlow(w * 0.50, h * 0.450, 14, 11, 'rgba(255, 250, 240, 0.96)');
-        g.restore();
-
-        // Warm rose lips
-        g.save();
-        const upperLip = g.createLinearGradient(0, h * 0.495, 0, h * 0.528);
-        upperLip.addColorStop(0, '#dc5a5e');
-        upperLip.addColorStop(1, '#8c3035');
-        g.fillStyle = upperLip;
-        g.beginPath();
-        g.moveTo(w * 0.418, h * 0.522);
-        g.quadraticCurveTo(w * 0.470, h * 0.494, w * 0.50, h * 0.506);
-        g.quadraticCurveTo(w * 0.530, h * 0.494, w * 0.582, h * 0.522);
-        g.quadraticCurveTo(w * 0.50, h * 0.532, w * 0.418, h * 0.522);
-        g.closePath();
-        g.fill();
-
-        const lowerLip = g.createLinearGradient(0, h * 0.522, 0, h * 0.556);
-        lowerLip.addColorStop(0, '#f07479');
-        lowerLip.addColorStop(0.55, '#bc424a');
-        lowerLip.addColorStop(1, '#581c20');
-        g.fillStyle = lowerLip;
-        g.beginPath();
-        g.moveTo(w * 0.422, h * 0.524);
-        g.quadraticCurveTo(w * 0.50, h * 0.562, w * 0.578, h * 0.524);
-        g.quadraticCurveTo(w * 0.50, h * 0.534, w * 0.422, h * 0.524);
-        g.closePath();
-        g.fill();
-
-        g.strokeStyle = '#361013';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(w * 0.416, h * 0.522);
-        g.quadraticCurveTo(w * 0.50, h * 0.537, w * 0.584, h * 0.522);
-        g.stroke();
-
-        softGlow(w * 0.50, h * 0.538, 20, 7, 'rgba(255, 232, 232, 0.82)');
-        g.restore();
-
-        // Luminous drop earring (fine-art sepia focal detail)
-        softGlow(w * 0.242, h * 0.506, 18, 18, 'rgba(255, 250, 236, 0.96)');
-        g.fillStyle = '#fffcf5';
-        g.beginPath();
-        g.arc(w * 0.242, h * 0.506, 5.5, 0, Math.PI * 2);
-        g.fill();
-        g.beginPath();
-        g.arc(w * 0.242, h * 0.525, 3.8, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      // --- 6. Smooth Photographic Tonal Curve & Rich Warm Sepia Palette ---
-      function smoothToneCurve(x, contrast) {
-        // Gentle gamma lifts shadows so dark hair & neck remain richly textured
-        const lifted = Math.pow(Math.max(0, Math.min(1, x)), 0.88);
-        // Smooth S-curve around mid-gray driven by contrast slider
-        let v = (lifted - 0.5) * contrast + 0.5;
-        v = Math.max(0, Math.min(1, v));
-        // Soft hermite blend keeps photographic midtones (0.12 - 0.85) silky smooth
-        return v * (0.45 + 0.55 * (v * (3 - 2 * v)));
-      }
-
-      // Multi-stop fine-art warm sepia engraving palette
-      // #1a110a -> #4d3321 -> #8f6745 -> #c9a27b -> #efe0c8 -> #fff9ed
-      const SEPIA_STOPS = [
-        { t: 0.00, r: 26,  g: 17,  b: 10  }, // #1a110a
-        { t: 0.26, r: 77,  g: 51,  b: 33  }, // #4d3321
-        { t: 0.52, r: 143, g: 103, b: 69  }, // #8f6745
-        { t: 0.72, r: 201, g: 162, b: 123 }, // #c9a27b
-        { t: 0.88, r: 239, g: 224, b: 200 }, // #efe0c8
-        { t: 1.00, r: 255, g: 249, b: 237 }  // #fff9ed
-      ];
-
-      function mapSepiaColor(lum) {
-        if (lum <= 0) return [26, 17, 10];
-        if (lum >= 1) return [255, 249, 237];
-        for (let i = 0; i < SEPIA_STOPS.length - 1; i++) {
-          const a = SEPIA_STOPS[i];
-          const b = SEPIA_STOPS[i + 1];
-          if (lum >= a.t && lum <= b.t) {
-            const f = (lum - a.t) / (b.t - a.t);
-            return [
-              Math.round(a.r + (b.r - a.r) * f),
-              Math.round(a.g + (b.g - a.g) * f),
-              Math.round(a.b + (b.b - a.b) * f)
-            ];
-          }
-        }
-        return [255, 249, 237];
-      }
-
-      // --- 7. Text-Only Bloom / Glow Pass (STRICTLY from rendered text canvas) ---
-      function applyTextOnlyBloom(targetCanvas, intensity) {
-        const w = targetCanvas.width;
-        const h = targetCanvas.height;
-        const bloom = document.createElement('canvas');
-        bloom.width = Math.round(w * 0.5);
-        bloom.height = Math.round(h * 0.5);
-        const bCtx = bloom.getContext('2d');
-
-        // Copy the pure-text canvas only (zero photo underlay!)
-        bCtx.filter = 'blur(3.2px)';
-        bCtx.drawImage(targetCanvas, 0, 0, bloom.width, bloom.height);
-        bCtx.filter = 'none';
-
-        const tCtx = targetCanvas.getContext('2d');
-        tCtx.save();
-        tCtx.globalCompositeOperation = 'lighter';
-        tCtx.globalAlpha = intensity;
-        tCtx.drawImage(bloom, 0, 0, w, h);
-        tCtx.restore();
-      }
-
-      // --- 8. Ultra-Detailed 1800px Pure Micro-Typography Builder ---
-      function buildPureTextPortrait() {
-        const src = state.sampleSourceCanvas;
-        if (!src.width || !src.height) return;
-
-        renderSpinner.classList.remove('hidden');
-        renderSpinner.classList.add('flex');
-
-        // Yield one frame so the loading pill displays smoothly
-        requestAnimationFrame(() => {
-          const aspect = src.width / src.height;
-
-          // Dynamically match visible container's CSS aspect-ratio with ZERO cropping
-          frame.style.aspectRatio = `${src.width} / ${src.height}`;
-          handleResize();
-
-          // Scale internal offscreen mosaic canvas so longest side is ~1800px
-          const maxSide = 1800;
-          let outW, outH;
-          if (aspect >= 1) {
-            outW = maxSide;
-            outH = Math.max(480, Math.round(maxSide / aspect));
-          } else {
-            outH = maxSide;
-            outW = Math.max(480, Math.round(maxSide * aspect));
-          }
-
-          // Sample pixels at high fidelity on an offscreen data-only canvas
-          const sampleW = 360;
-          const sampleH = Math.max(120, Math.round(sampleW / aspect));
-          const sCanvas = document.createElement('canvas');
-          sCanvas.width = sampleW;
-          sCanvas.height = sampleH;
-          const sCtxSample = sCanvas.getContext('2d');
-          sCtxSample.drawImage(src, 0, 0, src.width, src.height, 0, 0, sampleW, sampleH);
-          const pixels = sCtxSample.getImageData(0, 0, sampleW, sampleH).data;
-
-          // Gentle 2nd–98th percentile auto-leveling + smooth photographic tone curve
-          const totalPx = sampleW * sampleH;
-          const rawLum = new Float32Array(totalPx);
-          const hist = new Uint32Array(256);
-
-          for (let i = 0; i < totalPx; i++) {
-            const p = i * 4;
-            const lum = (0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2]) / 255;
-            rawLum[i] = lum;
-            hist[Math.min(255, Math.max(0, Math.round(lum * 255)))]++;
-          }
-
-          let lowCut = 0, highCut = 255, acc = 0;
-          for (let i = 0; i < 256; i++) {
-            acc += hist[i];
-            if (acc >= totalPx * 0.02) { lowCut = i; break; }
-          }
-          acc = 0;
-          for (let i = 0; i < 256; i++) {
-            acc += hist[i];
-            if (acc >= totalPx * 0.98) { highCut = i; break; }
-          }
-
-          const lowNorm = lowCut / 255;
-          const range = Math.max(0.14, (highCut - lowCut) / 255);
-          const normLum = new Float32Array(totalPx);
-          for (let i = 0; i < totalPx; i++) {
-            const stretched = Math.max(0, Math.min(1, (rawLum[i] - lowNorm) / range));
-            normLum[i] = smoothToneCurve(stretched, state.contrast);
-          }
-
-          // Prepare two 100% pure-text offscreen canvases
-          const sepiaCanvas = state.sepiaTextCanvas;
-          const colorCanvas = state.colorTextCanvas;
-          sepiaCanvas.width = outW;
-          sepiaCanvas.height = outH;
-          colorCanvas.width = outW;
-          colorCanvas.height = outH;
-
-          const sCtx = sepiaCanvas.getContext('2d');
-          const cCtx = colorCanvas.getContext('2d');
-          sCtx.clearRect(0, 0, outW, outH);
-          cCtx.clearRect(0, 0, outW, outH);
-
-          // Ultra-tight micro-typography settings
-          const fontSize = state.fontSize;
-          const lineHeight = fontSize * state.lineHeightFactor;
-          const rows = Math.ceil(outH / lineHeight);
-          const condense = 0.92; // slightly condensed horizontal spacing
-
-          const fontNormal = `400 ${fontSize}px "Inter", sans-serif`;
-          const fontBold = `600 ${fontSize}px "Inter", sans-serif`;
-
-          sCtx.font = fontNormal;
-          cCtx.font = fontNormal;
-          sCtx.textBaseline = 'top';
-          sCtx.textAlign = 'left';
-          cCtx.textBaseline = 'top';
-          cCtx.textAlign = 'left';
-
-          // Pre-measure character widths for ultra-fast rendering at 1800px
-          const widthCache = new Map();
-          function getCharWidth(ch) {
-            let w = widthCache.get(ch);
-            if (w === undefined) {
-              w = Math.max(fontSize * 0.28, sCtx.measureText(ch).width * condense);
-              widthCache.set(ch, w);
-            }
-            return w;
-          }
-
-          // Reset spatial lookup table
-          state.langGrid.fill(0);
-
-          let streamIdx = 0;
-          let currentLangIdx = 0;
-          let currentStream = '';
-          let charCursor = 0;
-          let currentBold = false;
-
-          function nextPhrase() {
-            currentLangIdx = streamIdx % LOVE_LANGUAGES.length;
-            streamIdx++;
-            return LOVE_LANGUAGES[currentLangIdx].phrase + ' ';
-          }
-          currentStream = nextPhrase();
-
-          for (let r = 0; r < rows; r++) {
-            const y = r * lineHeight;
-            const py = Math.min(sampleH - 1, Math.floor(((y + lineHeight * 0.5) / outH) * sampleH));
-            const rowOffset = py * sampleW;
-            const gRow = Math.min(state.gridRows - 1, Math.floor((y / outH) * state.gridRows)) * state.gridCols;
-
-            // Subtle row stagger creates authentic engraved micro-texture
-            let x = (r % 2 === 0) ? 0 : -fontSize * 1.1;
-
-            while (x < outW) {
-              if (charCursor >= currentStream.length) {
-                currentStream = nextPhrase();
-                charCursor = 0;
-              }
-              const ch = currentStream[charCursor++];
-              const cw = getCharWidth(ch);
-
-              if (ch !== ' ') {
-                const px = Math.max(0, Math.min(sampleW - 1, Math.floor(((x + cw * 0.5) / outW) * sampleW)));
-                const lum = normLum[rowOffset + px];
-
-                // Min alpha 0.18 in shadows so micro-text texture fills frame smoothly with zero black holes
-                const alpha = 0.18 + lum * 0.82;
-
-                const isBold = lum > 0.62;
-                if (isBold !== currentBold) {
-                  sCtx.font = isBold ? fontBold : fontNormal;
-                  cCtx.font = isBold ? fontBold : fontNormal;
-                  currentBold = isBold;
-                }
-
-                // 1) Sepia / champagne engraving layer
-                const [sr, sg, sb] = mapSepiaColor(lum);
-                sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
-                sCtx.fillText(ch, x, y);
-
-                // 2) Original RGB color layer (strictly on the letters themselves)
-                const p4 = (rowOffset + px) * 4;
-                const boost = 1.18 + lum * 0.52;
-                const rr = Math.min(255, Math.round(pixels[p4] * boost));
-                const gg = Math.min(255, Math.round(pixels[p4 + 1] * boost));
-                const bb = Math.min(255, Math.round(pixels[p4 + 2] * boost));
-                cCtx.fillStyle = `rgba(${rr},${gg},${bb},${alpha.toFixed(2)})`;
-                cCtx.fillText(ch, x, y);
-
-                // Store language index for live cursor hover pill
-                const gCol = Math.max(0, Math.min(state.gridCols - 1, Math.floor((x / outW) * state.gridCols)));
-                state.langGrid[gRow + gCol] = currentLangIdx;
-              }
-
-              x += cw;
-            }
-          }
-
-          // Text-only organic bloom/glow pass (ZERO underlying photo ever drawn)
-          applyTextOnlyBloom(sepiaCanvas, 0.34);
-          applyTextOnlyBloom(colorCanvas, 0.24);
-
-          renderSpinner.classList.add('hidden');
-          renderSpinner.classList.remove('flex');
+      // Helper for selectable option groups
+      function setupGroup(containerId, stateKey, onSelect) {
+        const container = document.getElementById(containerId);
+        const buttons = container.querySelectorAll('button');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            orderState[stateKey] = btn.dataset.value;
+            if (onSelect) onSelect(btn);
+          });
         });
       }
 
-      // --- 9. Cohesive Silk-Wave, Floating Levitation & Shimmer Renderer ---
-      const spotMaskCanvas = document.createElement('canvas');
-
-      function drawWavyTextFrame(targetCtx, timeSec, camX, camY, camZoom, showColorSpot) {
-        const sepia = state.sepiaTextCanvas;
-        const color = state.colorTextCanvas;
-        if (!sepia.width || !sepia.height) return;
-
-        const w = state.viewW;
-        const h = state.viewH;
-        const intensity = state.waveIntensity;
-
-        // Dreamy floating levitation (vertical drift, gentle tilt, breathing scale)
-        const floatY = Math.sin(timeSec * 0.85) * (6.0 * intensity);
-        const floatRot = Math.sin(timeSec * 0.58) * (0.011 * intensity);
-        const floatScale = 1 + Math.sin(timeSec * 0.72) * (0.014 * intensity);
-
-        // Cohesive horizontal silk-wave slice renderer (whole portrait flows together)
-        function drawSlicedLayer(ctx2d, sourceCanvas) {
-          if (intensity <= 0.01) {
-            ctx2d.drawImage(sourceCanvas, 0, 0, w, h);
-            return;
-          }
-          const slices = 46;
-          const sliceSrcH = sourceCanvas.height / slices;
-          const sliceDstH = h / slices;
-          const waveAmp = intensity * 5.8;
-
-          for (let i = 0; i < slices; i++) {
-            const sy = i * sliceSrcH;
-            const dy = i * sliceDstH;
-            const phase = (i / slices) * Math.PI * 2.2 + timeSec * 1.4;
-            const offsetX = Math.sin(phase) * waveAmp;
-            ctx2d.drawImage(
-              sourceCanvas,
-              0, sy, sourceCanvas.width, sliceSrcH + 1,
-              offsetX, dy, w, sliceDstH + 1
-            );
-          }
-        }
-
-        targetCtx.save();
-        targetCtx.translate(w / 2, h / 2 + floatY);
-        targetCtx.rotate(floatRot);
-        targetCtx.scale(camZoom * floatScale, camZoom * floatScale);
-        targetCtx.translate(-camX * w, -camY * h);
-
-        // Pure-text warm sepia portrait
-        drawSlicedLayer(targetCtx, sepia);
-
-        // Soft diagonal shimmer wave gliding over highlights
-        const shimmerPos = ((timeSec * 0.21) % 1.6) - 0.3;
-        const grad = targetCtx.createLinearGradient(
-          (shimmerPos - 0.24) * w, (shimmerPos - 0.24) * h,
-          (shimmerPos + 0.24) * w, (shimmerPos + 0.24) * h
-        );
-        grad.addColorStop(0, 'rgba(255, 249, 237, 0)');
-        grad.addColorStop(0.5, `rgba(255, 249, 237, ${(0.08 * intensity + 0.025).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(255, 249, 237, 0)');
-        targetCtx.globalCompositeOperation = 'lighter';
-        targetCtx.fillStyle = grad;
-        targetCtx.fillRect(0, 0, w, h);
-        targetCtx.globalCompositeOperation = 'source-over';
-
-        // Localized Original RGB Color Reveal strictly on the pure-text letters
-        if (showColorSpot) {
-          const mw = Math.round(w);
-          const mh = Math.round(h);
-          if (spotMaskCanvas.width !== mw || spotMaskCanvas.height !== mh) {
-            spotMaskCanvas.width = mw;
-            spotMaskCanvas.height = mh;
-          }
-          const mCtx = spotMaskCanvas.getContext('2d');
-          mCtx.clearRect(0, 0, mw, mh);
-          drawSlicedLayer(mCtx, color);
-
-          const spotWorldX = (state.reticleX - w / 2) / (camZoom * floatScale) + camX * w;
-          const spotWorldY = (state.reticleY - h / 2 - floatY) / (camZoom * floatScale) + camY * h;
-          const radius = state.colorSpotlightRadius / (camZoom * floatScale);
-
-          const maskGrad = mCtx.createRadialGradient(spotWorldX, spotWorldY, radius * 0.06, spotWorldX, spotWorldY, radius);
-          maskGrad.addColorStop(0, 'rgba(255,255,255,1)');
-          maskGrad.addColorStop(0.55, 'rgba(255,255,255,0.68)');
-          maskGrad.addColorStop(1, 'rgba(255,255,255,0)');
-
-          mCtx.globalCompositeOperation = 'destination-in';
-          mCtx.fillStyle = maskGrad;
-          mCtx.fillRect(0, 0, mw, mh);
-          mCtx.globalCompositeOperation = 'source-over';
-
-          targetCtx.drawImage(spotMaskCanvas, 0, 0, w, h);
-        }
-
-        targetCtx.restore();
-      }
-
-      // --- 10. Crisp White Reticle Ring & Floating Glassmorphism Language Pill ---
-      function drawReticleAndPill() {
-        const rx = state.reticleX;
-        const ry = state.reticleY;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(rx, ry, 14, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-        ctx.lineWidth = 1.3;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
-        ctx.shadowBlur = 4;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(rx, ry, 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff9ed';
-        ctx.fill();
-        ctx.restore();
-
-        // Lookup exact language & phrase under cursor
-        const gc = Math.max(0, Math.min(state.gridCols - 1, Math.floor(state.normX * state.gridCols)));
-        const gr = Math.max(0, Math.min(state.gridRows - 1, Math.floor(state.normY * state.gridRows)));
-        const langIdx = state.langGrid[gr * state.gridCols + gc] || 0;
-        const entry = LOVE_LANGUAGES[langIdx];
-
-        const titleText = entry.lang;
-        const subText = entry.phrase;
-
-        ctx.save();
-        ctx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
-        const w1 = ctx.measureText(titleText).width;
-        ctx.font = '400 10.5px "Inter", sans-serif';
-        const w2 = ctx.measureText(subText).width;
-
-        const pillW = Math.max(88, Math.max(w1, w2) + 28);
-        const pillH = 38;
-        const pillX = Math.max(10, Math.min(state.viewW - pillW - 10, rx - pillW / 2));
-        const pillY = Math.max(10, ry - 58);
-
-        // Glassmorphism pill
-        ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 19);
-        ctx.fillStyle = 'rgba(14, 10, 7, 0.76)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 249, 237, 0.52)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        ctx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = '#fff9ed';
-        ctx.fillText(titleText, pillX + pillW / 2, pillY + 13);
-
-        ctx.font = '400 10.5px "Inter", sans-serif';
-        ctx.fillStyle = 'rgba(239, 224, 200, 0.94)';
-        ctx.fillText(subText, pillX + pillW / 2, pillY + 26.5);
-        ctx.restore();
-      }
-
-      // --- 11. Responsive Canvas Sizing ---
-      function handleResize() {
-        const rect = frame.getBoundingClientRect();
-        state.viewW = Math.max(200, rect.width);
-        state.viewH = Math.max(200, rect.height);
-        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvas.width = Math.round(state.viewW * state.dpr);
-        canvas.height = Math.round(state.viewH * state.dpr);
-      }
-
-      // --- 12. Optional Single-Pass Intro Pull-Out (3.5x -> 1.0x) ---
-      function startIntro() {
-        state.introPlaying = true;
-        state.introStart = performance.now();
-        state.pointerActive = false;
-        state.camX = 0.5;
-        state.camY = 0.42;
-        state.camZoom = 3.5;
-        introHint.style.opacity = '1';
-      }
-
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      // --- 13. Main 60fps Animation Loop ---
-      function render(now) {
-        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-        ctx.fillStyle = '#0b0705';
-        ctx.fillRect(0, 0, state.viewW, state.viewH);
-
-        const timeSec = now * 0.001;
-        const elapsed = (now - state.introStart) / 1000;
-
-        if (state.introPlaying) {
-          if (elapsed < 2.2) {
-            const t = easeOutCubic(elapsed / 2.2);
-            const zoom = 3.5 - 2.5 * t;
-            const cy = 0.42 + 0.08 * t;
-            state.camX = 0.5;
-            state.camY = cy;
-            state.camZoom = zoom;
-            drawWavyTextFrame(ctx, timeSec, 0.5, cy, zoom, false);
-          } else {
-            state.introPlaying = false;
-            state.camX = 0.5;
-            state.camY = 0.5;
-            state.camZoom = 1.0;
-            introHint.style.opacity = '0';
-          }
-        }
-
-        if (!state.introPlaying) {
-          const targetX = (state.zoomEnabled && state.pointerActive) ? state.normX : 0.5;
-          const targetY = (state.zoomEnabled && state.pointerActive) ? state.normY : 0.5;
-          const targetZoom = (state.zoomEnabled && state.pointerActive) ? state.hoverZoom : 1.0;
-
-          state.camX += (targetX - state.camX) * 0.095;
-          state.camY += (targetY - state.camY) * 0.095;
-          state.camZoom += (targetZoom - state.camZoom) * 0.095;
-
-          const targetRX = state.normX * state.viewW;
-          const targetRY = state.normY * state.viewH;
-          state.reticleX += (targetRX - state.reticleX) * 0.25;
-          state.reticleY += (targetRY - state.reticleY) * 0.25;
-
-          drawWavyTextFrame(ctx, timeSec, state.camX, state.camY, state.camZoom, state.pointerActive);
-
-          if (state.camZoom > 1.08) {
-            zoomBadge.textContent = `${state.camZoom.toFixed(1)}x`;
-            zoomBadge.classList.remove('opacity-0');
-          } else {
-            zoomBadge.classList.add('opacity-0');
-          }
-
-          if (state.pointerActive) {
-            drawReticleAndPill();
-          }
-        }
-
-        requestAnimationFrame(render);
-      }
-
-      // --- 14. Pointer, Touch & Scroll-Wheel Zoom ---
-      function updatePointer(clientX, clientY) {
-        const rect = frame.getBoundingClientRect();
-        state.normX = Math.max(0.03, Math.min(0.97, (clientX - rect.left) / rect.width));
-        state.normY = Math.max(0.03, Math.min(0.97, (clientY - rect.top) / rect.height));
-        state.pointerActive = true;
-      }
-
-      frame.addEventListener('pointermove', (e) => {
-        if (state.introPlaying && e.buttons > 0) {
-          state.introPlaying = false;
-          introHint.style.opacity = '0';
-        }
-        updatePointer(e.clientX, e.clientY);
+      const customSongInput = document.getElementById('custom-song-input');
+      setupGroup('music-options', 'music', (btn) => {
+        const isCustom = btn.dataset.value === 'Custom Song';
+        customSongInput.classList.toggle('hidden', !isCustom);
+        if (isCustom) customSongInput.focus();
       });
-      frame.addEventListener('pointerdown', (e) => {
-        if (state.introPlaying) {
-          state.introPlaying = false;
-          introHint.style.opacity = '0';
-        }
-        updatePointer(e.clientX, e.clientY);
+
+      const previewLyric = document.getElementById('preview-lyric');
+      setupGroup('font-options', 'subtitleFont', (btn) => {
+        previewLyric.className = `${btn.dataset.class} text-[17px] text-[#fff9ed]`;
       });
-      frame.addEventListener('pointerleave', () => {
-        state.pointerActive = false;
-      });
-      frame.addEventListener('wheel', (e) => {
-        if (!state.zoomEnabled) return;
+
+      setupGroup('ratio-options', 'aspectRatio');
+      setupGroup('quality-options', 'resolution');
+
+      // Submit handler
+      const form = document.getElementById('order-form');
+      const confirmationCard = document.getElementById('confirmation-card');
+      const confirmOrderId = document.getElementById('confirm-order-id');
+      const confirmSummary = document.getElementById('confirm-summary');
+      const waConfirmLink = document.getElementById('wa-confirm-link');
+
+      form.addEventListener('submit', (e) => {
         e.preventDefault();
-        state.introPlaying = false;
-        introHint.style.opacity = '0';
-        state.hoverZoom = Math.max(2.0, Math.min(6.5, state.hoverZoom + (e.deltaY < 0 ? 0.35 : -0.35)));
-        updatePointer(e.clientX, e.clientY);
-      }, { passive: false });
 
-      frame.addEventListener('touchstart', (e) => {
-        if (e.touches[0]) {
-          state.introPlaying = false;
-          introHint.style.opacity = '0';
-          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      frame.addEventListener('touchmove', (e) => {
-        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      frame.addEventListener('touchend', () => {
-        state.pointerActive = false;
-      });
-
-      // --- 15. Photo Upload & Drag-and-Drop ---
-      function loadPhotoFile(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select a valid JPG, PNG, or WebP image.');
+        const wa = document.getElementById('whatsapp-input').value.trim();
+        if (!/^[0-9]{10}$/.test(wa)) {
+          alert('Please enter a valid 10-digit WhatsApp number.');
           return;
         }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1200;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * scale));
-            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * scale));
-            state.sampleSourceCanvas.getContext('2d').drawImage(
-              img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height
-            );
-            buildPureTextPortrait();
-            state.introPlaying = false;
-            state.pointerActive = false;
-            state.camX = 0.5;
-            state.camY = 0.5;
-            state.camZoom = 1.0;
-            introHint.style.opacity = '0';
-            showToast('Engraved purely from 60 languages — hover for RGB');
-          };
-          img.onerror = () => showToast('Could not read that image file.');
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
 
-      btnUpload.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          loadPhotoFile(e.target.files[0]);
-          e.target.value = '';
-        }
+        orderState.customSong = customSongInput.value.trim();
+        orderState.caption = document.getElementById('caption-input').value.trim() || 'until it became you';
+        orderState.whatsapp = wa;
+        orderState.utr = document.getElementById('utr-input').value.trim() || 'Pending';
+
+        const orderId = 'WP-' + String(Date.now()).slice(-4);
+        const musicDisplay = orderState.music === 'Custom Song' && orderState.customSong
+          ? `Custom (${orderState.customSong})`
+          : orderState.music;
+
+        // Hook your Firebase Realtime DB push() here if you want automatic queue storage:
+        // firebase.database().ref('orders/' + orderId).set({ ...orderState, createdAt: new Date().toISOString(), status: 'pending' });
+
+        confirmOrderId.textContent = '#' + orderId;
+        confirmSummary.innerHTML =
+          `Photo: <strong class="text-[#fff9ed]">${orderState.photoName || 'Uploaded'}</strong><br>` +
+          `Music: <strong class="text-[#fff9ed]">${musicDisplay}</strong><br>` +
+          `Subtitle Font: <strong class="text-[#fff9ed]">${orderState.subtitleFont}</strong><br>` +
+          `Format: <strong class="text-[#fff9ed]">${orderState.aspectRatio} • ${orderState.resolution}</strong><br>` +
+          `WhatsApp: <strong class="text-[#fff9ed]">+91 ${orderState.whatsapp}</strong>`;
+
+        const waText = [
+          `Hi! I placed an order for a 45s Word-Portrait Video (₹20).`,
+          `Order ID: #${orderId}`,
+          `Photo: ${orderState.photoName || 'Attached next'}`,
+          `Music: ${musicDisplay}`,
+          `Subtitle Font: ${orderState.subtitleFont}`,
+          `Ratio/Quality: ${orderState.aspectRatio}, ${orderState.resolution}`,
+          `Caption: ${orderState.caption}`,
+          `UPI Ref/UTR: ${orderState.utr}`
+        ].join('
+');
+
+        waConfirmLink.href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+        form.classList.add('hidden');
+        confirmationCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      frame.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        frame.classList.add('drop-highlight');
-        dropOverlay.classList.remove('hidden');
-        dropOverlay.classList.add('flex');
-      });
-      frame.addEventListener('dragleave', () => {
-        frame.classList.remove('drop-highlight');
-        dropOverlay.classList.add('hidden');
-        dropOverlay.classList.remove('flex');
-      });
-      frame.addEventListener('drop', (e) => {
-        e.preventDefault();
-        frame.classList.remove('drop-highlight');
-        dropOverlay.classList.add('hidden');
-        dropOverlay.classList.remove('flex');
-        if (e.dataTransfer && e.dataTransfer.files[0]) {
-          loadPhotoFile(e.dataTransfer.files[0]);
-        }
-      });
-
-      // --- 16. Controls ---
-      btnReplay.addEventListener('click', startIntro);
-
-      btnZoomToggle.addEventListener('click', () => {
-        state.zoomEnabled = !state.zoomEnabled;
-        btnZoomToggle.textContent = state.zoomEnabled ? 'Zoom: On' : 'Zoom: Off';
-        if (!state.zoomEnabled) state.pointerActive = false;
-      });
-
-      btnEditText.addEventListener('click', () => {
-        state.editingText = !state.editingText;
-        headerEl.contentEditable = state.editingText ? 'true' : 'false';
-        captionEl.contentEditable = state.editingText ? 'true' : 'false';
-        btnEditText.textContent = state.editingText ? 'Done Editing' : 'Edit Text';
-        headerEl.classList.toggle('ring-1', state.editingText);
-        headerEl.classList.toggle('ring-[#c9a27b]/50', state.editingText);
-        captionEl.classList.toggle('ring-1', state.editingText);
-        captionEl.classList.toggle('ring-[#c9a27b]/50', state.editingText);
-        if (state.editingText) headerEl.focus();
-      });
-
-      btnDownload.addEventListener('click', () => {
-        try {
-          const link = document.createElement('a');
-          link.download = 'until-it-became-you-micro-typography.png';
-          link.href = state.sepiaTextCanvas.toDataURL('image/png');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          showToast('Exported high-resolution 100% pure-text PNG');
-        } catch (err) {
-          showToast('Unable to export PNG in this browser.');
-        }
-      });
-
-      let rebuildTimer = null;
-      sliderContrast.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        state.contrast = val;
-        valContrast.textContent = val.toFixed(2);
-        clearTimeout(rebuildTimer);
-        rebuildTimer = setTimeout(buildPureTextPortrait, 90);
-      });
-
-      sliderDensity.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        state.fontSize = val;
-        valDensity.textContent = `${val.toFixed(1)}px`;
-        clearTimeout(rebuildTimer);
-        rebuildTimer = setTimeout(buildPureTextPortrait, 90);
-      });
-
-      sliderWave.addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        state.waveIntensity = val / 100;
-        valWave.textContent = `${val}%`;
-      });
-
-      window.addEventListener('resize', handleResize);
-
-      // --- 17. Initialize Cleanly at 1.0x ---
-      window.addEventListener('load', () => {
-        handleResize();
-        generateFallbackPortrait();
-        buildPureTextPortrait();
-        requestAnimationFrame(render);
+      document.getElementById('new-order-btn').addEventListener('click', () => {
+        confirmationCard.classList.add('hidden');
+        form.classList.remove('hidden');
       });
     })();
   </script>

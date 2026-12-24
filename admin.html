@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Studio — until it became you</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0705;
+      --bg-warm: #17100b;
+      --champagne: #fff9ed;
+      --sepia-light: #efe0c8;
+      --sepia-mid: #8f6745;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 15%, #1d140d 0%, #110b07 50%, #0b0705 100%);
+      color: var(--champagne);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-serif-glow {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      text-shadow:
+        0 0 18px rgba(255, 249, 237, 0.45),
+        0 0 38px rgba(201, 162, 123, 0.24);
+    }
+
+    .font-subtitle-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; }
+    .font-subtitle-sans { font-family: 'Inter', sans-serif; font-weight: 600; }
+    .font-subtitle-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-subtitle-script { font-family: 'Caveat', cursive; }
+
+    .portrait-frame-shadow {
+      box-shadow:
+        inset 0 0 48px 10px #0b0705,
+        0 22px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    input[type="range"].sepia-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(143, 103, 69, 0.4);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].sepia-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff9ed;
+      box-shadow: 0 0 8px rgba(255, 249, 237, 0.8);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5">
+
+  <!-- Top Bar -->
+  <header class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#8f6745]/25">
+    <div class="flex items-baseline gap-3">
+      <h1 class="font-serif-glow italic text-[28px] sm:text-[32px] leading-none text-[#fff9ed]">until it became you</h1>
+      <span class="px-2 py-0.5 rounded-full text-[10px] uppercase tracking-[0.2em] border border-[#c9a27b]/40 bg-[#8f6745]/20 text-[#efe0c8]">Admin Studio</span>
+    </div>
+    <div class="flex items-center gap-2 text-[11px]">
+      <span id="firebase-status" class="px-2.5 py-1 rounded-full border border-[#8f6745]/35 bg-[#17100b] text-[#c9a27b]">Local / Demo Mode</span>
+      <button id="btn-export-orders" type="button" class="px-3 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] hover:bg-white/10 transition">Export CSV</button>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Workspace -->
+  <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT: Order Queue (5 cols on lg) -->
+    <aside class="lg:col-span-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[11px] uppercase tracking-[0.22em] text-[#c9a27b] font-semibold">Order Queue</h2>
+        <div class="flex items-center gap-1 text-[10px]" id="filter-tabs">
+          <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-[#fff9ed] text-[#120c08] font-semibold">All</button>
+          <button type="button" data-filter="pending" class="filter-btn px-2.5 py-1 rounded-md border border-[#8f6745]/35 text-[#efe0c8]">Pending</button>
+          <button type="button" data-filter="delivered" class="filter-btn px-2.5 py-1 rounded-md border border-[#8f6745]/35 text-[#efe0c8]">Delivered</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl border border-[#8f6745]/25 bg-[#120c08]/90 p-2.5 text-center">
+          <p id="stat-total" class="text-[18px] font-bold text-[#fff9ed]">0</p>
+          <p class="text-[10px] text-[#8f6745] uppercase tracking-wider">Orders</p>
+        </div>
+        <div class="rounded-xl border border-[#8f6745]/25 bg-[#120c08]/90 p-2.5 text-center">
+          <p id="stat-pending" class="text-[18px] font-bold text-[#c9a27b]">0</p>
+          <p class="text-[10px] text-[#8f6745] uppercase tracking-wider">Pending</p>
+        </div>
+        <div class="rounded-xl border border-[#8f6745]/25 bg-[#120c08]/90 p-2.5 text-center">
+          <p id="stat-revenue" class="text-[18px] font-bold text-[#fff9ed]">₹0</p>
+          <p class="text-[10px] text-[#8f6745] uppercase tracking-wider">Revenue</p>
+        </div>
+      </div>
+
+      <!-- Add Manual Order / Paste WhatsApp Order -->
+      <button id="btn-toggle-add" type="button" class="w-full py-2 rounded-xl border border-dashed border-[#8f6745]/50 text-[11px] text-[#efe0c8] hover:border-[#fff9ed]/70 hover:bg-white/5 transition">
+        + Add Order Manually (from WhatsApp)
+      </button>
+
+      <form id="manual-order-form" class="hidden rounded-xl border border-[#8f6745]/35 bg-[#120c08] p-3 flex flex-col gap-2 text-[11px]">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="m-wa" type="text" placeholder="WhatsApp (10 digits)" required class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2.5 py-1.5 text-[#fff9ed] placeholder-[#8f6745]" />
+          <input id="m-utr" type="text" placeholder="UTR / Ref (optional)" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2.5 py-1.5 text-[#fff9ed] placeholder-[#8f6745]" />
+        </div>
+        <input id="m-music" type="text" placeholder="Music (e.g. Tum Hi Ho 0:45-1:30)" value="Romantic Lo-fi" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2.5 py-1.5 text-[#fff9ed] placeholder-[#8f6745]" />
+        <div class="grid grid-cols-3 gap-2">
+          <select id="m-font" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2 py-1.5 text-[#fff9ed]">
+            <option>Italic Serif</option>
+            <option>Clean Bold Sans</option>
+            <option>Minimal Typewriter</option>
+            <option>Handwritten Script</option>
+          </select>
+          <select id="m-ratio" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2 py-1.5 text-[#fff9ed]">
+            <option>9:16</option>
+            <option>16:9</option>
+            <option>1:1</option>
+          </select>
+          <select id="m-quality" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2 py-1.5 text-[#fff9ed]">
+            <option>1080p HD</option>
+            <option>4K 60fps</option>
+          </select>
+        </div>
+        <input id="m-caption" type="text" placeholder="Caption / Header" value="until it became you" class="rounded-lg bg-[#0b0705] border border-[#8f6745]/35 px-2.5 py-1.5 text-[#fff9ed] placeholder-[#8f6745]" />
+        <div class="flex justify-end gap-2 mt-1">
+          <button type="button" id="m-cancel" class="px-3 py-1 rounded-lg border border-[#8f6745]/35 text-[#c9a27b]">Cancel</button>
+          <button type="submit" class="px-3 py-1 rounded-lg bg-[#fff9ed] text-[#120c08] font-semibold">Add Order</button>
+        </div>
+      </form>
+
+      <!-- Orders List -->
+      <div id="orders-list" class="flex flex-col gap-2.5 max-h-[68vh] overflow-y-auto pr-1"></div>
+    </aside>
+
+    <!-- RIGHT: Pure Micro-Typography Studio Generator (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col items-center">
+      <div class="w-full max-w-[500px] flex flex-col items-center">
+
+        <!-- Active Order Banner -->
+        <div id="active-order-bar" class="hidden w-full mb-3 px-3.5 py-2 rounded-xl border border-[#c9a27b]/40 bg-[#17100b]/90 flex items-center justify-between gap-2 text-[11px]">
+          <div class="min-w-0">
+            <span class="text-[#c9a27b]">Active:</span>
+            <strong id="active-order-label" class="text-[#fff9ed] ml-1">#WP-001</strong>
+            <span id="active-order-meta" class="text-[#efe0c8]/75 ml-1.5 truncate"></span>
+          </div>
+          <a id="active-wa-btn" href="#" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#25D366] text-[#072110] font-semibold text-[10px]">
+            Open WhatsApp
+          </a>
+        </div>
+
+        <!-- Header Text -->
+        <h2 id="studio-header" class="font-serif-glow italic font-normal text-[32px] sm:text-[38px] leading-[1.12] text-[#fff9ed] mb-3 text-center">
+          until it became you
+        </h2>
+
+        <!-- Portrait Canvas -->
+        <div id="portrait-frame" class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0705] border border-[#8f6745]/30 portrait-frame-shadow cursor-none select-none touch-none transition-[aspect-ratio] duration-300">
+          <canvas id="portrait-canvas" class="block w-full h-full"></canvas>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#0b0705]/80 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0b0705]/85 to-transparent"></div>
+
+          <!-- Subtitle overlay preview -->
+          <div id="subtitle-overlay" class="pointer-events-none absolute inset-x-4 bottom-4 text-center">
+            <p id="studio-subtitle" class="font-subtitle-serif text-[18px] text-[#fff9ed] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              &ldquo;I love you&rdquo; in 60 languages
+            </p>
+          </div>
+
+          <!-- Zoom Badge -->
+          <div id="zoom-badge" class="pointer-events-none absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] uppercase bg-[#0b0705]/75 border border-[#8f6745]/40 text-[#fff9ed]/90 opacity-0 transition-opacity duration-200">
+            1.0x
+          </div>
+
+          <!-- Rendering Spinner -->
+          <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/72 backdrop-blur-[2px] z-20">
+            <div class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/40 text-[11px] text-[#fff9ed]">
+              Weaving 60 languages in pure micro-text&hellip;
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Controls -->
+        <div class="w-full mt-4 rounded-xl border border-[#8f6745]/25 bg-[#120c08]/92 p-3 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-upload" type="button" class="px-3 py-1.5 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition">Upload Customer Photo</button>
+              <button id="btn-replay" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px]">Replay Intro</button>
+              <button id="btn-zoom-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#c9a27b]/45 bg-[#8f6745]/20 text-[#fff9ed] text-[11px]">Zoom: On</button>
+              <button id="btn-ratio-cycle" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#efe0c8] text-[11px]">Ratio: Auto</button>
+            </div>
+            <button id="btn-download" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 bg-white/5 text-[#fff9ed] text-[11px]">Export PNG</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
+                <span>Contrast</span>
+                <span id="val-contrast" class="text-[#fff9ed] tabular-nums">1.15</span>
+              </div>
+              <input id="slider-contrast" type="range" min="0.6" max="2.2" step="0.05" value="1.15" class="sepia-slider" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
+                <span>Density</span>
+                <span id="val-density" class="text-[#fff9ed] tabular-nums">4.2px</span>
+              </div>
+              <input id="slider-density" type="range" min="2.8" max="8.0" step="0.2" value="4.2" class="sepia-slider" />
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between text-[10px] uppercase tracking-wider text-[#c9a27b]">
+                <span>Wave / Float</span>
+                <span id="val-wave" class="text-[#fff9ed] tabular-nums">55%</span>
+              </div>
+              <input id="slider-wave" type="range" min="0" max="100" step="1" value="55" class="sepia-slider" />
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1f150e] border border-[#c9a27b]/40 text-[11px] text-[#fff9ed] shadow-xl"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. Order Queue State (LocalStorage + Optional Firebase Ready) ---
+      const STORAGE_KEY = 'wpp_admin_orders_v1';
+      let currentFilter = 'all';
+      let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [
+        {
+          id: 'WP-1001',
+          status: 'pending',
+          createdAt: new Date().toISOString(),
+          whatsapp: '9876543210',
+          music: 'Romantic Lo-fi',
+          subtitleFont: 'Italic Serif',
+          aspectRatio: '9:16',
+          resolution: '1080p HD',
+          caption: 'until it became you',
+          utr: '4356',
+          price: 20
+        }
+      ];
+
+      function saveOrders() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      }
+
+      const ordersListEl = document.getElementById('orders-list');
+      const statTotal = document.getElementById('stat-total');
+      const statPending = document.getElementById('stat-pending');
+      const statRevenue = document.getElementById('stat-revenue');
+      const activeOrderBar = document.getElementById('active-order-bar');
+      const activeOrderLabel = document.getElementById('active-order-label');
+      const activeOrderMeta = document.getElementById('active-order-meta');
+      const activeWaBtn = document.getElementById('active-wa-btn');
+      const studioHeader = document.getElementById('studio-header');
+      const studioSubtitle = document.getElementById('studio-subtitle');
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function applyFontClass(fontName) {
+        const map = {
+          'Italic Serif': 'font-subtitle-serif text-[18px]',
+          'Clean Bold Sans': 'font-subtitle-sans text-[15px]',
+          'Minimal Typewriter': 'font-subtitle-mono text-[13px]',
+          'Handwritten Script': 'font-subtitle-script text-[22px]'
+        };
+        studioSubtitle.className = `${map[fontName] || map['Italic Serif']} text-[#fff9ed] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]`;
+      }
+
+      function applyRatio(ratio) {
+        const map = { '9:16': '9 / 16', '16:9': '16 / 9', '1:1': '1 / 1' };
+        frame.style.aspectRatio = map[ratio] || '4 / 5';
+        handleResize();
+      }
+
+      function loadOrderIntoStudio(order) {
+        activeOrderBar.classList.remove('hidden');
+        activeOrderLabel.textContent = '#' + order.id;
+        activeOrderMeta.textContent = `${order.music} • ${order.aspectRatio} • ${order.subtitleFont}`;
+        activeWaBtn.href = `https://wa.me/91${order.whatsapp}?text=${encodeURIComponent(`Hi! Your 45s Word-Portrait Video (#${order.id}) is ready.`)}`;
+        studioHeader.textContent = order.caption || 'until it became you';
+        applyFontClass(order.subtitleFont);
+        applyRatio(order.aspectRatio);
+        showToast(`Loaded #${order.id} — click "Upload Customer Photo" to render`);
+      }
+
+      function renderOrders() {
+        statTotal.textContent = orders.length;
+        const pendingCount = orders.filter(o => o.status === 'pending').length;
+        statPending.textContent = pendingCount;
+        statRevenue.textContent = '₹' + orders.reduce((s, o) => s + (o.price || 20), 0);
+
+        const filtered = orders.filter(o => currentFilter === 'all' || o.status === currentFilter);
+        if (!filtered.length) {
+          ordersListEl.innerHTML = `<div class="rounded-xl border border-dashed border-[#8f6745]/30 p-5 text-center text-[11px] text-[#8f6745]">No ${currentFilter} orders yet.</div>`;
+          return;
+        }
+
+        ordersListEl.innerHTML = filtered.map(o => {
+          const isPending = o.status === 'pending';
+          const badgeCls = isPending
+            ? 'bg-[#8f6745]/25 border-[#c9a27b]/45 text-[#fff9ed]'
+            : 'bg-[#25D366]/15 border-[#25D366]/40 text-[#9cf2be]';
+          return `
+            <div class="rounded-xl border border-[#8f6745]/28 bg-[#120c08]/92 p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <strong class="text-[12px] text-[#fff9ed]">#${o.id}</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[9px] uppercase tracking-wider border ${badgeCls}">${o.status}</span>
+                </div>
+                <span class="text-[10px] text-[#8f6745]">UTR: ${o.utr || '—'}</span>
+              </div>
+              <div class="text-[11px] text-[#efe0c8]/85 grid grid-cols-2 gap-x-2 gap-y-0.5">
+                <p>WA: <span class="text-[#fff9ed]">+91 ${o.whatsapp}</span></p>
+                <p>Format: <span class="text-[#fff9ed]">${o.aspectRatio} • ${o.resolution}</span></p>
+                <p>Music: <span class="text-[#fff9ed]">${o.music}</span></p>
+                <p>Font: <span class="text-[#fff9ed]">${o.subtitleFont}</span></p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-1">
+                <button data-act="open" data-id="${o.id}" class="flex-1 py-1.5 rounded-lg bg-[#fff9ed] text-[#120c08] text-[10px] font-semibold hover:bg-[#efe0c8] transition">Open in Studio</button>
+                <button data-act="toggle" data-id="${o.id}" class="px-2.5 py-1.5 rounded-lg border border-[#8f6745]/35 text-[10px] text-[#efe0c8] hover:bg-white/5">${isPending ? 'Mark Delivered' : 'Re-open'}</button>
+                <a href="https://wa.me/91${o.whatsapp}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#25D366]/20 border border-[#25D366]/40 text-[#9cf2be] text-[10px] font-medium">WA</a>
+                <button data-act="del" data-id="${o.id}" class="px-2 py-1.5 rounded-lg border border-red-900/50 text-red-300 text-[10px]">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      ordersListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const act = btn.dataset.act;
+        const order = orders.find(o => o.id === id);
+        if (!order) return;
+
+        if (act === 'open') loadOrderIntoStudio(order);
+        if (act === 'toggle') {
+          order.status = order.status === 'pending' ? 'delivered' : 'pending';
+          saveOrders();
+          renderOrders();
+        }
+        if (act === 'del') {
+          orders = orders.filter(o => o.id !== id);
+          saveOrders();
+          renderOrders();
+        }
+      });
+
+      document.getElementById('filter-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-2.5 py-1 rounded-md border border-[#8f6745]/35 text-[#efe0c8]';
+        });
+        btn.className = 'filter-btn px-2.5 py-1 rounded-md bg-[#fff9ed] text-[#120c08] font-semibold';
+        renderOrders();
+      });
+
+      // Manual order form
+      const manualForm = document.getElementById('manual-order-form');
+      document.getElementById('btn-toggle-add').addEventListener('click', () => manualForm.classList.toggle('hidden'));
+      document.getElementById('m-cancel').addEventListener('click', () => manualForm.classList.add('hidden'));
+      manualForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wa = document.getElementById('m-wa').value.trim();
+        const newOrder = {
+          id: 'WP-' + String(Date.now()).slice(-4),
+          status: 'pending',
+          createdAt: new Date().toISOString(),
+          whatsapp: wa,
+          utr: document.getElementById('m-utr').value.trim() || '—',
+          music: document.getElementById('m-music').value.trim() || 'Romantic Lo-fi',
+          subtitleFont: document.getElementById('m-font').value,
+          aspectRatio: document.getElementById('m-ratio').value,
+          resolution: document.getElementById('m-quality').value,
+          caption: document.getElementById('m-caption').value.trim() || 'until it became you',
+          price: 20
+        };
+        orders.unshift(newOrder);
+        saveOrders();
+        renderOrders();
+        manualForm.reset();
+        manualForm.classList.add('hidden');
+        showToast(`Added order #${newOrder.id}`);
+      });
+
+      // Export CSV
+      document.getElementById('btn-export-orders').addEventListener('click', () => {
+        const header = 'Order ID,Status,WhatsApp,Music,Font,Ratio,Quality,UTR,Price
+';
+        const rows = orders.map(o => `${o.id},${o.status},${o.whatsapp},"${o.music}",${o.subtitleFont},${o.aspectRatio},${o.resolution},${o.utr},${o.price}`).join('
+');
+        const blob = new Blob([header + rows], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'word-portrait-orders.csv';
+        a.click();
+      });
+
+      // --- 2. Pure Micro-Typography Engine (from index.html) ---
+      const LOVE_LANGUAGES = [
+        { lang: 'English', phrase: 'I love you' }, { lang: 'Spanish', phrase: 'Te amo' },
+        { lang: 'French', phrase: "Je t'aime" }, { lang: 'Italian', phrase: 'Ti amo' },
+        { lang: 'Portuguese', phrase: 'Eu te amo' }, { lang: 'German', phrase: 'Ich liebe dich' },
+        { lang: 'Dutch', phrase: 'Ik hou van jou' }, { lang: 'Swedish', phrase: 'Jag älskar dig' },
+        { lang: 'Norwegian', phrase: 'Jeg elsker deg' }, { lang: 'Danish', phrase: 'Jeg elsker dig' },
+        { lang: 'Finnish', phrase: 'Rakastan sinua' }, { lang: 'Polish', phrase: 'Kocham cię' },
+        { lang: 'Czech', phrase: 'Miluji tě' }, { lang: 'Slovak', phrase: 'Ľúbim ťa' },
+        { lang: 'Hungarian', phrase: 'Szeretlek' }, { lang: 'Romanian', phrase: 'Te iubesc' },
+        { lang: 'Greek', phrase: 'Σ’ αγαπώ' }, { lang: 'Turkish', phrase: 'Seni seviyorum' },
+        { lang: 'Russian', phrase: 'Я тебя люблю' }, { lang: 'Ukrainian', phrase: 'Я тебе кохаю' },
+        { lang: 'Bulgarian', phrase: 'Обичам те' }, { lang: 'Serbian', phrase: 'Волим те' },
+        { lang: 'Croatian', phrase: 'Volim te' }, { lang: 'Hindi', phrase: 'मुझे तुमसे प्यार है' },
+        { lang: 'Bengali', phrase: 'আমি তোমায় ভালোবাসি' }, { lang: 'Tamil', phrase: 'நான் உன்னை காதலிக்கிறேன்' },
+        { lang: 'Telugu', phrase: 'నేను నిన్ను ప్రేమిస్తున్నాను' }, { lang: 'Urdu', phrase: 'میں تم سے پیار کرتا ہوں' },
+        { lang: 'Arabic', phrase: 'أحبك' }, { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
+        { lang: 'Persian', phrase: 'دوستت دارم' }, { lang: 'Japanese', phrase: '愛してる' },
+        { lang: 'Korean', phrase: '사랑해' }, { lang: 'Mandarin', phrase: '我爱你' },
+        { lang: 'Cantonese', phrase: '我愛你' }, { lang: 'Vietnamese', phrase: 'Anh yêu em' },
+        { lang: 'Thai', phrase: 'ฉันรักคุณ' }, { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
+        { lang: 'Malay', phrase: 'Saya cinta padamu' }, { lang: 'Filipino', phrase: 'Mahal kita' },
+        { lang: 'Swahili', phrase: 'Nakupenda' }, { lang: 'Zulu', phrase: 'Ngiyakuthanda' },
+        { lang: 'Yoruba', phrase: 'Mo nifẹ rẹ' }, { lang: 'Hawaiian', phrase: 'Aloha au iā ʻoe' },
+        { lang: 'Maori', phrase: 'Aroha ahau ki a koe' }, { lang: 'Icelandic', phrase: 'Ég elska þig' },
+        { lang: 'Irish', phrase: 'Is breá liom thú' }, { lang: 'Welsh', phrase: "Rwy'n dy garu di" },
+        { lang: 'Scottish Gaelic', phrase: 'Tha gaol agam ort' }, { lang: 'Latin', phrase: 'Te amo' },
+        { lang: 'Catalan', phrase: "T'estimo" }, { lang: 'Basque', phrase: 'Maite zaitut' },
+        { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' }, { lang: 'Georgian', phrase: 'მიყვარხარ' },
+        { lang: 'Latvian', phrase: 'Es tevi mīlu' }, { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
+        { lang: 'Estonian', phrase: 'Ma armastan sind' }, { lang: 'Slovenian', phrase: 'Ljubim te' },
+        { lang: 'Albanian', phrase: 'Të dua' }, { lang: 'Maltese', phrase: 'Inħobbok' }
+      ];
+
+      const frame = document.getElementById('portrait-frame');
+      const canvas = document.getElementById('portrait-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const zoomBadge = document.getElementById('zoom-badge');
+      const renderSpinner = document.getElementById('render-spinner');
+      const fileInput = document.getElementById('file-input');
+
+      const state = {
+        viewW: 480, viewH: 600, dpr: Math.min(window.devicePixelRatio || 1, 2),
+        sampleSourceCanvas: document.createElement('canvas'),
+        sepiaTextCanvas: document.createElement('canvas'),
+        colorTextCanvas: document.createElement('canvas'),
+        gridCols: 90, gridRows: 112, langGrid: new Uint8Array(90 * 112),
+        contrast: 1.15, fontSize: 4.2, lineHeightFactor: 0.96, waveIntensity: 0.55,
+        colorSpotlightRadius: 155,
+        zoomEnabled: true, hoverZoom: 3.6, pointerActive: false,
+        normX: 0.5, normY: 0.42, reticleX: 240, reticleY: 250,
+        camX: 0.5, camY: 0.5, camZoom: 1.0,
+        introPlaying: false, introStart: 0
+      };
+
+      const SEPIA_STOPS = [
+        { t: 0.00, r: 26,  g: 17,  b: 10  }, { t: 0.26, r: 77,  g: 51,  b: 33  },
+        { t: 0.52, r: 143, g: 103, b: 69  }, { t: 0.72, r: 201, g: 162, b: 123 },
+        { t: 0.88, r: 239, g: 224, b: 200 }, { t: 1.00, r: 255, g: 249, b: 237 }
+      ];
+
+      function smoothToneCurve(x, contrast) {
+        const lifted = Math.pow(Math.max(0, Math.min(1, x)), 0.88);
+        let v = Math.max(0, Math.min(1, (lifted - 0.5) * contrast + 0.5));
+        return v * (0.45 + 0.55 * (v * (3 - 2 * v)));
+      }
+
+      function mapSepiaColor(lum) {
+        if (lum <= 0) return [26, 17, 10];
+        if (lum >= 1) return [255, 249, 237];
+        for (let i = 0; i < SEPIA_STOPS.length - 1; i++) {
+          const a = SEPIA_STOPS[i], b = SEPIA_STOPS[i + 1];
+          if (lum >= a.t && lum <= b.t) {
+            const f = (lum - a.t) / (b.t - a.t);
+            return [Math.round(a.r + (b.r - a.r) * f), Math.round(a.g + (b.g - a.g) * f), Math.round(a.b + (b.b - a.b) * f)];
+          }
+        }
+        return [255, 249, 237];
+      }
+
+      function applyTextOnlyBloom(targetCanvas, intensity) {
+        const w = targetCanvas.width, h = targetCanvas.height;
+        const bloom = document.createElement('canvas');
+        bloom.width = Math.round(w * 0.5); bloom.height = Math.round(h * 0.5);
+        const bCtx = bloom.getContext('2d');
+        bCtx.filter = 'blur(3.2px)';
+        bCtx.drawImage(targetCanvas, 0, 0, bloom.width, bloom.height);
+        const tCtx = targetCanvas.getContext('2d');
+        tCtx.save();
+        tCtx.globalCompositeOperation = 'lighter';
+        tCtx.globalAlpha = intensity;
+        tCtx.drawImage(bloom, 0, 0, w, h);
+        tCtx.restore();
+      }
+
+      function buildPureTextPortrait() {
+        const src = state.sampleSourceCanvas;
+        if (!src.width || !src.height) return;
+        renderSpinner.classList.remove('hidden'); renderSpinner.classList.add('flex');
+
+        requestAnimationFrame(() => {
+          const aspect = src.width / src.height;
+          frame.style.aspectRatio = `${src.width} / ${src.height}`;
+          handleResize();
+
+          const maxSide = 1800;
+          const outW = aspect >= 1 ? maxSide : Math.max(480, Math.round(maxSide * aspect));
+          const outH = aspect >= 1 ? Math.max(480, Math.round(maxSide / aspect)) : maxSide;
+
+          const sampleW = 360, sampleH = Math.max(120, Math.round(sampleW / aspect));
+          const sCanvas = document.createElement('canvas');
+          sCanvas.width = sampleW; sCanvas.height = sampleH;
+          sCanvas.getContext('2d').drawImage(src, 0, 0, src.width, src.height, 0, 0, sampleW, sampleH);
+          const pixels = sCanvas.getContext('2d').getImageData(0, 0, sampleW, sampleH).data;
+
+          const totalPx = sampleW * sampleH;
+          const rawLum = new Float32Array(totalPx), hist = new Uint32Array(256);
+          for (let i = 0; i < totalPx; i++) {
+            const p = i * 4;
+            const lum = (0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2]) / 255;
+            rawLum[i] = lum;
+            hist[Math.min(255, Math.max(0, Math.round(lum * 255)))]++;
+          }
+
+          let lowCut = 0, highCut = 255, acc = 0;
+          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= totalPx * 0.02) { lowCut = i; break; } }
+          acc = 0;
+          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= totalPx * 0.98) { highCut = i; break; } }
+
+          const lowNorm = lowCut / 255, range = Math.max(0.14, (highCut - lowCut) / 255);
+          const normLum = new Float32Array(totalPx);
+          for (let i = 0; i < totalPx; i++) {
+            normLum[i] = smoothToneCurve(Math.max(0, Math.min(1, (rawLum[i] - lowNorm) / range)), state.contrast);
+          }
+
+          const sepiaCanvas = state.sepiaTextCanvas, colorCanvas = state.colorTextCanvas;
+          sepiaCanvas.width = colorCanvas.width = outW;
+          sepiaCanvas.height = colorCanvas.height = outH;
+          const sCtx = sepiaCanvas.getContext('2d'), cCtx = colorCanvas.getContext('2d');
+          sCtx.clearRect(0, 0, outW, outH); cCtx.clearRect(0, 0, outW, outH);
+
+          const fontSize = state.fontSize, lineHeight = fontSize * state.lineHeightFactor;
+          const rows = Math.ceil(outH / lineHeight), condense = 0.92;
+          const fontNormal = `400 ${fontSize}px "Inter", sans-serif`;
+          const fontBold = `600 ${fontSize}px "Inter", sans-serif`;
+          sCtx.font = cCtx.font = fontNormal;
+          sCtx.textBaseline = cCtx.textBaseline = 'top';
+          sCtx.textAlign = cCtx.textAlign = 'left';
+
+          const widthCache = new Map();
+          const getCharWidth = (ch) => {
+            let w = widthCache.get(ch);
+            if (w === undefined) { w = Math.max(fontSize * 0.28, sCtx.measureText(ch).width * condense); widthCache.set(ch, w); }
+            return w;
+          };
+
+          state.langGrid.fill(0);
+          let streamIdx = 0, currentLangIdx = 0, charCursor = 0, currentBold = false;
+          const nextPhrase = () => { currentLangIdx = streamIdx % LOVE_LANGUAGES.length; streamIdx++; return LOVE_LANGUAGES[currentLangIdx].phrase + ' '; };
+          let currentStream = nextPhrase();
+
+          for (let r = 0; r < rows; r++) {
+            const y = r * lineHeight;
+            const py = Math.min(sampleH - 1, Math.floor(((y + lineHeight * 0.5) / outH) * sampleH));
+            const rowOffset = py * sampleW;
+            const gRow = Math.min(state.gridRows - 1, Math.floor((y / outH) * state.gridRows)) * state.gridCols;
+            let x = (r % 2 === 0) ? 0 : -fontSize * 1.1;
+
+            while (x < outW) {
+              if (charCursor >= currentStream.length) { currentStream = nextPhrase(); charCursor = 0; }
+              const ch = currentStream[charCursor++], cw = getCharWidth(ch);
+              if (ch !== ' ') {
+                const px = Math.max(0, Math.min(sampleW - 1, Math.floor(((x + cw * 0.5) / outW) * sampleW)));
+                const lum = normLum[rowOffset + px], alpha = 0.18 + lum * 0.82;
+                const isBold = lum > 0.62;
+                if (isBold !== currentBold) { sCtx.font = cCtx.font = isBold ? fontBold : fontNormal; currentBold = isBold; }
+                const [sr, sg, sb] = mapSepiaColor(lum);
+                sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
+                sCtx.fillText(ch, x, y);
+                const p4 = (rowOffset + px) * 4, boost = 1.18 + lum * 0.52;
+                cCtx.fillStyle = `rgba(${Math.min(255, Math.round(pixels[p4] * boost))},${Math.min(255, Math.round(pixels[p4+1] * boost))},${Math.min(255, Math.round(pixels[p4+2] * boost))},${alpha.toFixed(2)})`;
+                cCtx.fillText(ch, x, y);
+                state.langGrid[gRow + Math.max(0, Math.min(state.gridCols - 1, Math.floor((x / outW) * state.gridCols)))] = currentLangIdx;
+              }
+              x += cw;
+            }
+          }
+
+          applyTextOnlyBloom(sepiaCanvas, 0.34);
+          applyTextOnlyBloom(colorCanvas, 0.24);
+          renderSpinner.classList.add('hidden'); renderSpinner.classList.remove('flex');
+        });
+      }
+
+      const spotMaskCanvas = document.createElement('canvas');
+      function drawWavyTextFrame(targetCtx, timeSec, camX, camY, camZoom, showColorSpot) {
+        const sepia = state.sepiaTextCanvas, color = state.colorTextCanvas;
+        if (!sepia.width || !sepia.height) return;
+        const w = state.viewW, h = state.viewH, intensity = state.waveIntensity;
+        const floatY = Math.sin(timeSec * 0.85) * (6.0 * intensity);
+        const floatRot = Math.sin(timeSec * 0.58) * (0.011 * intensity);
+        const floatScale = 1 + Math.sin(timeSec * 0.72) * (0.014 * intensity);
+
+        const drawSliced = (c2, src) => {
+          if (intensity <= 0.01) { c2.drawImage(src, 0, 0, w, h); return; }
+          const slices = 46, sH = src.height / slices, dH = h / slices, amp = intensity * 5.8;
+          for (let i = 0; i < slices; i++) {
+            c2.drawImage(src, 0, i * sH, src.width, sH + 1, Math.sin((i / slices) * Math.PI * 2.2 + timeSec * 1.4) * amp, i * dH, w, dH + 1);
+          }
+        };
+
+        targetCtx.save();
+        targetCtx.translate(w / 2, h / 2 + floatY);
+        targetCtx.rotate(floatRot);
+        targetCtx.scale(camZoom * floatScale, camZoom * floatScale);
+        targetCtx.translate(-camX * w, -camY * h);
+        drawSliced(targetCtx, sepia);
+
+        if (showColorSpot) {
+          const mw = Math.round(w), mh = Math.round(h);
+          if (spotMaskCanvas.width !== mw || spotMaskCanvas.height !== mh) { spotMaskCanvas.width = mw; spotMaskCanvas.height = mh; }
+          const mCtx = spotMaskCanvas.getContext('2d');
+          mCtx.clearRect(0, 0, mw, mh); drawSliced(mCtx, color);
+          const sx = (state.reticleX - w / 2) / (camZoom * floatScale) + camX * w;
+          const sy = (state.reticleY - h / 2 - floatY) / (camZoom * floatScale) + camY * h;
+          const rad = state.colorSpotlightRadius / (camZoom * floatScale);
+          const mg = mCtx.createRadialGradient(sx, sy, rad * 0.06, sx, sy, rad);
+          mg.addColorStop(0, 'rgba(255,255,255,1)'); mg.addColorStop(0.55, 'rgba(255,255,255,0.68)'); mg.addColorStop(1, 'rgba(255,255,255,0)');
+          mCtx.globalCompositeOperation = 'destination-in'; mCtx.fillStyle = mg; mCtx.fillRect(0, 0, mw, mh); mCtx.globalCompositeOperation = 'source-over';
+          targetCtx.drawImage(spotMaskCanvas, 0, 0, w, h);
+        }
+        targetCtx.restore();
+      }
+
+      function handleResize() {
+        const rect = frame.getBoundingClientRect();
+        state.viewW = Math.max(200, rect.width); state.viewH = Math.max(200, rect.height);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(state.viewW * state.dpr); canvas.height = Math.round(state.viewH * state.dpr);
+      }
+
+      function render(now) {
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+        ctx.fillStyle = '#0b0705'; ctx.fillRect(0, 0, state.viewW, state.viewH);
+        const timeSec = now * 0.001, elapsed = (now - state.introStart) / 1000;
+
+        if (state.introPlaying) {
+          if (elapsed < 2.2) {
+            const t = 1 - Math.pow(1 - elapsed / 2.2, 3);
+            state.camX = 0.5; state.camY = 0.42 + 0.08 * t; state.camZoom = 3.5 - 2.5 * t;
+            drawWavyTextFrame(ctx, timeSec, 0.5, state.camY, state.camZoom, false);
+          } else {
+            state.introPlaying = false; state.camX = 0.5; state.camY = 0.5; state.camZoom = 1.0;
+          }
+        } else {
+          const tx = (state.zoomEnabled && state.pointerActive) ? state.normX : 0.5;
+          const ty = (state.zoomEnabled && state.pointerActive) ? state.normY : 0.5;
+          const tz = (state.zoomEnabled && state.pointerActive) ? state.hoverZoom : 1.0;
+          state.camX += (tx - state.camX) * 0.095; state.camY += (ty - state.camY) * 0.095; state.camZoom += (tz - state.camZoom) * 0.095;
+          state.reticleX += (state.normX * state.viewW - state.reticleX) * 0.25;
+          state.reticleY += (state.normY * state.viewH - state.reticleY) * 0.25;
+          drawWavyTextFrame(ctx, timeSec, state.camX, state.camY, state.camZoom, state.pointerActive);
+          zoomBadge.textContent = `${state.camZoom.toFixed(1)}x`;
+          zoomBadge.classList.toggle('opacity-0', state.camZoom <= 1.08);
+        }
+        requestAnimationFrame(render);
+      }
+
+      const updatePointer = (cx, cy) => {
+        const r = frame.getBoundingClientRect();
+        state.normX = Math.max(0.03, Math.min(0.97, (cx - r.left) / r.width));
+        state.normY = Math.max(0.03, Math.min(0.97, (cy - r.top) / r.height));
+        state.pointerActive = true;
+      };
+      frame.addEventListener('pointermove', e => updatePointer(e.clientX, e.clientY));
+      frame.addEventListener('pointerleave', () => state.pointerActive = false);
+      frame.addEventListener('wheel', e => {
+        if (!state.zoomEnabled) return; e.preventDefault();
+        state.hoverZoom = Math.max(2.0, Math.min(6.5, state.hoverZoom + (e.deltaY < 0 ? 0.35 : -0.35)));
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: false });
+
+      document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * scale));
+            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * scale));
+            state.sampleSourceCanvas.getContext('2d').drawImage(img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height);
+            buildPureTextPortrait();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => { state.introPlaying = true; state.introStart = performance.now(); });
+      document.getElementById('btn-zoom-toggle').addEventListener('click', e => {
+        state.zoomEnabled = !state.zoomEnabled;
+        e.target.textContent = state.zoomEnabled ? 'Zoom: On' : 'Zoom: Off';
+        if (!state.zoomEnabled) state.pointerActive = false;
+      });
+      const ratios = ['Auto', '9:16', '16:9', '1:1']; let rIdx = 0;
+      document.getElementById('btn-ratio-cycle').addEventListener('click', e => {
+        rIdx = (rIdx + 1) % ratios.length;
+        const r = ratios[rIdx];
+        e.target.textContent = `Ratio: ${r}`;
+        if (r === 'Auto' && state.sampleSourceCanvas.width) frame.style.aspectRatio = `${state.sampleSourceCanvas.width} / ${state.sampleSourceCanvas.height}`;
+        else applyRatio(r);
+        handleResize();
+      });
+      document.getElementById('btn-download').addEventListener('click', () => {
+        const a = document.createElement('a'); a.download = 'word-portrait-render.png';
+        a.href = state.sepiaTextCanvas.toDataURL('image/png'); a.click();
+      });
+
+      let rt = null;
+      document.getElementById('slider-contrast').addEventListener('input', e => {
+        state.contrast = parseFloat(e.target.value); document.getElementById('val-contrast').textContent = state.contrast.toFixed(2);
+        clearTimeout(rt); rt = setTimeout(buildPureTextPortrait, 90);
+      });
+      document.getElementById('slider-density').addEventListener('input', e => {
+        state.fontSize = parseFloat(e.target.value); document.getElementById('val-density').textContent = `${state.fontSize.toFixed(1)}px`;
+        clearTimeout(rt); rt = setTimeout(buildPureTextPortrait, 90);
+      });
+      document.getElementById('slider-wave').addEventListener('input', e => {
+        const v = parseInt(e.target.value, 10); state.waveIntensity = v / 100; document.getElementById('val-wave').textContent = `${v}%`;
+      });
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('load', () => {
+        renderOrders();
+        handleResize();
+        requestAnimationFrame(render);
+      });
+    })();
+  </script>
+</body>
+</html>
