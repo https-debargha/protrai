@@ -294,7 +294,7 @@
 
       // --- BUSINESS CONFIG (Update these two values before going live) ---
       const BUSINESS_WHATSAPP = '919239065501'; // country code + 10-digit number
-      const BUSINESS_UPI_ID = 'yourupi@okaxis';
+      const BUSINESS_UPI_ID = 'okkk@okaxis';
 
       document.getElementById('upi-id-display').textContent = BUSINESS_UPI_ID;
 
@@ -392,7 +392,7 @@
           : orderState.music;
 
         // Hook your Firebase Realtime DB push() here if you want automatic queue storage:
-        // firebase.database().ref('orders/' + orderId).set({ ...orderState, createdAt: new Date().toISOString(), status: 'pending' });
+        firebase.database().ref('orders/' + orderId).set({ ...orderState, createdAt: new Date().toISOString(), status: 'pending' });
 
         confirmOrderId.textContent = '#' + orderId;
         confirmSummary.innerHTML =
@@ -411,8 +411,7 @@
           `Ratio/Quality: ${orderState.aspectRatio}, ${orderState.resolution}`,
           `Caption: ${orderState.caption}`,
           `UPI Ref/UTR: ${orderState.utr}`
-        ].join('
-');
+        ].join('');
 
         waConfirmLink.href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waText)}`;
 
