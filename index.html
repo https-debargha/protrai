@@ -82,14 +82,14 @@
         Playing 0:00
       </div>
 
-      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/75 backdrop-blur-[2px] z-20">
-        <div class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/45 text-[11px] text-[#fff9ed]">
+      <div id="render-spinner" class="pointer-events-none absolute inset-0 hidden items-center justify-center bg-[#0b0705]/78 backdrop-blur-[2px] z-20">
+        <div id="spinner-text" class="px-4 py-2 rounded-full bg-[#17100b] border border-[#8f6745]/45 text-[11px] text-[#fff9ed]">
           Weaving 60 languages in pure micro-text&hellip;
         </div>
       </div>
     </section>
 
-    <p class="text-[11px] text-[#c9a27b] text-center mt-2">
+    <p id="upload-status" class="text-[11px] text-[#c9a27b] text-center mt-2">
       Tap the photo to add zoom points <strong class="text-[#fff9ed]">1 &rarr; 2 &rarr; 3 &rarr; 4</strong> (auto-zooms in the video)
     </p>
 
@@ -99,9 +99,9 @@
       <!-- 1. Photo, Playback & Waypoints -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btn-upload" type="button" class="px-3 py-2 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition">
+          <label for="file-input" class="cursor-pointer px-3 py-2 rounded-lg bg-[#fff9ed] text-[#120c08] text-[11px] font-semibold hover:bg-[#efe0c8] transition">
             Upload Photo
-          </button>
+          </label>
           <button id="btn-play" type="button" class="px-3 py-2 rounded-lg border border-[#c9a27b]/55 bg-[#8f6745]/25 text-[#fff9ed] text-[11px] font-semibold hover:bg-[#8f6745]/40 transition">
             &#9654; Play Preview
           </button>
@@ -118,9 +118,9 @@
       <div class="flex flex-col gap-2 pt-1 border-t border-[#8f6745]/20">
         <div class="flex items-center justify-between">
           <span class="text-[10px] uppercase tracking-[0.2em] text-[#c9a27b]">Song &amp; Synced Lyrics</span>
-          <button id="btn-upload-mp3" type="button" class="text-[10px] text-[#efe0c8] underline underline-offset-2 hover:text-[#fff9ed]">
+          <label for="mp3-input" class="cursor-pointer text-[10px] text-[#efe0c8] underline underline-offset-2 hover:text-[#fff9ed]">
             + Upload own MP3
-          </button>
+          </label>
         </div>
 
         <div class="flex gap-1.5">
@@ -131,7 +131,7 @@
           </button>
         </div>
 
-        <!-- Mood Chips (loads 20 songs each) -->
+        <!-- Mood Chips -->
         <div id="mood-chips" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
           <button type="button" data-q="romantic bollywood love" class="opt-btn active shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Romantic</button>
           <button type="button" data-q="arijit singh love" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Bollywood</button>
@@ -140,15 +140,12 @@
           <button type="button" data-q="acoustic guitar love" class="opt-btn shrink-0 rounded-full py-1 px-2.5 text-[10px] text-[#fff9ed]">Acoustic</button>
         </div>
 
-        <!-- Active song status -->
         <div id="lyrics-status" class="text-[10px] text-[#efe0c8]/75 truncate">
           Pick any song below (30s audio preview + auto-synced lyrics)
         </div>
 
-        <!-- Scrollable Instagram-style Song List -->
         <div id="lyrics-results" class="max-h-44 overflow-y-auto rounded-xl border border-[#8f6745]/35 bg-[#0b0705]/95 divide-y divide-[#8f6745]/20 text-[11px]"></div>
 
-        <!-- Start-Time Snippet Slider -->
         <label class="flex flex-col gap-1 mt-0.5">
           <div class="flex justify-between text-[10px] text-[#c9a27b]">
             <span>Snippet Start Time</span>
@@ -198,11 +195,10 @@
       </div>
     </section>
 
-    <!-- Fixed file input: accept="image/*" for mobile compatibility -->
-    <input id="file-input" type="file" accept="image/*" class="hidden" />
-    <input id="mp3-input" type="file" accept="audio/*" class="hidden" />
+    <!-- Native label-linked inputs work reliably even on strict mobile browsers -->
+    <input id="file-input" type="file" accept="image/*" class="sr-only" />
+    <input id="mp3-input" type="file" accept="audio/*" class="sr-only" />
 
-    <!-- Tap 5 times for hidden Admin Clean Mode -->
     <footer id="secret-admin-trigger" class="mt-5 text-center text-[10px] text-[#8f6745] select-none cursor-default">
       until it became you &bull; 100% pure micro-typography video
     </footer>
@@ -214,7 +210,6 @@
     (function () {
       'use strict';
 
-      // --- CONFIG (Update before going live) ---
       const BUSINESS_WHATSAPP = '919239065501';
       const BUSINESS_UPI_ID = 'yourupi@okaxis';
       const ADMIN_PIN = '2026';
@@ -261,10 +256,13 @@
         { lang: 'Albanian', phrase: 'Të dua' }, { lang: 'Maltese', phrase: 'Inħobbok' }
       ];
 
-      // --- Anti-Copy / Anti-Download Guards ---
       const frame = document.getElementById('portrait-frame');
       const canvas = document.getElementById('portrait-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
+      const uploadStatus = document.getElementById('upload-status');
+      const spinner = document.getElementById('render-spinner');
+      const spinnerText = document.getElementById('spinner-text');
+
       frame.addEventListener('contextmenu', e => e.preventDefault());
       frame.addEventListener('dragstart', e => e.preventDefault());
       document.addEventListener('keydown', e => {
@@ -273,23 +271,20 @@
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') promptAdminUnlock();
       });
 
-      // --- State ---
       const audio = document.getElementById('bg-audio');
       const state = {
         viewW: 480, viewH: 600, dpr: Math.min(window.devicePixelRatio || 1, 2),
         sampleSourceCanvas: document.createElement('canvas'),
         sepiaTextCanvas: document.createElement('canvas'),
         colorTextCanvas: document.createElement('canvas'),
-        contrast: 1.15, fontSize: 4.2, waveIntensity: 0.5,
+        contrast: 1.15, fontSize: 3.6, waveIntensity: 0.5,
         adminUnlocked: false,
-
         waypoints: [],
         activeSongName: 'Romantic Lo-fi',
         subtitles: DEFAULT_SUBTITLES,
         snippetStart: 0,
         lyricStyle: 'fadeup',
         subtitleFont: 'serif',
-
         playing: false,
         playStart: 0,
         camX: 0.5, camY: 0.5, camZoom: 1.0,
@@ -299,7 +294,6 @@
         recordedChunks: []
       };
 
-      // --- Helpers ---
       function fmtTime(sec) {
         const s = Math.max(0, Math.floor(sec));
         return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -313,10 +307,11 @@
           if (!m) return;
           const text = m[4].trim();
           if (!text) return;
-          const min = parseInt(m[1], 10);
-          const sec = parseInt(m[2], 10);
-          const ms = m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0;
-          lines.push({ start: min * 60 + sec + ms, end: 0, text });
+          lines.push({
+            start: parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0),
+            end: 0,
+            text
+          });
         });
         for (let i = 0; i < lines.length; i++) {
           lines[i].end = i < lines.length - 1 ? lines[i + 1].start : lines[i].start + 4.5;
@@ -324,7 +319,7 @@
         return lines;
       }
 
-      // --- Instagram Story-Style Music Search (iTunes + LRCLIB) ---
+      // --- Music Search (iTunes + LRCLIB) ---
       const resultsBox = document.getElementById('lyrics-results');
       const lyricsStatus = document.getElementById('lyrics-status');
       const sliderStart = document.getElementById('slider-start');
@@ -336,7 +331,7 @@
           const data = await res.json();
           const songs = (data.results || []).filter(s => s.previewUrl);
           if (!songs.length) {
-            resultsBox.innerHTML = '<div class="p-3 text-[#8f6745] text-center">No songs found. Try another search.</div>';
+            resultsBox.innerHTML = '<div class="p-3 text-[#8f6745] text-center">No songs found.</div>';
             return;
           }
           resultsBox.innerHTML = songs.map((s, idx) => `
@@ -354,13 +349,10 @@
               const s = songs[parseInt(btn.dataset.idx, 10)];
               state.activeSongName = `${s.trackName} — ${s.artistName}`;
               audio.src = s.previewUrl;
-              state.snippetStart = 0;
-              sliderStart.value = 0;
-              sliderStart.max = 20;
+              state.snippetStart = 0; sliderStart.value = 0; sliderStart.max = 20;
               document.getElementById('val-start-time').textContent = '0:00';
               lyricsStatus.innerHTML = `Selected: <span class="text-[#fff9ed]">${state.activeSongName}</span> &bull; fetching lyrics…`;
               try { audio.currentTime = 0; audio.play().catch(() => {}); } catch (_) {}
-
               try {
                 const lRes = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(s.trackName + ' ' + s.artistName)}`);
                 const lData = await lRes.json();
@@ -373,14 +365,14 @@
                     return;
                   }
                 }
-                lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (audio ready, no synced lyrics found)`;
+                lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (audio ready)`;
               } catch (_) {
                 lyricsStatus.innerHTML = `♫ <span class="text-[#fff9ed]">${state.activeSongName}</span> (audio ready)`;
               }
             });
           });
-        } catch (err) {
-          resultsBox.innerHTML = '<div class="p-3 text-red-300 text-center">Could not load music catalog. Check internet.</div>';
+        } catch (_) {
+          resultsBox.innerHTML = '<div class="p-3 text-red-300 text-center">Could not load music catalog.</div>';
         }
       }
 
@@ -389,29 +381,21 @@
         if (q) loadMusicCatalog(q);
       });
       document.getElementById('lyrics-search').addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const q = e.target.value.trim();
-          if (q) loadMusicCatalog(q);
-        }
+        if (e.key === 'Enter') { e.preventDefault(); const q = e.target.value.trim(); if (q) loadMusicCatalog(q); }
       });
       document.querySelectorAll('#mood-chips button').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('#mood-chips button').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          loadMusicCatalog(b.dataset.q);
+          b.classList.add('active'); loadMusicCatalog(b.dataset.q);
         });
       });
-
       sliderStart.addEventListener('input', e => {
         state.snippetStart = parseInt(e.target.value, 10);
         document.getElementById('val-start-time').textContent = fmtTime(state.snippetStart);
-        if (audio.src && !state.playing) {
-          try { audio.currentTime = state.snippetStart; } catch (_) {}
-        }
+        if (audio.src && !state.playing) { try { audio.currentTime = state.snippetStart; } catch (_) {} }
       });
 
-      // --- Pure Micro-Typography Engine (Zero Base Underlay) ---
+      // --- Pure Micro-Typography Engine (Fast & Mobile-Safe) ---
       const SEPIA_STOPS = [
         { t: 0.00, r: 26,  g: 17,  b: 10  }, { t: 0.26, r: 77,  g: 51,  b: 33  },
         { t: 0.52, r: 143, g: 103, b: 69  }, { t: 0.72, r: 201, g: 162, b: 123 },
@@ -437,9 +421,10 @@
 
       function applyBloom(tc, intensity) {
         const b = document.createElement('canvas');
-        b.width = Math.round(tc.width * 0.5); b.height = Math.round(tc.height * 0.5);
+        b.width = Math.max(1, Math.round(tc.width * 0.5));
+        b.height = Math.max(1, Math.round(tc.height * 0.5));
         const bc = b.getContext('2d');
-        bc.filter = 'blur(3.2px)';
+        bc.filter = 'blur(2.8px)';
         bc.drawImage(tc, 0, 0, b.width, b.height);
         const t = tc.getContext('2d');
         t.save(); t.globalCompositeOperation = 'lighter'; t.globalAlpha = intensity;
@@ -468,74 +453,141 @@
         glow(w * 0.25, h * 0.51, 14, 14, '#fffaf0');
       }
 
-      function buildPortrait() {
+      function buildPortrait(label) {
         const src = state.sampleSourceCanvas;
-        if (!src.width) return;
-        const spinner = document.getElementById('render-spinner');
-        spinner.classList.remove('hidden'); spinner.classList.add('flex');
-        requestAnimationFrame(() => {
-          const aspect = src.width / src.height;
-          frame.style.aspectRatio = `${src.width} / ${src.height}`;
-          handleResize();
+        if (!src.width || !src.height) return;
 
-          const maxSide = 1600;
-          const outW = aspect >= 1 ? maxSide : Math.max(480, Math.round(maxSide * aspect));
-          const outH = aspect >= 1 ? Math.max(480, Math.round(maxSide / aspect)) : maxSide;
+        spinnerText.textContent = label || 'Weaving 60 languages in pure micro-text…';
+        spinner.classList.remove('hidden');
+        spinner.classList.add('flex');
 
-          const sw = 320, sh = Math.max(120, Math.round(sw / aspect));
-          const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
-          sc.getContext('2d').drawImage(src, 0, 0, src.width, src.height, 0, 0, sw, sh);
-          const px = sc.getImageData(0, 0, sw, sh).data;
+        setTimeout(() => {
+          try {
+            const aspect = src.width / src.height;
+            frame.style.aspectRatio = `${src.width} / ${src.height}`;
+            handleResize();
 
-          const total = sw * sh, raw = new Float32Array(total), hist = new Uint32Array(256);
-          for (let i = 0; i < total; i++) {
-            const p = i * 4, l = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) / 255;
-            raw[i] = l; hist[Math.min(255, Math.max(0, Math.round(l * 255)))]++;
-          }
-          let lo = 0, hi = 255, acc = 0;
-          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.02) { lo = i; break; } }
-          acc = 0;
-          for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.98) { hi = i; break; } }
-          const loN = lo / 255, rng = Math.max(0.14, (hi - lo) / 255);
-          const norm = new Float32Array(total);
-          for (let i = 0; i < total; i++) norm[i] = toneCurve((raw[i] - loN) / rng);
+            const maxSide = 1080; // Crisp & fast on all mobile browsers
+            const outW = aspect >= 1 ? maxSide : Math.max(360, Math.round(maxSide * aspect));
+            const outH = aspect >= 1 ? Math.max(360, Math.round(maxSide / aspect)) : maxSide;
 
-          const sepiaC = state.sepiaTextCanvas, colorC = state.colorTextCanvas;
-          sepiaC.width = colorC.width = outW; sepiaC.height = colorC.height = outH;
-          const sCtx = sepiaC.getContext('2d'), cCtx = colorC.getContext('2d');
-          sCtx.clearRect(0, 0, outW, outH); cCtx.clearRect(0, 0, outW, outH);
+            const sw = 280, sh = Math.max(100, Math.round(sw / aspect));
+            const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+            sc.getContext('2d').drawImage(src, 0, 0, src.width, src.height, 0, 0, sw, sh);
+            const px = sc.getContext('2d').getImageData(0, 0, sw, sh).data;
 
-          const fs = state.fontSize, lh = fs * 0.96, rows = Math.ceil(outH / lh);
-          sCtx.font = cCtx.font = `400 ${fs}px "Inter", sans-serif`;
-          sCtx.textBaseline = cCtx.textBaseline = 'top';
-          const wc = new Map();
-          const getW = ch => { if (!wc.has(ch)) wc.set(ch, Math.max(fs * 0.28, sCtx.measureText(ch).width * 0.92)); return wc.get(ch); };
-
-          let idx = 0, stream = LOVE_LANGUAGES[0].phrase + ' ', cur = 0;
-          for (let r = 0; r < rows; r++) {
-            const y = r * lh, py = Math.min(sh - 1, Math.floor(((y + lh * 0.5) / outH) * sh)), ro = py * sw;
-            let x = r % 2 === 0 ? 0 : -fs * 1.1;
-            while (x < outW) {
-              if (cur >= stream.length) { idx = (idx + 1) % LOVE_LANGUAGES.length; stream = LOVE_LANGUAGES[idx].phrase + ' '; cur = 0; }
-              const ch = stream[cur++], cw = getW(ch);
-              if (ch !== ' ') {
-                const pxi = Math.max(0, Math.min(sw - 1, Math.floor(((x + cw * 0.5) / outW) * sw)));
-                const lum = norm[ro + pxi], alpha = 0.18 + lum * 0.82;
-                const [sr, sg, sb] = mapSepia(lum);
-                sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`; sCtx.fillText(ch, x, y);
-                const p4 = (ro + pxi) * 4, boost = 1.18 + lum * 0.52;
-                cCtx.fillStyle = `rgba(${Math.min(255, px[p4] * boost | 0)},${Math.min(255, px[p4+1] * boost | 0)},${Math.min(255, px[p4+2] * boost | 0)},${alpha.toFixed(2)})`;
-                cCtx.fillText(ch, x, y);
-              }
-              x += cw;
+            const total = sw * sh, raw = new Float32Array(total), hist = new Uint32Array(256);
+            for (let i = 0; i < total; i++) {
+              const p = i * 4, l = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) / 255;
+              raw[i] = l; hist[Math.min(255, Math.max(0, Math.round(l * 255)))]++;
             }
+            let lo = 0, hi = 255, acc = 0;
+            for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.02) { lo = i; break; } }
+            acc = 0;
+            for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.98) { hi = i; break; } }
+            const loN = lo / 255, rng = Math.max(0.14, (hi - lo) / 255);
+            const norm = new Float32Array(total);
+            for (let i = 0; i < total; i++) norm[i] = toneCurve((raw[i] - loN) / rng);
+
+            const sepiaC = state.sepiaTextCanvas, colorC = state.colorTextCanvas;
+            sepiaC.width = colorC.width = outW; sepiaC.height = colorC.height = outH;
+            const sCtx = sepiaC.getContext('2d'), cCtx = colorC.getContext('2d');
+            sCtx.clearRect(0, 0, outW, outH); cCtx.clearRect(0, 0, outW, outH);
+
+            const fs = state.fontSize, lh = fs * 0.96, rows = Math.ceil(outH / lh);
+            sCtx.font = cCtx.font = `400 ${fs}px "Inter", sans-serif`;
+            sCtx.textBaseline = cCtx.textBaseline = 'top';
+            const wc = new Map();
+            const getW = ch => {
+              if (!wc.has(ch)) wc.set(ch, Math.max(fs * 0.28, sCtx.measureText(ch).width * 0.92));
+              return wc.get(ch);
+            };
+
+            let idx = 0, stream = LOVE_LANGUAGES[0].phrase + ' ', cur = 0;
+            for (let r = 0; r < rows; r++) {
+              const y = r * lh, py = Math.min(sh - 1, Math.floor(((y + lh * 0.5) / outH) * sh)), ro = py * sw;
+              let x = r % 2 === 0 ? 0 : -fs * 1.1;
+              while (x < outW) {
+                if (cur >= stream.length) {
+                  idx = (idx + 1) % LOVE_LANGUAGES.length;
+                  stream = LOVE_LANGUAGES[idx].phrase + ' ';
+                  cur = 0;
+                }
+                const ch = stream[cur++], cw = getW(ch);
+                if (ch !== ' ') {
+                  const pxi = Math.max(0, Math.min(sw - 1, Math.floor(((x + cw * 0.5) / outW) * sw)));
+                  const lum = norm[ro + pxi], alpha = 0.18 + lum * 0.82;
+                  const [sr, sg, sb] = mapSepia(lum);
+                  sCtx.fillStyle = `rgba(${sr},${sg},${sb},${alpha.toFixed(2)})`;
+                  sCtx.fillText(ch, x, y);
+                  const p4 = (ro + pxi) * 4, boost = 1.18 + lum * 0.52;
+                  cCtx.fillStyle = `rgba(${Math.min(255, px[p4] * boost | 0)},${Math.min(255, px[p4+1] * boost | 0)},${Math.min(255, px[p4+2] * boost | 0)},${alpha.toFixed(2)})`;
+                  cCtx.fillText(ch, x, y);
+                }
+                x += cw;
+              }
+            }
+            applyBloom(sepiaC, 0.34);
+            applyBloom(colorC, 0.22);
+            uploadStatus.innerHTML = 'Photo loaded! Tap to add zoom points <strong class="text-[#fff9ed]">1 &rarr; 2 &rarr; 3 &rarr; 4</strong>';
+          } catch (err) {
+            console.error(err);
+            uploadStatus.textContent = 'Render error: ' + err.message;
+          } finally {
+            spinner.classList.add('hidden');
+            spinner.classList.remove('flex');
           }
-          applyBloom(sepiaC, 0.34); applyBloom(colorC, 0.22);
-          spinner.classList.add('hidden'); spinner.classList.remove('flex');
-        });
+        }, 40);
       }
 
-      // --- Burned-in Diagonal Watermark ---
+      // --- Bulletproof Photo Loader (createImageBitmap + FileReader fallback) ---
+      const fileInput = document.getElementById('file-input');
+      fileInput.addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        uploadStatus.textContent = 'Reading photo: ' + f.name + '…';
+
+        try {
+          if (window.createImageBitmap) {
+            const bmp = await createImageBitmap(f);
+            const sc = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+            state.sampleSourceCanvas.width = Math.max(120, Math.round(bmp.width * sc));
+            state.sampleSourceCanvas.height = Math.max(120, Math.round(bmp.height * sc));
+            state.sampleSourceCanvas.getContext('2d').drawImage(bmp, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height);
+            if (bmp.close) bmp.close();
+            state.waypoints = [];
+            document.getElementById('pt-count').textContent = '0';
+            buildPortrait('Weaving your photo in 60 languages…');
+            return;
+          }
+        } catch (err) {
+          console.warn('createImageBitmap failed, trying FileReader:', err);
+        }
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, 1080 / Math.max(img.width, img.height));
+            state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * sc));
+            state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * sc));
+            state.sampleSourceCanvas.getContext('2d').drawImage(img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height);
+            state.waypoints = [];
+            document.getElementById('pt-count').textContent = '0';
+            buildPortrait('Weaving your photo in 60 languages…');
+          };
+          img.onerror = () => {
+            uploadStatus.textContent = 'Could not decode that image. Try a JPG or PNG photo.';
+          };
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => {
+          uploadStatus.textContent = 'Could not read that file.';
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // --- Watermark, Lyrics, Pins & Main Loop ---
       function drawWatermark(w, h) {
         if (state.adminUnlocked) return;
         ctx.save();
@@ -553,52 +605,33 @@
         ctx.restore();
       }
 
-      // --- Instagram Story-Style Synced Lyrics Renderer ---
       function drawInstagramLyrics(songTime, w, h) {
         const subs = state.subtitles;
         if (!subs || !subs.length) return;
-        let idx = subs.findIndex(s => songTime >= s.start && songTime <= s.end);
+        const idx = subs.findIndex(s => songTime >= s.start && songTime <= s.end);
         if (idx === -1) return;
-
         const cur = subs[idx];
         const prev = idx > 0 ? subs[idx - 1] : null;
         const next = idx < subs.length - 1 ? subs[idx + 1] : null;
         const progress = Math.max(0, Math.min(1, (songTime - cur.start) / Math.max(0.2, cur.end - cur.start)));
-
         const fonts = {
           serif: 'italic 600 21px "Cormorant Garamond", Georgia, serif',
           sans: '600 15px "Inter", sans-serif',
           mono: '500 13px "JetBrains Mono", monospace',
           script: '600 25px "Caveat", cursive'
         };
-
         ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0,0,0,0.95)';
-        ctx.shadowBlur = 10;
-
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 10;
         const baseY = h - 46;
         ctx.font = fonts[state.subtitleFont] || fonts.serif;
-
         if (state.lyricStyle === 'fadeup') {
-          if (prev) {
-            ctx.globalAlpha = 0.35;
-            ctx.fillStyle = '#efe0c8';
-            ctx.fillText(prev.text, w / 2, baseY - 24, w - 36);
-          }
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = '#fff9ed';
-          ctx.fillText(cur.text, w / 2, baseY, w - 36);
-          if (next) {
-            ctx.globalAlpha = 0.35;
-            ctx.fillStyle = '#efe0c8';
-            ctx.fillText(next.text, w / 2, baseY + 24, w - 36);
-          }
+          if (prev) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#efe0c8'; ctx.fillText(prev.text, w / 2, baseY - 24, w - 36); }
+          ctx.globalAlpha = 1; ctx.fillStyle = '#fff9ed'; ctx.fillText(cur.text, w / 2, baseY, w - 36);
+          if (next) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#efe0c8'; ctx.fillText(next.text, w / 2, baseY + 24, w - 36); }
         } else if (state.lyricStyle === 'typewriter') {
           const chars = Math.max(1, Math.floor(cur.text.length * Math.min(1, progress * 1.15)));
-          ctx.fillStyle = '#fff9ed';
-          ctx.fillText(cur.text.slice(0, chars) + (progress < 0.95 ? '|' : ''), w / 2, baseY, w - 36);
+          ctx.fillStyle = '#fff9ed'; ctx.fillText(cur.text.slice(0, chars) + (progress < 0.95 ? '|' : ''), w / 2, baseY, w - 36);
         } else {
           const words = cur.text.split(/\s+/);
           const activeWord = Math.min(words.length - 1, Math.floor(progress * words.length));
@@ -614,7 +647,6 @@
         ctx.restore();
       }
 
-      // --- Waypoint Pins ---
       function drawWaypointPins(w, h) {
         if (state.playing) return;
         state.waypoints.forEach((pt, i) => {
@@ -630,38 +662,26 @@
         });
       }
 
-      // --- Main Animation Loop ---
       const spotMask = document.createElement('canvas');
       function render(now) {
         ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
         const w = state.viewW, h = state.viewH;
         ctx.fillStyle = '#0b0705'; ctx.fillRect(0, 0, w, h);
-
         const timeSec = now * 0.001;
         let elapsed = 0;
 
         if (state.playing) {
           elapsed = (now - state.playStart) / 1000;
           const pts = state.waypoints.length ? state.waypoints : [{ x: 0.42, y: 0.37 }, { x: 0.58, y: 0.37 }, { x: 0.50, y: 0.50 }];
-          const segDur = 3.6;
-          const totalZoomDur = pts.length * segDur;
-          const totalDur = totalZoomDur + 3.5;
-
-          let tx = 0.5, ty = 0.5, tz = 1.0;
-          state.rgbSpotActive = false;
-
+          const segDur = 3.6, totalZoomDur = pts.length * segDur, totalDur = totalZoomDur + 3.5;
+          let tx = 0.5, ty = 0.5, tz = 1.0; state.rgbSpotActive = false;
           if (elapsed < totalZoomDur) {
             const pIdx = Math.min(pts.length - 1, Math.floor(elapsed / segDur));
-            tx = pts[pIdx].x; ty = pts[pIdx].y; tz = 3.4;
-            state.rgbSpotActive = true;
-          } else if (elapsed > totalDur) {
-            stopPlayback();
-          }
-
+            tx = pts[pIdx].x; ty = pts[pIdx].y; tz = 3.4; state.rgbSpotActive = true;
+          } else if (elapsed > totalDur) stopPlayback();
           state.camX += (tx - state.camX) * 0.045;
           state.camY += (ty - state.camY) * 0.045;
           state.camZoom += (tz - state.camZoom) * 0.045;
-
           document.getElementById('play-badge').textContent = `Playing ${fmtTime(elapsed)}`;
           document.getElementById('play-badge').style.opacity = '1';
         } else {
@@ -676,18 +696,16 @@
           const floatY = Math.sin(timeSec * 0.85) * 4.5 * state.waveIntensity;
           const floatScale = 1 + Math.sin(timeSec * 0.72) * 0.01 * state.waveIntensity;
           const drawSliced = (c2, src) => {
-            const slices = 40, sH = src.height / slices, dH = h / slices, amp = state.waveIntensity * 4.2;
+            const slices = 36, sH = src.height / slices, dH = h / slices, amp = state.waveIntensity * 4.0;
             for (let i = 0; i < slices; i++) {
               c2.drawImage(src, 0, i * sH, src.width, sH + 1, Math.sin((i / slices) * Math.PI * 2 + timeSec * 1.35) * amp, i * dH, w, dH + 1);
             }
           };
-
           ctx.save();
           ctx.translate(w / 2, h / 2 + floatY);
           ctx.scale(state.camZoom * floatScale, state.camZoom * floatScale);
           ctx.translate(-state.camX * w, -state.camY * h);
           drawSliced(ctx, state.sepiaTextCanvas);
-
           if (state.rgbSpotActive) {
             const mw = Math.round(w), mh = Math.round(h);
             if (spotMask.width !== mw || spotMask.height !== mh) { spotMask.width = mw; spotMask.height = mh; }
@@ -703,16 +721,12 @@
           ctx.restore();
         }
 
-        if (state.playing) {
-          drawInstagramLyrics(state.snippetStart + elapsed, w, h);
-        }
+        if (state.playing) drawInstagramLyrics(state.snippetStart + elapsed, w, h);
         drawWaypointPins(w, h);
         drawWatermark(w, h);
-
         requestAnimationFrame(render);
       }
 
-      // --- Resize ---
       function handleResize() {
         const r = frame.getBoundingClientRect();
         state.viewW = Math.max(200, r.width); state.viewH = Math.max(200, r.height);
@@ -722,7 +736,6 @@
       }
       window.addEventListener('resize', handleResize);
 
-      // --- Waypoints ---
       frame.addEventListener('click', e => {
         if (state.playing || state.waypoints.length >= 4) return;
         const r = frame.getBoundingClientRect();
@@ -733,32 +746,20 @@
         document.getElementById('pt-count').textContent = state.waypoints.length;
       });
       document.getElementById('btn-clear-pts').addEventListener('click', () => {
-        state.waypoints = [];
-        document.getElementById('pt-count').textContent = '0';
+        state.waypoints = []; document.getElementById('pt-count').textContent = '0';
       });
 
-      // --- Playback ---
       const playBtn = document.getElementById('btn-play');
       function stopPlayback() {
-        state.playing = false;
-        playBtn.innerHTML = '&#9654; Play Preview';
-        audio.pause();
-        if (state.recording && state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-          state.mediaRecorder.stop();
-        }
+        state.playing = false; playBtn.innerHTML = '&#9654; Play Preview'; audio.pause();
+        if (state.recording && state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
       }
       playBtn.addEventListener('click', () => {
         if (state.playing) { stopPlayback(); return; }
-        state.playing = true;
-        state.playStart = performance.now();
-        playBtn.innerHTML = '&#9632; Stop';
-        if (audio.src) {
-          try { audio.currentTime = state.snippetStart; } catch (_) {}
-          audio.play().catch(() => {});
-        }
+        state.playing = true; state.playStart = performance.now(); playBtn.innerHTML = '&#9632; Stop';
+        if (audio.src) { try { audio.currentTime = state.snippetStart; } catch (_) {} audio.play().catch(() => {}); }
       });
 
-      // --- Admin Clean Mode & Recorder ---
       let tapCount = 0, tapTimer = null;
       function promptAdminUnlock() {
         if (state.adminUnlocked) return;
@@ -768,9 +769,7 @@
           document.getElementById('admin-badge').classList.remove('hidden');
           document.getElementById('btn-record-clean').classList.remove('hidden');
           alert('Admin Clean Mode unlocked! Watermark is removed.');
-        } else if (pin !== null) {
-          alert('Incorrect PIN.');
-        }
+        } else if (pin !== null) alert('Incorrect PIN.');
       }
       document.getElementById('secret-admin-trigger').addEventListener('click', () => {
         tapCount++; clearTimeout(tapTimer);
@@ -782,11 +781,7 @@
         if (!state.adminUnlocked) return;
         state.recordedChunks = [];
         const stream = canvas.captureStream(30);
-        try {
-          if (audio.src && audio.captureStream) {
-            audio.captureStream().getAudioTracks().forEach(t => stream.addTrack(t));
-          }
-        } catch (_) {}
+        try { if (audio.src && audio.captureStream) audio.captureStream().getAudioTracks().forEach(t => stream.addTrack(t)); } catch (_) {}
         const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
         state.mediaRecorder = rec;
         rec.ondataavailable = e => { if (e.data.size) state.recordedChunks.push(e.data); };
@@ -794,83 +789,33 @@
           state.recording = false;
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob(state.recordedChunks, { type: 'video/webm' }));
-          a.download = 'until-it-became-you-clean.webm';
-          a.click();
+          a.download = 'until-it-became-you-clean.webm'; a.click();
         };
-        state.recording = true;
-        state.playing = true;
-        state.playStart = performance.now();
+        state.recording = true; state.playing = true; state.playStart = performance.now();
         playBtn.innerHTML = '&#9632; Stop';
-        if (audio.src) {
-          try { audio.currentTime = state.snippetStart; } catch (_) {}
-          audio.play().catch(() => {});
-        }
+        if (audio.src) { try { audio.currentTime = state.snippetStart; } catch (_) {} audio.play().catch(() => {}); }
         rec.start();
       });
 
-      // --- Fixed Image Upload (URL.createObjectURL + error handling + value reset) ---
-      const fileInput = document.getElementById('file-input');
-      document.getElementById('btn-upload').addEventListener('click', () => {
-        fileInput.value = '';
-        fileInput.click();
-      });
-
-      fileInput.addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const objUrl = URL.createObjectURL(f);
-        const img = new Image();
-        img.onload = () => {
-          const sc = Math.min(1, 1200 / Math.max(img.width, img.height));
-          state.sampleSourceCanvas.width = Math.max(120, Math.round(img.width * sc));
-          state.sampleSourceCanvas.height = Math.max(120, Math.round(img.height * sc));
-          state.sampleSourceCanvas.getContext('2d').drawImage(
-            img, 0, 0, state.sampleSourceCanvas.width, state.sampleSourceCanvas.height
-          );
-          URL.revokeObjectURL(objUrl);
-          state.waypoints = [];
-          document.getElementById('pt-count').textContent = '0';
-          buildPortrait();
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objUrl);
-          alert('Could not load that image. Please try a JPG or PNG photo.');
-        };
-        img.src = objUrl;
-      });
-
-      // --- MP3 Upload ---
-      document.getElementById('btn-upload-mp3').addEventListener('click', () => {
-        const mp3Input = document.getElementById('mp3-input');
-        mp3Input.value = '';
-        mp3Input.click();
-      });
       document.getElementById('mp3-input').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         audio.src = URL.createObjectURL(f);
-        audio.onloadedmetadata = () => {
-          sliderStart.max = Math.max(10, Math.floor(audio.duration - 10));
-        };
+        audio.onloadedmetadata = () => { sliderStart.max = Math.max(10, Math.floor(audio.duration - 10)); };
       });
 
-      // --- Lyric Style & Font Groups ---
       document.querySelectorAll('#style-group button').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('#style-group button').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          state.lyricStyle = b.dataset.style;
+          b.classList.add('active'); state.lyricStyle = b.dataset.style;
         });
       });
-
       document.querySelectorAll('#font-group button').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('#font-group button').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          state.subtitleFont = b.dataset.font;
+          b.classList.add('active'); state.subtitleFont = b.dataset.font;
         });
       });
 
-      // --- WhatsApp Approval Ping ---
       document.getElementById('btn-wa-approve').addEventListener('click', () => {
         const wa = document.getElementById('cust-wa').value.trim();
         const utr = document.getElementById('cust-utr').value.trim() || 'Screenshot attached';
@@ -888,7 +833,6 @@
         window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
       });
 
-      // --- Init ---
       window.addEventListener('load', () => {
         handleResize();
         generateDemoPortrait();
